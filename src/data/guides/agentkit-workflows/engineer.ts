@@ -609,8 +609,8 @@ export const akEngineerWorkflows: AkWorkflow[] = withAkInvocation([
         optionalModes: [
           {
             flag: "--auto",
-            note: "default, same as no mode flag: plan picks the mode from task complexity",
-            noteVi: "mặc định, giống khi không ghi mode: plan tự chọn mode theo độ phức tạp của task",
+            note: "default, same as passing no mode flag: plan picks the mode from task complexity (not cook's auto-approve --auto)",
+            noteVi: "mặc định, giống khi không truyền mode flag nào: plan tự chọn mode theo độ phức tạp của task (khác --auto tự duyệt của cook)",
           },
           {
             flag: "--hard",

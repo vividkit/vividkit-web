@@ -2132,10 +2132,10 @@ export interface AkBetaPreviewItem {
 export const akEngineerBetaPreview: AkBetaPreviewItem[] = [
   {
     id: "ak-ship",
-    command: "/ak:ship",
-    commandCodex: "$ak:ship",
-    description: "New merge-risk step after tests and local review, before any commit, push or PR: a fresh reviewer that only reads scores the diff that ships, in-scope fixes follow, and it rescores at most once. A high rating is reported, not blocking. `--skip-risk` skips the score and fixes; the change outline is still drawn.",
-    descriptionVi: "Thêm bước chấm rủi ro merge sau khi test và review cục bộ, trước mọi commit, push hay PR: một reviewer mới, chỉ đọc, chấm điểm phần diff sẽ ship, sau đó sửa trong phạm vi task và chấm lại tối đa một lần. Mức rủi ro cao chỉ được báo, không chặn. `--skip-risk` bỏ qua bước chấm và sửa; bản tóm lược thay đổi (change outline) vẫn được tạo.",
+    command: "/ak-ship",
+    commandCodex: "$ak-ship",
+    description: "New merge-risk step after tests and local review, before any version bump, commit, push or PR: ship draws a change outline, then a separate read-only reviewer that has not seen the conversation scores the diff that will ship. Fixes stay within the task, and it rescores at most once. A high rating is reported, not blocking. `--skip-risk` skips the score and the fixes; the change outline is still drawn.",
+    descriptionVi: "Thêm bước chấm rủi ro merge sau khi test và review cục bộ, trước mọi lần tăng version, commit, push hay PR: ship vẽ bản tóm lược thay đổi (change outline), rồi một reviewer riêng, chưa thấy cuộc hội thoại và chỉ đọc, chấm điểm phần diff sẽ ship. Phần sửa chỉ nằm trong phạm vi task, và chỉ chấm lại tối đa một lần. Mức rủi ro cao chỉ được báo, không chặn. `--skip-risk` bỏ qua bước chấm và phần sửa; bản tóm lược thay đổi vẫn được vẽ.",
     badge: "enhanced",
     flags: ["--skip-risk"],
   },
