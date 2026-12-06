@@ -3,7 +3,7 @@
   "hash": "f2674e170b7d5e5fa0a6562524db03fe4f9254f1aaad4a803a88f69ef1eb443f",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-scenario/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.828Z",
+  "pinnedAt": "2026-12-06T13:46:18.826Z",
   "snapshot": {
     "name": "ak-scenario",
     "description": "Generate edge cases and test scenarios by decomposing a feature across 12 dimensions.",

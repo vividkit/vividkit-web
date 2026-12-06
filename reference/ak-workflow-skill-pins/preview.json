@@ -3,7 +3,7 @@
   "hash": "375fb761f1ab1ab25a9406a779a2ac8ec08c33728657a4bc813996dbede71961",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/core/skills/ak-preview/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.828Z",
+  "pinnedAt": "2026-12-06T13:46:18.825Z",
   "snapshot": {
     "name": "ak-preview",
     "description": "View files or generate visual explanations, slides and diagrams such as code walkthroughs or HTML/Markdown presentations.",

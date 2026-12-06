@@ -3,7 +3,7 @@
   "hash": "3ee1be3eb82fc6596e6b361d1b8f4b6de3393bd7f73779fe9a122d8b7362ce90",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-payment-integration/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.827Z",
+  "pinnedAt": "2026-12-06T13:46:18.825Z",
   "snapshot": {
     "name": "ak-payment-integration",
     "description": "Integrate SePay and PayFS (Vietnamese bank transfers, VietQR), Polar, Stripe, Creem, Dodo Payments, Lemon Squeezy, Paddle or PayPal.",

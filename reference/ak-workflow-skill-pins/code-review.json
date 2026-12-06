@@ -3,7 +3,7 @@
   "hash": "a9c0d5744159d43942628ce27e76a549654dd9fd1c334eb6cc5202a3c774121c",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-code-review/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.825Z",
+  "pinnedAt": "2026-12-06T13:46:18.824Z",
   "snapshot": {
     "name": "ak-code-review",
     "description": "Review code for bugs, regressions, maintainability, reliability and verification gaps with evidence.",

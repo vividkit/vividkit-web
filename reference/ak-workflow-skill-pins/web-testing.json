@@ -3,7 +3,7 @@
   "hash": "e884a5d6163bbc3892bcabff724009da38178e9bdc780971045aae7a03381037",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-web-testing/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.830Z",
+  "pinnedAt": "2026-12-06T13:46:18.826Z",
   "snapshot": {
     "name": "ak-web-testing",
     "description": "Test web apps with Playwright, Vitest and k6: E2E, unit, integration, load, security, visual and a11y.",

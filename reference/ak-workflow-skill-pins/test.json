@@ -1,14 +1,14 @@
 {
   "slug": "test",
-  "hash": "49725d98b65e8d7e4ef55d59de05e840da882d660ea55f063f94bd02fb7a9042",
+  "hash": "226ced1383edfd7ad085c52f910cbfaac6cf2346e8ebd5268580311f007a5663",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/core/skills/ak-test/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.828Z",
+  "pinnedAt": "2026-12-06T13:46:18.826Z",
   "snapshot": {
     "name": "ak-test",
     "description": "Run unit, integration, e2e and UI tests with coverage analysis, build verification, visual regression and QA reports.",
     "when_to_use": "Invoke for running or designing validation suites.",
-    "argument_hint": "[context] OR ui [url] OR create|optimize|audit [scope] [--advice] [--ultra] [--interview]",
+    "argument_hint": "[context] OR run|exec [context] OR ui [url] OR create|update|optimize|audit|review [scope] [--report] [--advice] [--ultra] [--interview]",
     "version": null
   }
 }

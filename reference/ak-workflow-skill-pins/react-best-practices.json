@@ -3,7 +3,7 @@
   "hash": "f49ee9a011044c12e57193a2100ef294b57d72d1ab5ec936dc5c5f7ed7ea554e",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-react-best-practices/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.828Z",
+  "pinnedAt": "2026-12-06T13:46:18.825Z",
   "snapshot": {
     "name": "ak-react-best-practices",
     "description": "Apply Vercel Engineering's React and Next.js performance patterns.",

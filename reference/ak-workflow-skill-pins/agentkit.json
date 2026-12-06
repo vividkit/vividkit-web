@@ -3,7 +3,7 @@
   "hash": "c6b592a2ce3e852926db9af690b6dfa05faa3e10ddea0dd412b3128cd059f44f",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/core/skills/ak-agentkit/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.825Z",
+  "pinnedAt": "2026-12-06T13:46:18.824Z",
   "snapshot": {
     "name": "ak-agentkit",
     "description": "Route AgentKit work by classifying the task, chaining installed skills and spawning subagents at trigger points; also operate the ak CLI.",

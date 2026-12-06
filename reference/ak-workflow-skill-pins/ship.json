@@ -3,7 +3,7 @@
   "hash": "e2940a9cba638d43a6e888e4f17be8af0a156fb9a20b295688e29cf64f2d82ba",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-ship/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.828Z",
+  "pinnedAt": "2026-12-06T13:46:18.826Z",
   "snapshot": {
     "name": "ak-ship",
     "description": "Ship a completed branch via tests, review, commit, push and PR, with official/beta aliases, Kongming advice and reviewed merge plus CI convergence.",

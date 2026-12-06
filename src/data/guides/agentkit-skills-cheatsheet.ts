@@ -573,8 +573,8 @@ export const akEngineerSkills: AkSkillEntry[] = withAkInvocation([
     id: "ak-help",
     command: "/ak:help",
     commandCodex: "$ak:help",
-    description: "Open the AgentKit help index of skills, commands and workflows.",
-    descriptionVi: "Mở mục lục trợ giúp AgentKit gồm skill, lệnh và quy trình.",
+    description: "Open AgentKit help for skills, commands and workflows.",
+    descriptionVi: "Mở trợ giúp AgentKit về skill, lệnh và quy trình.",
     category: "utilities",
     argumentHint: "[topic|skill|command]",
     args: ["[topic|skill|command]"],
@@ -743,10 +743,10 @@ export const akEngineerSkills: AkSkillEntry[] = withAkInvocation([
     category: "essentials",
     isCommon: true,
     step: 4,
-    argumentHint: "[task] [--fast|--hard|--deep|--parallel|--two|--debate|--ultra] [--tdd|--no-tasks] [--html] [--ak-render] [--github] [--wiki] [--advice] [--yagni] [--skip-journal] [--no-antv|--no-diagram-design|--no-editorial-visuals] OR [archive|red-team|validate]",
+    argumentHint: "[task] [--auto|--fast|--hard|--deep|--parallel|--two|--debate|--ultra] [--tdd|--no-tasks] [--html] [--ak-render] [--github] [--wiki] [--advice] [--yagni] [--skip-journal] [--no-antv|--no-diagram-design|--no-editorial-visuals] OR [archive|red-team|validate]",
     subcommands: ["archive", "red-team", "validate"],
     args: ["[task]"],
-    flags: ["--advice", "--ak-render", "--debate", "--deep", "--fast", "--github", "--hard", "--html", "--no-antv", "--no-diagram-design", "--no-editorial-visuals", "--no-tasks", "--parallel", "--skip-journal", "--tdd", "--two", "--ultra", "--wiki", "--yagni"],
+    flags: ["--advice", "--ak-render", "--auto", "--debate", "--deep", "--fast", "--github", "--hard", "--html", "--no-antv", "--no-diagram-design", "--no-editorial-visuals", "--no-tasks", "--parallel", "--skip-journal", "--tdd", "--two", "--ultra", "--wiki", "--yagni"],
   },
   {
     id: "ak-plans-kanban",
@@ -1045,10 +1045,10 @@ export const akEngineerSkills: AkSkillEntry[] = withAkInvocation([
     descriptionVi: "Chạy unit, integration, e2e và UI test, kèm phân tích coverage, kiểm tra build, visual regression và báo cáo QA.",
     category: "testDebug",
     isCommon: true,
-    argumentHint: "[context] OR ui [url] OR create|optimize|audit [scope] [--advice] [--ultra] [--interview]",
-    subcommands: ["ui", "create", "optimize", "audit"],
+    argumentHint: "[context] OR run|exec [context] OR ui [url] OR create|update|optimize|audit|review [scope] [--report] [--advice] [--ultra] [--interview]",
+    subcommands: ["run", "exec", "ui", "create", "update", "optimize", "audit", "review"],
     args: ["[context]", "[url]"],
-    flags: ["--advice", "--interview", "--ultra"],
+    flags: ["--advice", "--interview", "--report", "--ultra"],
   },
   {
     id: "ak-threejs",
@@ -1793,10 +1793,10 @@ export const akMarketingSkills: AkSkillEntry[] = withAkInvocation([
     descriptionVi: "Tạo, kiểm tra hoặc review plan triển khai có tiêu chí hoàn thành và các phase thực thi được; phần triển khai do cook làm.",
     category: "essentials",
     step: 4,
-    argumentHint: "[task] [--fast|--hard|--deep|--parallel|--two|--debate|--ultra] [--tdd|--no-tasks] [--html] [--ak-render] [--github] [--wiki] [--advice] [--yagni] [--skip-journal] [--no-antv|--no-diagram-design|--no-editorial-visuals] OR [archive|red-team|validate]",
+    argumentHint: "[task] [--auto|--fast|--hard|--deep|--parallel|--two|--debate|--ultra] [--tdd|--no-tasks] [--html] [--ak-render] [--github] [--wiki] [--advice] [--yagni] [--skip-journal] [--no-antv|--no-diagram-design|--no-editorial-visuals] OR [archive|red-team|validate]",
     args: ["[task]"],
     subcommands: ["archive", "red-team", "validate"],
-    flags: ["--advice", "--ak-render", "--debate", "--deep", "--fast", "--github", "--hard", "--html", "--no-antv", "--no-diagram-design", "--no-editorial-visuals", "--no-tasks", "--parallel", "--skip-journal", "--tdd", "--two", "--ultra", "--wiki", "--yagni"],
+    flags: ["--advice", "--ak-render", "--auto", "--debate", "--deep", "--fast", "--github", "--hard", "--html", "--no-antv", "--no-diagram-design", "--no-editorial-visuals", "--no-tasks", "--parallel", "--skip-journal", "--tdd", "--two", "--ultra", "--wiki", "--yagni"],
   },
   {
     id: "ak-play",
@@ -1963,10 +1963,10 @@ export const akMarketingSkills: AkSkillEntry[] = withAkInvocation([
     description: "Run unit, integration, e2e and UI tests with coverage analysis, build verification, visual regression and QA reports.",
     descriptionVi: "Chạy unit, integration, e2e và UI test, kèm phân tích coverage, kiểm tra build, visual regression và báo cáo QA.",
     category: "testDebug",
-    argumentHint: "[context] OR ui [url] OR create|optimize|audit [scope] [--advice] [--ultra] [--interview]",
-    subcommands: ["ui", "create", "optimize", "audit"],
+    argumentHint: "[context] OR run|exec [context] OR ui [url] OR create|update|optimize|audit|review [scope] [--report] [--advice] [--ultra] [--interview]",
+    subcommands: ["run", "exec", "ui", "create", "update", "optimize", "audit", "review"],
     args: ["[context]", "[url]"],
-    flags: ["--advice", "--interview", "--ultra"],
+    flags: ["--advice", "--interview", "--report", "--ultra"],
   },
   {
     id: "ak-ui-ux-pro-max",
@@ -2126,38 +2126,27 @@ export interface AkBetaPreviewItem {
 /**
  * Engineer Beta Preview: beta-only skills (origin/dev minus origin/main) plus core skills with
  * notable beta-only changes. Drop entries once the change reaches stable. Commands use the runtime
- * name ak-<slug>. Source: kits/core/skills/ak-test/SKILL.md argument-hint, origin/dev (v3.2.0-beta.10)
- * vs origin/main (v3.1.0).
+ * name ak-<slug>. Source: kits/engineer/skills/ak-ship/SKILL.md argument-hint, Flags table and
+ * Step 5b, origin/dev (v3.4.0-beta.13) vs origin/main (v3.3.2).
  */
 export const akEngineerBetaPreview: AkBetaPreviewItem[] = [
   {
-    id: "ak-test",
-    command: "/ak:test",
-    commandCodex: "$ak:test",
-    description: "New `update` mode: maps the tests a behavior or contract change affects and changes an assertion only where the accepted contract changed. `run` and `exec` are explicit names for the default test run, and `review` is another name for `audit`. `--report` (with `audit`, `review` or `optimize`) only writes findings or the proposed plan as a report and changes no test, CI workflow or config.",
-    descriptionVi: "Thêm chế độ `update`: tìm các test bị ảnh hưởng khi hành vi hoặc contract thay đổi, và chỉ sửa assertion ở đúng chỗ contract đã được chấp nhận thay đổi. `run` và `exec` là tên gọi rõ ràng cho lần chạy test mặc định, còn `review` là tên khác của `audit`. `--report` (đi với `audit`, `review` hoặc `optimize`) chỉ ghi phát hiện hoặc kế hoạch đề xuất thành báo cáo, không sửa test, workflow CI hay cấu hình nào.",
+    id: "ak-ship",
+    command: "/ak:ship",
+    commandCodex: "$ak:ship",
+    description: "New merge-risk step after tests and local review, before any commit, push or PR: a fresh reviewer that only reads scores the diff that ships, in-scope fixes follow, and it rescores at most once. A high rating is reported, not blocking. `--skip-risk` skips the score and fixes; the change outline is still drawn.",
+    descriptionVi: "Thêm bước chấm rủi ro merge sau khi test và review cục bộ, trước mọi commit, push hay PR: một reviewer mới, chỉ đọc, chấm điểm phần diff sẽ ship, sau đó sửa trong phạm vi task và chấm lại tối đa một lần. Mức rủi ro cao chỉ được báo, không chặn. `--skip-risk` bỏ qua bước chấm và sửa; bản tóm lược thay đổi (change outline) vẫn được tạo.",
     badge: "enhanced",
-    args: ["run", "exec", "update", "review"],
-    flags: ["--report"],
+    flags: ["--skip-risk"],
   },
 ];
 
 /**
  * Marketing Beta Preview. Marketing inherits core, so it reuses the engineer "enhanced" entries
  * for skills the marketing kit also ships. Add marketing-only beta skills, beta-only core skills and upgrades here explicitly.
+ * Empty: the marketing kit does not ship ak-ship, and ak-test's beta changes reached stable (v3.3.2).
  */
-export const akMarketingBetaPreview: AkBetaPreviewItem[] = [
-  {
-    id: "ak-test",
-    command: "/ak:test",
-    commandCodex: "$ak:test",
-    description: "New `update` mode: maps the tests a behavior or contract change affects and changes an assertion only where the accepted contract changed. `run` and `exec` are explicit names for the default test run, and `review` is another name for `audit`. `--report` (with `audit`, `review` or `optimize`) only writes findings or the proposed plan as a report and changes no test, CI workflow or config.",
-    descriptionVi: "Thêm chế độ `update`: tìm các test bị ảnh hưởng khi hành vi hoặc contract thay đổi, và chỉ sửa assertion ở đúng chỗ contract đã được chấp nhận thay đổi. `run` và `exec` là tên gọi rõ ràng cho lần chạy test mặc định, còn `review` là tên khác của `audit`. `--report` (đi với `audit`, `review` hoặc `optimize`) chỉ ghi phát hiện hoặc kế hoạch đề xuất thành báo cáo, không sửa test, workflow CI hay cấu hình nào.",
-    badge: "enhanced",
-    args: ["run", "exec", "update", "review"],
-    flags: ["--report"],
-  },
-];
+export const akMarketingBetaPreview: AkBetaPreviewItem[] = [];
 
 export const akEngineerSkillCount = akEngineerSkills.length;
 export const akMarketingSkillCount = akMarketingSkills.length;

@@ -3,7 +3,7 @@
   "hash": "c8a768ac1e0aa11a5c68d53b55d1ec5b32dc5c333a0290c7c2720b094581905a",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-ui-styling/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.828Z",
+  "pinnedAt": "2026-12-06T13:46:18.826Z",
   "snapshot": {
     "name": "ak-ui-styling",
     "description": "Style UIs with shadcn/ui (Radix UI + Tailwind CSS): accessible components, themes, dark mode, responsive layouts, design systems.",

@@ -3,7 +3,7 @@
   "hash": "676c543883397b31788a5a2f81dfe9544e013ff4532f652ee3b02296f1cb44de",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-vibe/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.829Z",
+  "pinnedAt": "2026-12-06T13:46:18.826Z",
   "snapshot": {
     "name": "ak-vibe",
     "description": "Run the vibe pipeline to PR readiness: worktree, plan, cook/fix, code-review, ship, review-pr; --both ships beta then stable, --ultra verifies, --advice uses kongming.",

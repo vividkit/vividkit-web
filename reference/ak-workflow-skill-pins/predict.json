@@ -3,7 +3,7 @@
   "hash": "aab879506abccc7a2eccfe019153d69423baa24a615645a397eaec3504188d0d",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-predict/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.827Z",
+  "pinnedAt": "2026-12-06T13:46:18.825Z",
   "snapshot": {
     "name": "ak-predict",
     "description": "Have 5 expert personas debate a change to catch architecture, security, performance and UX issues early.",

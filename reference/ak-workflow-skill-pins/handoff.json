@@ -3,7 +3,7 @@
   "hash": "50bafba140bb03f6c0343a5c7e18f42b244ad4904441c29a19245aa3a5ea44be",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/core/skills/ak-handoff/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.827Z",
+  "pinnedAt": "2026-12-06T13:46:18.825Z",
   "snapshot": {
     "name": "ak-handoff",
     "description": "Write a redacted Markdown continuation contract for a fresh coding agent; --dispatch --agent hands it to a chosen runtime via orchestrate.",

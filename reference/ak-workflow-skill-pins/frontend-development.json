@@ -3,7 +3,7 @@
   "hash": "7fae0c32dfc287a18a1b718e2ca64d828431ee6f3539fa87268a8df05c36e3a2",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-frontend-development/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.826Z",
+  "pinnedAt": "2026-12-06T13:46:18.825Z",
   "snapshot": {
     "name": "ak-frontend-development",
     "description": "Build React/TypeScript frontends with Suspense, lazy loading, useSuspenseQuery, MUI v7 and TanStack Router.",

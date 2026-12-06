@@ -3,7 +3,7 @@
   "hash": "90b9d5e8f4271442c5e195f458b81c45835b335f8244f8ecfdd726e01c0a4fd7",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/core/skills/ak-fix/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.826Z",
+  "pinnedAt": "2026-12-06T13:46:18.825Z",
   "snapshot": {
     "name": "ak-fix",
     "description": "Fix bugs, test failures, type and lint errors, log errors, UI defects and CI/CD failures with intelligent routing.",
