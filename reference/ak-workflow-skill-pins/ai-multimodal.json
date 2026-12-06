@@ -3,7 +3,7 @@
   "hash": "1a41e04af0d3b06fa14e05e0013fdd310bca423cacffbb6a947b16ca4806dc68",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/core/skills/ak-ai-multimodal/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.825Z",
+  "pinnedAt": "2026-12-06T13:46:18.824Z",
   "snapshot": {
     "name": "ak-ai-multimodal",
     "description": "Analyze and generate image, audio, video and document content, falling back from native vision to the Multix CLI and live provider catalogs.",

@@ -3,7 +3,7 @@
   "hash": "40cd83b26f6471bd92c47978af35f6f082e7f3a6fc7566011c1b5b46fc0c347c",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/core/skills/ak-journal/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.827Z",
+  "pinnedAt": "2026-12-06T13:46:18.825Z",
   "snapshot": {
     "name": "ak-journal",
     "description": "Write chronological technical journals that preserve work history without replacing current docs or ADRs.",

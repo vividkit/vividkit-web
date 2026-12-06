@@ -3,7 +3,7 @@
   "hash": "bae3bb8b34c07d9afbd1a65d6bed6276d9242944ce00ac9a7a1db3ce764c5918",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-advise/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.823Z",
+  "pinnedAt": "2026-12-06T13:46:18.823Z",
   "snapshot": {
     "name": "ak-advise",
     "description": "Interview until user and agent share the outcome picture, preview it, then give evidence-backed advice.",

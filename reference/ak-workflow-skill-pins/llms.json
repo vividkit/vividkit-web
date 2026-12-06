@@ -3,7 +3,7 @@
   "hash": "3403c6470c20042ac6105a4dc1ed9d8261230fb5c105fe941f7f2f7367a93107",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-llms/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.827Z",
+  "pinnedAt": "2026-12-06T13:46:18.825Z",
   "snapshot": {
     "name": "ak-llms",
     "description": "Generate llms.txt, llms-full.txt and per-page .md variants from docs or a codebase scan per the llmstxt.org spec.",

@@ -3,7 +3,7 @@
   "hash": "3636b0403a588aa8c4f7956982ef7a5bd1b95c2c3f6880e753a6ddae3ae830d4",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/core/skills/ak-docs/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.826Z",
+  "pinnedAt": "2026-12-06T13:46:18.824Z",
   "snapshot": {
     "name": "ak-docs",
     "description": "Create, refresh, summarize or audit project docs and root CLAUDE.md/AGENTS.md, mining DO/DON'T rules from git/CI and --source markers.",

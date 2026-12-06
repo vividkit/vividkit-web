@@ -3,7 +3,7 @@
   "hash": "167ab937fde76f87aab846f976e14e8b6d94c55e2f065c7fb9aee19cbf8de5d9",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-databases/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.826Z",
+  "pinnedAt": "2026-12-06T13:46:18.824Z",
   "snapshot": {
     "name": "ak-databases",
     "description": "Design schemas and SQL/NoSQL queries for MongoDB and PostgreSQL: aggregation, indexes, migrations, replication, performance, psql CLI.",

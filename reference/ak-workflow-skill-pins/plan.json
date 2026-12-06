@@ -1,14 +1,14 @@
 {
   "slug": "plan",
-  "hash": "17f19434ffc87caf3df886f375930d34d416c992c5f0f7295af68b0fca8d4d60",
+  "hash": "2515053ba8015b96cc12a2f47751c33e167d1755c534c594b2da3c2d0e543c39",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/core/skills/ak-plan/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.827Z",
+  "pinnedAt": "2026-12-06T13:46:18.825Z",
   "snapshot": {
     "name": "ak-plan",
     "description": "Create, validate or review implementation plans with acceptance criteria and executable phases; cook implements them.",
     "when_to_use": "Invoke when work needs phases, architecture or a roadmap.",
-    "argument_hint": "[task] [--fast|--hard|--deep|--parallel|--two|--debate|--ultra] [--tdd|--no-tasks] [--html] [--ak-render] [--github] [--wiki] [--advice] [--yagni] [--skip-journal] [--no-antv|--no-diagram-design|--no-editorial-visuals] OR [archive|red-team|validate]",
+    "argument_hint": "[task] [--auto|--fast|--hard|--deep|--parallel|--two|--debate|--ultra] [--tdd|--no-tasks] [--html] [--ak-render] [--github] [--wiki] [--advice] [--yagni] [--skip-journal] [--no-antv|--no-diagram-design|--no-editorial-visuals] OR [archive|red-team|validate]",
     "version": null
   }
 }

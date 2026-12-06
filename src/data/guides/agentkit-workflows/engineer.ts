@@ -608,6 +608,11 @@ export const akEngineerWorkflows: AkWorkflow[] = withAkInvocation([
         isSkill: true,
         optionalModes: [
           {
+            flag: "--auto",
+            note: "default, same as passing no mode flag: plan picks the mode from task complexity (not cook's auto-approve --auto)",
+            noteVi: "mặc định, giống khi không truyền mode flag nào: plan tự chọn mode theo độ phức tạp của task (khác --auto tự duyệt của cook)",
+          },
+          {
             flag: "--hard",
             note: "complex work needing research + red-team",
             noteVi: "việc phức tạp cần research + red-team",
@@ -1871,6 +1876,13 @@ export const akEngineerWorkflows: AkWorkflow[] = withAkInvocation([
         descriptionVi: "API + toàn vẹn dữ liệu",
         command: "/ak:test",
         isSkill: true,
+        optionalModes: [
+          {
+            flag: "update",
+            note: "existing tests fail because the API or schema changed on purpose: change an assertion only where the accepted contract changed",
+            noteVi: "test cũ fail vì API hoặc schema được cố ý đổi: chỉ sửa assertion ở đúng chỗ contract đã được chấp nhận thay đổi",
+          },
+        ],
         color: "bg-teal-500/10 dark:bg-teal-500/20 text-teal-600 dark:text-teal-400",
       },
 {

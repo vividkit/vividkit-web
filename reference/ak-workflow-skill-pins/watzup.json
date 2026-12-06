@@ -3,7 +3,7 @@
   "hash": "8ce750d3f0d9e81b0e8f07e77a4943b718253808bddb542dbd8d76b3293eeb95",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/core/skills/ak-watzup/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.830Z",
+  "pinnedAt": "2026-12-06T13:46:18.826Z",
   "snapshot": {
     "name": "ak-watzup",
     "description": "Write short handoff reports from Git branches, remote refs, worktrees, unfinished plans and roadmap docs with ranked next steps.",

@@ -3,7 +3,7 @@
   "hash": "550930389a89e028016d0ef45f7ebc1c96980ffa3186390e3c1073eac36b78c3",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-mcp-builder/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.827Z",
+  "pinnedAt": "2026-12-06T13:46:18.825Z",
   "snapshot": {
     "name": "ak-mcp-builder",
     "description": "Build, upgrade, test and publish MCP servers (spec 2026-07-28, TypeScript SDK v2, Python mcp v2 MCPServer), OAuth, evals, MCP Registry.",

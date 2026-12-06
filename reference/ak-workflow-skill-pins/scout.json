@@ -3,7 +3,7 @@
   "hash": "9307ec0ac6befcf76f71fef1f49121e17a7bffe8e5c3d38d75ea73e707aff176",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/core/skills/ak-scout/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.828Z",
+  "pinnedAt": "2026-12-06T13:46:18.826Z",
   "snapshot": {
     "name": "ak-scout",
     "description": "Scout a codebase fast with native search, optional Explore agents and user-permitted OpenCode probes.",

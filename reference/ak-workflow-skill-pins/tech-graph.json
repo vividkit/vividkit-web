@@ -3,7 +3,7 @@
   "hash": "902b0f58c82536f11d43f3fd0f376d2884c7495fb57b906069b3993091bc2405",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/core/skills/ak-tech-graph/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.828Z",
+  "pinnedAt": "2026-12-06T13:46:18.826Z",
   "snapshot": {
     "name": "ak-tech-graph",
     "description": "Generate publish-grade SVG+PNG technical diagrams such as architecture, data flow, flowchart, sequence or concept maps in 7 visual styles.",

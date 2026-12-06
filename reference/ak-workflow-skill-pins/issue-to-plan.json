@@ -3,7 +3,7 @@
   "hash": "84265d3bc9f7955c068e3fb6f1bd221a8b4371c2bac1d3ce5645bb3e6c30330f",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-issue-to-plan/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.827Z",
+  "pinnedAt": "2026-12-06T13:46:18.825Z",
   "snapshot": {
     "name": "ak-issue-to-plan",
     "description": "Turn a GitHub issue into a validated plan: scout, pass a hard brainstorm gate, plan with --html --wiki, validate, red-team, push a plan branch.",

@@ -3,7 +3,7 @@
   "hash": "9f1287af510b79f00ef8a223160f1ddd9bf43cce5c3a4e80558173a471e4b8e0",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/core/skills/ak-git/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.826Z",
+  "pinnedAt": "2026-12-06T13:46:18.825Z",
   "snapshot": {
     "name": "ak-git",
     "description": "Run Git staging, commits, pushes and merges with conventional commits, auto-split by type/scope, and secret scanning.",

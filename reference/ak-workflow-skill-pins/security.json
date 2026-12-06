@@ -3,7 +3,7 @@
   "hash": "8b9d1563272953b09512fc273bc9e5d9a2c743d502886fdc5eb469fa194457b6",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-security/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.828Z",
+  "pinnedAt": "2026-12-06T13:46:18.826Z",
   "snapshot": {
     "name": "ak-security",
     "description": "Audit code and dependencies for vulnerabilities, OWASP issues, leaked secrets and vulnerable packages, with optional STRIDE and auto-fix.",

@@ -3,7 +3,7 @@
   "hash": "3a24b97cb5e27d6bac29f83401d018229d8ab9429138ccfddeb246dd2614e976",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-goal-warmup/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.826Z",
+  "pinnedAt": "2026-12-06T13:46:18.825Z",
   "snapshot": {
     "name": "ak-goal-warmup",
     "description": "Prepare a long /goal or autonomous run: lock a user-approved Outcome Contract, plan without drift, preflight, hand off Ready/Blocked/Decision; never auto-starts /goal.",

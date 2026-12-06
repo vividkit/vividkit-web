@@ -3,7 +3,7 @@
   "hash": "af23074457b505bec5bed7339217b8ab7f0c3bb46402c37676651c9cc176771a",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-backend-development/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.825Z",
+  "pinnedAt": "2026-12-06T13:46:18.824Z",
   "snapshot": {
     "name": "ak-backend-development",
     "description": "Implement server code in Node.js, Python or Go (Express, NestJS, FastAPI, Django): endpoints, services, data access, auth, tests.",

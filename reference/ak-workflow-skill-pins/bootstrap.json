@@ -3,7 +3,7 @@
   "hash": "8e3c616d8c362f7a33d38c99de618b7c1bdfea634360b98737f6c51fd5ad7c8d",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-bootstrap/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.825Z",
+  "pinnedAt": "2026-12-06T13:46:18.824Z",
   "snapshot": {
     "name": "ak-bootstrap",
     "description": "Bootstrap web, mobile, CLI, API, MCP, WebMCP or library projects via ak-cook, ak-code-review, ak-enhance-ux-ax --auto and optional verified release; no planning.",

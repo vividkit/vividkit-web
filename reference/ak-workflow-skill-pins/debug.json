@@ -3,7 +3,7 @@
   "hash": "649014edb29eca1c9daa05317d1d0541573cb8830e614eb1af305a4fdfa42ae2",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/core/skills/ak-debug/SKILL.md",
-  "pinnedAt": "2026-11-02T21:11:20.826Z",
+  "pinnedAt": "2026-12-06T13:46:18.824Z",
   "snapshot": {
     "name": "ak-debug",
     "description": "Debug failing or misbehaving code by proving the root cause before any fix; diagnose why something fails, gives wrong output or is flaky in CI.",
