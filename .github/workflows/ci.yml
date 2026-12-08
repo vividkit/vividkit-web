@@ -1,0 +1,30 @@
+name: CI
+
+# Offline, deterministic checks only. The audit:ak-* scripts need local ak-cli / ak-docs
+# checkouts or the network, so maintainers run them by hand (see README "VividKit Maintainer Skills").
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Typecheck, agent-docs sync, build, and dist inline-code ratchet.
+      - run: pnpm run verify
