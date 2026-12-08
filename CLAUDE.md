@@ -9,6 +9,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **IMPORTANT:** Sacrifice grammar for the sake of concision when writing reports.
 **IMPORTANT:** In reports, list any unresolved questions at the end, if any.
 
+## Checks
+
+- `pnpm run check`: typecheck (`astro check`). `pnpm run build` does **not** typecheck.
+- `pnpm run verify`: typecheck + build + offline guide checks. CI runs the same command.
+
 ## UI/Styling Conventions
 
 - **Code snippet boxes**: Always support both light and dark mode
@@ -16,7 +21,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   - Text: `text-slate-700 dark:text-slate-200`
   - Command highlights: `text-purple-600 dark:text-purple-400`
   - Secondary text: `text-slate-500 dark:text-slate-400`
-- **Inline code in prose**: Text wrapped in backticks inside rendered guide copy must become a real `<code>` element, not visible literal backticks. Style it for both light and dark mode, e.g. `bg-slate-100 dark:bg-slate-800/90`, `text-slate-800 dark:text-slate-100`, and a subtle border.
+- **Inline code in prose**: Text wrapped in backticks inside rendered guide copy must become a real `<code>` element, not visible literal backticks. Style it for both light and dark mode, e.g. `bg-slate-100 dark:bg-slate-800/90`, `text-slate-800 dark:text-slate-100`, and a subtle border. `scripts/check-dist-inline-code.mjs` (part of `pnpm run verify`) fails on new offenders.
 
 ## AgentKit / Guide Writing Conventions
 
