@@ -3,7 +3,7 @@
  *
  * Consumed by:
  *   - src/pages/llms.txt.ts        → curated /llms.txt index (links + descriptions)
- *   - src/integrations/llms-full-txt.mjs → /llms-full.txt (inlines each guide's text)
+ *   - scripts/generate-llms-full.mjs → /llms-full.txt (postbuild; inlines each guide's text)
  *
  * Plain .mjs (no types) so both the Vite/TS route and the Node build-time
  * integration can import it without a build step.

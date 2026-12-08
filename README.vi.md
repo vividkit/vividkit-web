@@ -109,6 +109,8 @@ Chi tiết từng skill xem `skills/vk-*/SKILL.md`.
 | `pnpm run dev` | Chạy local dev server tại `localhost:4321` |
 | `pnpm run build` | Build production site sang `./dist/` |
 | `pnpm run preview` | Preview build local |
+| `pnpm run check` | Kiểm tra type (`astro check`); `build` không kiểm tra type |
+| `pnpm run verify` | Kiểm tra type + build + các check guide chạy offline (CI chạy lệnh này) |
 
 ## 📁 Cấu trúc dự án
 

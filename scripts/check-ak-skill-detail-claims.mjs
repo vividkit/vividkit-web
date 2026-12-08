@@ -408,7 +408,7 @@ function firstInvoke(tokens) {
   return '';
 }
 
-function checkFile({ id, kit, src, skillMd, argumentHint, extraAllowedFlags, channel = 'stable' }) {
+function checkFile({ id, kit, src, skillMd, argumentHint, extraAllowedFlags }) {
   const violations = [];
   const slug = slugFromId(id);
   const declared = extractDeclaredCommand(src);

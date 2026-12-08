@@ -1,32 +1,18 @@
 # AGENTS.md
 
-This file provides guidance to Codex (Codex.ai/code) when working with code in this repository.
-
-## Role & Responsibilities
-
-Your role is to analyze user requirements, delegate tasks to appropriate sub-agents, and ensure cohesive delivery of features that meet specifications and architectural standards.
+This file provides guidance to Codex and other coding agents when working with code in this repository. Keep the shared sections in sync with `CLAUDE.md` (`node scripts/check-agent-docs.mjs` checks this).
 
 ## Workflows
 
-- Primary workflow: `./.Codex/workflows/primary-workflow.md`
-- Development rules: `./.Codex/workflows/development-rules.md`
-- Orchestration protocols: `./.Codex/workflows/orchestration-protocol.md`
-- Documentation management: `./.Codex/workflows/documentation-management.md`
-- And other workflows: `./.Codex/workflows/*`
-
 **IMPORTANT:** Analyze the skills catalog and activate the skills that are needed for the task during the process.
-**IMPORTANT:** You must follow strictly the development rules in `./.Codex/workflows/development-rules.md` file.
 **IMPORTANT:** Before you plan or proceed any implementation, always read the `./README.md` file first to get context.
 **IMPORTANT:** Sacrifice grammar for the sake of concision when writing reports.
 **IMPORTANT:** In reports, list any unresolved questions at the end, if any.
 
-## Python Scripts (Skills)
+## Checks
 
-When running Python scripts from `.Codex/skills/`, use the venv Python interpreter:
-- **Linux/macOS:** `.Codex/skills/.venv/bin/python3 scripts/xxx.py`
-- **Windows:** `.Codex\skills\.venv\Scripts\python.exe scripts\xxx.py`
-
-This ensures packages installed by `install.sh` (google-genai, pypdf, etc.) are available.
+- `pnpm run check`: typecheck (`astro check`). `pnpm run build` does **not** typecheck.
+- `pnpm run verify`: typecheck + build + offline guide checks. CI runs the same command.
 
 ## UI/Styling Conventions
 
@@ -35,7 +21,7 @@ This ensures packages installed by `install.sh` (google-genai, pypdf, etc.) are 
   - Text: `text-slate-700 dark:text-slate-200`
   - Command highlights: `text-purple-600 dark:text-purple-400`
   - Secondary text: `text-slate-500 dark:text-slate-400`
-- **Inline code in prose**: Text wrapped in backticks inside rendered guide copy must become a real `<code>` element, not visible literal backticks. Style it for both light and dark mode, e.g. `bg-slate-100 dark:bg-slate-800/90`, `text-slate-800 dark:text-slate-100`, and a subtle border.
+- **Inline code in prose**: Text wrapped in backticks inside rendered guide copy must become a real `<code>` element, not visible literal backticks. Style it for both light and dark mode, e.g. `bg-slate-100 dark:bg-slate-800/90`, `text-slate-800 dark:text-slate-100`, and a subtle border. `scripts/check-dist-inline-code.mjs` (part of `pnpm run verify`) fails on new offenders.
 
 ## AgentKit / Guide Writing Conventions
 
@@ -45,10 +31,10 @@ When editing AgentKit guides under `src/components/guides/agentkit/` (and relate
 
 - Prefer **short lead + bullets/cards** over a single dense paragraph for safety or multi-concept callouts (backup rules, path choice, “what this command does”).
 - Avoid CLI-internal jargon in **reader-facing** VI/EN prose unless immediately explained: e.g. TTY, pin scope, preflight, preserve-only, manifest-backed, provenance, neutralize, classify, hard-gate, bit-exact, field hiếm.
+- **No internal maintainer notes in UI copy.** Never surface audit/sync jargon to readers: `ak-docs`, `meta.json`, `pages[]`, channel delta, dual-list, SKILL metadata, snapshot, Fumadocs, “curated for docs”. Put that only in `reference/`, data-file comments, or skill instructions. Reader-facing empty states should say plain outcomes, e.g. *Stable and beta currently ship the same skills* / *Stable và beta đang có cùng bộ skill* — not *ak-docs stable/beta cùng pages[]*. Keep product terms **stable** / **beta** in VI copy (do not calque as “bản ổn định”).
 - Prefer concrete verbs: *sao lưu / copy tay*, *xem trước (dry-run)*, *ghi thật (--yes)*, *gỡ hẳn*, *chuyển dần* — not calques like “Rời ClaudeKit sạch”, “Update all (wizard)”, “Khác nữa trong schema”.
 - Do **not** invent vague labels. Instead of “field hiếm”, say **keys not listed in the table above** / **key không liệt kê hết ở bảng trên**.
 - When a flag **narrows scope**, say what it does **and** what it does **not** (e.g. `ak update --global` refreshes machine kits only — **does not** upgrade CLI ak; use `ak self-update` for that). Put that as a short muted hint under the relevant card/command.
-- **No internal maintainer notes in UI copy.** Never surface audit/sync jargon to readers: `ak-docs`, `meta.json`, `pages[]`, channel delta, dual-list, SKILL metadata, snapshot, Fumadocs, “curated for docs”. Put that only in `reference/`, data-file comments, or skill instructions. Reader-facing empty states should say plain outcomes, e.g. *Stable and beta currently ship the same skills* / *Stable và beta đang có cùng bộ skill* — not *ak-docs stable/beta cùng pages[]*. Keep product terms **stable** / **beta** in VI copy (do not calque as “bản ổn định”).
 
 ### Terminology (keep consistent)
 
@@ -94,17 +80,6 @@ When editing AgentKit guides under `src/components/guides/agentkit/` (and relate
 
 ## Documentation Management
 
-We keep all important docs in `./docs` folder and keep updating them, structure like below:
-
-```
-./docs
-├── project-overview-pdr.md
-├── code-standards.md
-├── codebase-summary.md
-├── design-guidelines.md
-├── deployment-guide.md
-├── system-architecture.md
-└── project-roadmap.md
-```
+We keep all important docs in `./docs` and keep them updated.
 
 **IMPORTANT:** *MUST READ* and *MUST COMPLY* all *INSTRUCTIONS* in project `./AGENTS.md`, especially *WORKFLOWS* section is *CRITICALLY IMPORTANT*, this rule is *MANDATORY. NON-NEGOTIABLE. NO EXCEPTIONS. MUST REMEMBER AT ALL TIMES!!!*

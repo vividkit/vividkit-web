@@ -5,7 +5,11 @@
  * (Codex); v2 used /ak:<slug>. Most guide data is still authored in the older colon form; everything
  * rendered passes through akInvocationText, which rewrites it to the separator below.
  */
-export const AK_STABLE_SKILL_SEPARATOR: ':' | '-' = '-';
+export type AkSkillSeparator = ':' | '-';
+
+// Widened on purpose: a plain annotation lets TS narrow the constant to '-', which makes the
+// `=== ':'` branches below a type error. Flip the value here when stable changes separator.
+export const AK_STABLE_SKILL_SEPARATOR = '-' as AkSkillSeparator;
 
 /** True only if stable used the v2 colon form, i.e. beta would differ from stable and need a callout. */
 export const akStableUsesColon = AK_STABLE_SKILL_SEPARATOR === ':';

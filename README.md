@@ -111,6 +111,8 @@ See `skills/vk-*/SKILL.md` for per-skill details.
 | `pnpm run dev` | Start local dev server at `localhost:4321` |
 | `pnpm run build` | Build production site to `./dist/` |
 | `pnpm run preview` | Preview build locally |
+| `pnpm run check` | Typecheck (`astro check`); `build` does not typecheck |
+| `pnpm run verify` | Typecheck + build + offline guide checks (what CI runs) |
 
 ## 📁 Project Structure
 

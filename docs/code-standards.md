@@ -784,7 +784,7 @@ try {
 
 Before committing, verify:
 
-- [ ] TypeScript strict mode passes (`pnpm run build`)
+- [ ] `pnpm run verify` passes (typecheck + build + offline guide checks; `pnpm run build` alone does not typecheck)
 - [ ] No `any` types used
 - [ ] Components have typed `Props` interface
 - [ ] i18n keys are valid and consistent
@@ -814,7 +814,8 @@ pnpm run astro        # Astro CLI access
 
 ### Validation
 ```bash
-astro check          # Type check all files
+pnpm run check       # Type check all files (astro check)
+pnpm run verify      # check + build + agent-docs + dist inline-code checks (same as CI)
 ```
 
 ### Code Formatting (Manual)
