@@ -22,8 +22,8 @@ const data: SkillInfographic = {
       "number": 2,
       "titleEn": "Resolve destination",
       "titleVi": "Xác định nơi ghi",
-      "descEn": "Write plans/handoffs/<slug>-<YYYYMMDD-HHmm>.md under an existing plans root, or a workspace-local --output path. Ask before writing if no plans root exists. Also scan legacy plans/reports/handoff-*.md.",
-      "descVi": "Ghi plans/handoffs/<slug>-<YYYYMMDD-HHmm>.md khi đã có plans root, hoặc path --output trong workspace. Hỏi trước khi ghi nếu chưa có plans root. Vẫn quét file cũ plans/reports/handoff-*.md."
+      "descEn": "Write plans/handoffs/<YYYYMMDD-HHmm>-<slug>.md under an existing plans root, or a workspace-local --output path. Ask before writing if no plans root exists. Also scan legacy plans/reports/handoff-*.md.",
+      "descVi": "Ghi plans/handoffs/<YYYYMMDD-HHmm>-<slug>.md khi đã có plans root, hoặc path --output trong workspace. Hỏi trước khi ghi nếu chưa có plans root. Vẫn quét file cũ plans/reports/handoff-*.md."
     },
     {
       "number": 3,
@@ -43,8 +43,8 @@ const data: SkillInfographic = {
       "number": 5,
       "titleEn": "Fill report schema",
       "titleVi": "Điền schema report",
-      "descEn": "Include the verified handoff content: title, time, focus, goal, current state, decisions and rejected approaches, verification, files and pointers, open work, and a fresh-agent prompt.",
-      "descVi": "Gồm nội dung handoff đã xác minh: tiêu đề, thời gian, trọng tâm, mục tiêu, trạng thái hiện tại, quyết định và hướng bị loại, verification, file và pointer, việc còn mở, và prompt cho agent mới."
+      "descEn": "Keep the nine required H2 sections in order: Mission and current status, Scope and guardrails, Current state, Decisions and rationale, Work performed, Verification, Open risks and blockers, Exact next actions, and Source pointers. Mark the first step in Exact next actions as **First safe step**.",
+      "descVi": "Giữ đủ chín mục H2 bắt buộc theo đúng thứ tự: Mission and current status, Scope and guardrails, Current state, Decisions and rationale, Work performed, Verification, Open risks and blockers, Exact next actions và Source pointers. Đánh dấu bước đầu tiên trong Exact next actions là **First safe step**."
     },
     {
       "number": 6,
@@ -62,18 +62,18 @@ const data: SkillInfographic = {
     },
     {
       "number": 8,
-      "titleEn": "Write matching outputs",
-      "titleVi": "Ghi hai output khớp nhau",
-      "descEn": "Return one fenced Markdown block in the response and save the same content as the timestamped report.",
-      "descVi": "Trả về một fenced Markdown block trong response và lưu cùng nội dung đó thành report có timestamp."
+      "titleEn": "Write file, print path",
+      "titleVi": "Ghi file, in đường dẫn",
+      "descEn": "Save the artifact, then print its absolute path and one continuation line to paste into the next session. The artifact body is not printed in the response.",
+      "descVi": "Lưu artifact, rồi in đường dẫn tuyệt đối và một dòng hướng dẫn tiếp tục để dán vào session kế tiếp. Nội dung artifact không được in ra trong response."
     }
   ],
   "hardGate": {
     "type": "critical",
     "titleEn": "A handoff always creates a project artifact",
     "titleVi": "Handoff luôn tạo artifact trong project",
-    "contentEn": "The Skill writes `plans/reports/handoff-YYYYMMDD-HHmm-<slug>.md`. If the project has no `plans/` directory, it asks you for a safe output location before writing. Without `--dispatch`, `ak-handoff` never launches a runtime, edits code, commits, deletes, or writes outside the workspace. With `--dispatch` it captures the artifact, then hands that one job to `ak-orchestrate`. Credential-looking task text is refused, and an existing output still needs `--force`.",
-    "contentVi": "Skill ghi `plans/reports/handoff-YYYYMMDD-HHmm-<slug>.md`. Nếu project chưa có thư mục `plans/`, Skill hỏi bạn chỗ lưu output an toàn trước khi ghi. Không có `--dispatch` thì `ak-handoff` không chạy runtime, không sửa code, không commit, không xóa và không ghi ra ngoài workspace. Có `--dispatch` thì skill ghi artifact rồi giao đúng một job đó cho `ak-orchestrate`. Nội dung task trông giống credential sẽ bị từ chối, và nếu file output đã có thì vẫn cần `--force`."
+    "contentEn": "The Skill writes `plans/handoffs/<YYYYMMDD-HHmm>-<slug>.md`. If the project has no `plans/` directory, it asks you for a safe output location before writing. Without `--dispatch`, `ak-handoff` never launches a runtime, edits code, commits, deletes, or writes outside the workspace. With `--dispatch` it captures the artifact, then hands that one job to `ak-orchestrate`. Credential-looking task text is refused, and an existing output still needs `--force`.",
+    "contentVi": "Skill ghi `plans/handoffs/<YYYYMMDD-HHmm>-<slug>.md`. Nếu project chưa có thư mục `plans/`, Skill hỏi bạn chỗ lưu output an toàn trước khi ghi. Không có `--dispatch` thì `ak-handoff` không chạy runtime, không sửa code, không commit, không xóa và không ghi ra ngoài workspace. Có `--dispatch` thì skill ghi artifact rồi giao đúng một job đó cho `ak-orchestrate`. Nội dung task trông giống credential sẽ bị từ chối, và nếu file output đã có thì vẫn cần `--force`."
   },
   "corePrinciplesEn": [
     "Write a continuation contract, not a transcript dump.",
@@ -114,8 +114,8 @@ const data: SkillInfographic = {
         "token": "--output PATH",
         "titleEn": "Exact output path",
         "titleVi": "Path output chính xác",
-        "descEn": "Write the handoff to this workspace-local path instead of the auto timestamped plans/reports path. It does not imply overwrite permission.",
-        "descVi": "Ghi handoff vào path nằm trong workspace này thay vì path plans/reports có timestamp tự động. Cờ này không tự cho phép ghi đè.",
+        "descEn": "Write the handoff to this workspace-local path instead of the auto timestamped plans/handoffs path. It does not imply overwrite permission.",
+        "descVi": "Ghi handoff vào path nằm trong workspace này thay vì path plans/handoffs có timestamp tự động. Cờ này không tự cho phép ghi đè.",
         "exampleCommand": "/ak:handoff --output plans/handoffs/oauth-callback.md"
       },
       {
@@ -249,8 +249,8 @@ const data: SkillInfographic = {
       "command": "/ak:handoff",
       "whenEn": "You are about to switch sessions and need a successor-ready contract.",
       "whenVi": "Khi sắp chuyển session và cần contract cho agent kế tiếp.",
-      "expectedEn": "Creates a workspace-local plans/reports Markdown artifact with the verified handoff schema, fills unknowns as “Not captured in this session,” and returns the same content as a fenced Markdown block.",
-      "expectedVi": "Tạo artifact Markdown trong plans/reports của workspace với schema handoff đã xác minh, ghi phần chưa biết là “Not captured in this session,” và trả cùng nội dung dưới dạng fenced Markdown block.",
+      "expectedEn": "Creates a workspace-local plans/handoffs Markdown artifact with the nine required sections, fills unknowns as “Not captured in this session,” and prints the absolute path plus one continuation line instead of the artifact body.",
+      "expectedVi": "Tạo artifact Markdown trong plans/handoffs của workspace với đủ chín mục bắt buộc, ghi phần chưa biết là “Not captured in this session,” và in đường dẫn tuyệt đối kèm một dòng hướng dẫn tiếp tục thay vì nội dung artifact.",
       "recommended": true
     },
     {
@@ -293,12 +293,12 @@ const data: SkillInfographic = {
   "reportOutput": {
     "titleEn": "Handoff report output",
     "titleVi": "Output report handoff",
-    "patternEn": "One fenced Markdown block in the response, matching the content saved to the timestamped report.",
-    "patternVi": "Một fenced Markdown block trong response, khớp với nội dung được lưu vào report có timestamp.",
-    "locationEn": "plans/handoffs/<slug>-YYYYMMDD-HHmm.md by default.",
-    "locationVi": "Mặc định là plans/handoffs/<slug>-YYYYMMDD-HHmm.md.",
-    "descEn": "The response block and saved report must match, and redacted values must not be reconstructable.",
-    "descVi": "Block trong response và report đã lưu phải khớp nhau, và giá trị đã redact không được khôi phục ngược."
+    "patternEn": "The absolute artifact path plus one continuation line: Read <path> and verify the Current state section against the repo before acting.",
+    "patternVi": "Đường dẫn tuyệt đối của artifact kèm một dòng hướng dẫn tiếp tục: Read <path> and verify the Current state section against the repo before acting.",
+    "locationEn": "plans/handoffs/<YYYYMMDD-HHmm>-<slug>.md by default.",
+    "locationVi": "Mặc định là plans/handoffs/<YYYYMMDD-HHmm>-<slug>.md.",
+    "descEn": "The artifact body stays in the file and is not printed in the response. Redacted values are replaced by markers such as [REDACTED:jwt], never the raw value.",
+    "descVi": "Nội dung artifact nằm trong file và không được in ra trong response. Giá trị đã redact được thay bằng marker như [REDACTED:jwt], không bao giờ là giá trị gốc."
   }
 };
 

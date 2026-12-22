@@ -22,50 +22,50 @@ const data: SkillInfographic = {
       "number": 2,
       "titleEn": "Verify deps",
       "titleVi": "Kiểm dependency",
-      "descEn": "Require Node.js 22+, FFmpeg and FFprobe on PATH, and headless Chrome (hyperframes browser ensure); HeyGen credentials (HEYGEN_API_KEY or hyperframes auth login) are only for cloud rendering. Run node scripts/verify-prereqs.mjs before render work.",
-      "descVi": "Cần Node.js 22+, FFmpeg và FFprobe trong PATH, và Chrome headless (hyperframes browser ensure); credential HeyGen (HEYGEN_API_KEY hoặc hyperframes auth login) chỉ dùng cho cloud render. Chạy node scripts/verify-prereqs.mjs trước khi render."
+      "descEn": "Require Node.js 22.19+, FFmpeg and FFprobe on PATH, and headless Chrome (hyperframes browser ensure); HeyGen credentials (HEYGEN_API_KEY or hyperframes auth login) are only for cloud rendering and share links. Run node scripts/verify-prereqs.mjs before render work.",
+      "descVi": "Cần Node.js 22.19+, FFmpeg và FFprobe trong PATH, và Chrome headless (hyperframes browser ensure); credential HeyGen (HEYGEN_API_KEY hoặc hyperframes auth login) chỉ dùng cho cloud render và link chia sẻ. Chạy node scripts/verify-prereqs.mjs trước khi render."
     },
     {
       "number": 3,
       "titleEn": "Pin CLI",
       "titleVi": "Pin CLI",
-      "descEn": "Run every CLI step through npx -y hyperframes@0.8.77 and avoid unpinned npx -y hyperframes commands in scripts or docs.",
-      "descVi": "Chạy mọi bước CLI qua npx -y hyperframes@0.8.77 và tránh lệnh npx -y hyperframes không pin trong script hoặc tài liệu."
+      "descEn": "Run every CLI step through npx -y hyperframes@0.10.11 and avoid unpinned npx -y hyperframes commands in scripts or docs.",
+      "descVi": "Chạy mọi bước CLI qua npx -y hyperframes@0.10.11 và tránh lệnh npx -y hyperframes không pin trong script hoặc tài liệu."
     },
     {
       "number": 4,
       "titleEn": "Scaffold composition",
       "titleVi": "Scaffold composition",
-      "descEn": "Scaffold a new composition with the pinned init command, for example npx -y hyperframes@0.8.77 init my-composition --resolution portrait --non-interactive.",
-      "descVi": "Scaffold composition mới bằng lệnh init đã pin, ví dụ npx -y hyperframes@0.8.77 init my-composition --resolution portrait --non-interactive."
+      "descEn": "Scaffold a new composition with the pinned init command, for example npx -y hyperframes@0.10.11 init my-composition --resolution portrait --non-interactive.",
+      "descVi": "Scaffold composition mới bằng lệnh init đã pin, ví dụ npx -y hyperframes@0.10.11 init my-composition --resolution portrait --non-interactive."
     },
     {
       "number": 5,
       "titleEn": "Edit HTML contract",
       "titleVi": "Sửa HTML theo contract",
-      "descEn": "Author plain HTML: the root carries data-composition-id, data-start=\"0\", data-width, data-height, and usually data-duration; each timed clip carries id, data-start, and data-duration.",
-      "descVi": "Viết HTML thuần: phần root có data-composition-id, data-start=\"0\", data-width, data-height và thường có data-duration; mỗi clip có timing mang id, data-start và data-duration."
+      "descEn": "Author plain HTML: the root carries data-composition-id, data-start=\"0\", data-width, data-height, and usually data-duration; each timed clip carries id, data-start, data-duration, and data-track-index. Prefer a ready-made catalog block (hyperframes add <id>) over hand-building a named visual such as a transition, title, caption style, or chart.",
+      "descVi": "Viết HTML thuần: phần root có data-composition-id, data-start=\"0\", data-width, data-height và thường có data-duration; mỗi clip có timing mang id, data-start, data-duration và data-track-index. Ưu tiên block có sẵn trong catalog (hyperframes add <id>) thay vì tự dựng các visual như transition, title, kiểu caption hay chart."
     },
     {
       "number": 6,
       "titleEn": "Preview",
       "titleVi": "Preview",
-      "descEn": "Run npx -y hyperframes@0.8.77 preview my-composition and open the printed local URL to scrub timing before spending render time.",
-      "descVi": "Chạy npx -y hyperframes@0.8.77 preview my-composition và mở URL local được in ra để scrub timing trước khi tốn thời gian render."
+      "descEn": "Run npx -y hyperframes@0.10.11 preview my-composition and open the printed local URL to scrub timing before spending render time.",
+      "descVi": "Chạy npx -y hyperframes@0.10.11 preview my-composition và mở URL local được in ra để scrub timing trước khi tốn thời gian render."
     },
     {
       "number": 7,
       "titleEn": "Lint, then check",
       "titleVi": "Lint rồi check",
-      "descEn": "Run npx -y hyperframes@0.8.77 lint my-composition for fast feedback, then check as the final gate: it reruns lint and audits runtime errors, failed requests, layout overlap, and contrast in a browser. Use snapshot --at to review key frames without rendering.",
-      "descVi": "Chạy npx -y hyperframes@0.8.77 lint my-composition để có phản hồi nhanh, rồi check làm cổng cuối: nó chạy lại lint và kiểm lỗi runtime, request fail, layout chồng lấn và độ tương phản trong trình duyệt. Dùng snapshot --at để xem khung hình chính mà không cần render."
+      "descEn": "Run npx -y hyperframes@0.10.11 lint my-composition for fast feedback, then check as the final gate: it reruns lint and audits runtime errors, failed requests, layout overlap, and contrast in a browser. Use snapshot --at or snapshot --review to inspect key frames without rendering.",
+      "descVi": "Chạy npx -y hyperframes@0.10.11 lint my-composition để có phản hồi nhanh, rồi check làm cổng cuối: nó chạy lại lint và kiểm lỗi runtime, request fail, layout chồng lấn và độ tương phản trong trình duyệt. Dùng snapshot --at hoặc snapshot --review để xem khung hình chính mà không cần render."
     },
     {
       "number": 8,
       "titleEn": "Render or cloud render",
       "titleVi": "Render hoặc cloud render",
-      "descEn": "Render locally with npx -y hyperframes@0.8.77 render ... --strict --output, or use the separate cloud render top-level command (inspect first with --dry-run) when credential-backed cloud rendering is needed.",
-      "descVi": "Render local bằng npx -y hyperframes@0.8.77 render ... --strict --output, hoặc dùng lệnh top-level cloud render riêng (xem trước bằng --dry-run) khi cần cloud render có credential."
+      "descEn": "Render locally with npx -y hyperframes@0.10.11 render ... --strict --output, or use the separate cloud render top-level command (inspect first with --dry-run) when credential-backed cloud rendering is needed. After hyperframes auth login, the share command uploads the rendered video as a review link.",
+      "descVi": "Render local bằng npx -y hyperframes@0.10.11 render ... --strict --output, hoặc dùng lệnh top-level cloud render riêng (xem trước bằng --dry-run) khi cần cloud render có credential. Sau khi hyperframes auth login, lệnh share tải video đã render lên thành link review."
     }
   ],
   "hardGate": {
@@ -89,14 +89,16 @@ const data: SkillInfographic = {
     "HTML-first vertical/social video",
     "data-* composition timing",
     "Prerequisite verification",
-    "Pinned init/preview/lint/check/render flow",
+    "Pinned init/preview/lint/check/snapshot/render flow",
+    "Catalog blocks and share links for review",
     "Local, cloud, lambda, and cloudrun render routing"
   ],
   "expertiseAreasVi": [
     "Video dọc/social HTML-first",
     "Timing composition bằng data-*",
     "Kiểm prerequisite",
-    "Luồng init/preview/lint/check/render đã pin",
+    "Luồng init/preview/lint/check/snapshot/render đã pin",
+    "Block catalog và link chia sẻ để review",
     "Định tuyến render local, cloud, lambda và cloudrun"
   ],
   "invocation": {
@@ -119,7 +121,7 @@ const data: SkillInfographic = {
       "type": "tool"
     },
     {
-      "name": "hyperframes@0.8.77",
+      "name": "hyperframes@0.10.11",
       "type": "tool"
     },
     {

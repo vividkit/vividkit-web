@@ -12,10 +12,13 @@ const data: SkillInfographic = {
   },
   hardGate: {
     type: 'critical',
+    // titleEn = ak-docs stable Callout title verbatim (check-ak-skill-detail-ak-docs.mjs requires it). The Callout body
+    // predates ak-cli origin/main (v3.4.0), where remove refuses a dirty worktree unless --force; the body below follows
+    // the kit SKILL.md, which wins over ak-docs.
     titleEn: 'Remove force-deletes the worktree checkout',
     titleVi: 'Remove xóa cưỡng bức thư mục worktree',
-    contentEn: 'The bundled remove operation runs a forced worktree removal, so uncommitted changes inside that worktree can be lost. Always inspect status, identify the exact path, and run remove ... --dry-run before approving removal.',
-    contentVi: 'Thao tác remove đi kèm chạy xóa worktree cưỡng bức, nên thay đổi chưa commit trong worktree đó có thể mất. Luôn xem status, xác định đúng đường dẫn và chạy remove ... --dry-run trước khi duyệt việc xóa.',
+    contentEn: 'By default, the bundled remove operation refuses a worktree with changed, untracked, or ignored files and lists them (WORKTREE_DIRTY). Passing --force discards those files. Always inspect status, identify the exact path, and run remove <name-or-path> --dry-run before approving removal; it lists the files the removal would lose.',
+    contentVi: 'Mặc định, thao tác remove đi kèm từ chối xóa worktree còn file đã sửa, file chưa được Git theo dõi hoặc file bị ignore, và liệt kê các file đó (WORKTREE_DIRTY). Thêm --force thì các file đó bị xóa luôn. Luôn xem status, xác định đúng đường dẫn và chạy remove <name-or-path> --dry-run trước khi duyệt việc xóa; lệnh này liệt kê những file sẽ mất nếu xóa.',
   },
   processFlow: [
     { number: 1, titleEn: 'Read repo info', titleVi: 'Đọc thông tin repo', descEn: 'Run node scripts/worktree.cjs info --json, then parse repo type, base branch, projects, root location/source, dirty state, and dirty details.', descVi: 'Chạy node scripts/worktree.cjs info --json, rồi đọc loại repo, base branch, project, vị trí/nguồn root, trạng thái dirty và chi tiết dirty.' },
@@ -24,7 +27,7 @@ const data: SkillInfographic = {
     { number: 4, titleEn: 'Build the slug', titleVi: 'Tạo slug', descEn: 'Convert the feature description to kebab-case up to 50 characters, skipping this step only when --no-prefix was selected.', descVi: 'Đổi mô tả feature thành kebab-case tối đa 50 ký tự, chỉ bỏ qua bước này khi đã chọn --no-prefix.' },
     { number: 5, titleEn: 'Resolve monorepo project', titleVi: 'Chọn project monorepo', descEn: 'For monorepos without a supplied project, ask the user which project path should receive the worktree.', descVi: 'Với monorepo chưa có project được đưa sẵn, hỏi người dùng project path nào sẽ nhận worktree.' },
     { number: 6, titleEn: 'Execute create', titleVi: 'Chạy tạo worktree', descEn: 'Run scripts/worktree.cjs create with standalone or monorepo arguments plus --prefix, --base, --checkout-submodules, --json, --dry-run, or root overrides as needed.', descVi: 'Chạy scripts/worktree.cjs create với tham số standalone hoặc monorepo cùng --prefix, --base, --checkout-submodules, --json, --dry-run hoặc override root khi cần.' },
-    { number: 7, titleEn: 'Install dependencies', titleVi: 'Cài dependency', descEn: 'In the new worktree, install dependencies in the background from the detected lockfile or manifest: bun, pnpm, yarn, npm, poetry, pip, cargo, or go.', descVi: 'Trong worktree mới, cài dependency nền theo lockfile hoặc manifest đã phát hiện: bun, pnpm, yarn, npm, poetry, pip, cargo hoặc go.' },
+    { number: 7, titleEn: 'Install dependencies', titleVi: 'Cài dependency', descEn: 'Only when the work needs dependencies and the new worktree lacks a usable environment, install them from the detected lockfile or manifest: bun, pnpm, yarn, npm, poetry, pip, cargo, or go.', descVi: 'Chỉ khi công việc cần dependency và worktree mới chưa có môi trường dùng được, cài theo lockfile hoặc manifest đã phát hiện: bun, pnpm, yarn, npm, poetry, pip, cargo hoặc go.' },
     { number: 8, titleEn: 'Operate worktrees', titleVi: 'Vận hành worktree', descEn: 'Use info, list, status, remove, and prune for health checks, normalized paths, base-branch divergence, removals, and stale metadata cleanup.', descVi: 'Dùng info, list, status, remove và prune để kiểm sức khỏe, chuẩn hóa path, xem độ lệch base branch, remove và dọn metadata stale.' },
   ],
   corePrinciplesEn: [
@@ -32,14 +35,14 @@ const data: SkillInfographic = {
     'Use --no-prefix when the user supplied an exact branch name or convention.',
     'Let configured worktree roots resolve by priority; use --worktree-root only for true overrides.',
     'In monorepos, ask for or supply the project before creating the worktree.',
-    'Rely on env-template copying and background dependency installation inside the new worktree.',
+    'Rely on env-template copying in the new worktree; install dependencies only when the work needs them.',
   ],
   corePrinciplesVi: [
     'Bắt đầu bằng cách đọc metadata repo với scripts/worktree.cjs info --json.',
     'Dùng --no-prefix khi người dùng đã đưa tên branch hoặc quy ước chính xác.',
     'Để root worktree được resolve theo thứ tự cấu hình; chỉ dùng --worktree-root khi thật sự override.',
     'Trong monorepo, hỏi hoặc đưa project trước khi tạo worktree.',
-    'Dựa vào việc copy env template và cài dependency nền trong worktree mới.',
+    'Dựa vào việc copy env template trong worktree mới; chỉ cài dependency khi công việc cần.',
   ],
   skillStack: [
     { name: 'scripts/worktree.cjs', type: 'tool' },
@@ -51,7 +54,7 @@ const data: SkillInfographic = {
   invocation: {
     syntax: '/ak:worktree [feature-description] OR /ak:worktree [project] [feature] OR /ak:worktree <create|info|list|status|remove|prune> ...',
     arguments: [
-      { token: '[feature-description]', titleEn: 'Feature description', titleVi: 'Mô tả feature', descEn: 'Natural-language feature or fix to isolate in a new worktree. May be an exact branch name; omit when running an explicit maintenance command.', descVi: 'Feature hoặc fix bằng ngôn ngữ tự nhiên cần tách vào worktree mới. Có thể là tên branch chính xác; bỏ qua khi chạy lệnh bảo trì rõ ràng.', required: true, exampleCommand: '/ak:worktree fix checkout retry handling',
+      { token: '[feature-description]', titleEn: 'Feature description', titleVi: 'Mô tả feature', descEn: 'Natural-language feature or fix to isolate in a new worktree. May be an exact branch name; omit when running an explicit maintenance command.', descVi: 'Feature hoặc fix bằng ngôn ngữ tự nhiên cần tách vào worktree mới. Có thể là tên branch chính xác; bỏ qua khi chạy lệnh bảo trì rõ ràng.', exampleCommand: '/ak:worktree fix checkout retry handling',
           exampleCommandVi: '/ak:worktree fix checkout retry handling' },
       { token: '[project]', titleEn: 'Monorepo project', titleVi: 'Project monorepo', descEn: 'Optional project name or path for monorepos. It selects which project receives the new isolated checkout.', descVi: 'Tên hoặc path project tùy chọn cho monorepo. Dùng để chọn project nhận checkout tách biệt mới.', exampleCommand: '/ak:worktree web fix checkout redirect',
           exampleCommandVi: '/ak:worktree web fix checkout redirect' },
@@ -69,8 +72,10 @@ const data: SkillInfographic = {
           exampleCommandVi: '/ak:worktree create billing dashboard --worktree-root ../app-worktrees' },
       { token: '--checkout-submodules', titleEn: 'Checkout submodules', titleVi: 'Checkout submodule', descEn: 'Run recursive submodule initialization in the new worktree after creation.', descVi: 'Chạy khởi tạo submodule recursive trong worktree mới sau khi tạo.', exampleCommand: '/ak:worktree create sdk update --checkout-submodules',
           exampleCommandVi: '/ak:worktree create sdk update --checkout-submodules' },
-      { token: '--dry-run', titleEn: 'Preview only', titleVi: 'Chỉ preview', descEn: 'Preview create, remove, or prune without applying that filesystem or Git operation.', descVi: 'Preview create, remove hoặc prune mà không áp dụng thao tác filesystem hay Git đó.', exampleCommand: '/ak:worktree prune --dry-run',
+      { token: '--dry-run', titleEn: 'Preview only', titleVi: 'Chỉ preview', descEn: 'Preview create, remove, or prune without applying that filesystem or Git operation. For remove, it lists the files the removal would lose.', descVi: 'Preview create, remove hoặc prune mà không áp dụng thao tác filesystem hay Git đó. Với remove, nó liệt kê những file sẽ mất nếu xóa.', exampleCommand: '/ak:worktree prune --dry-run',
           exampleCommandVi: '/ak:worktree prune --dry-run' },
+      { token: '--force', titleEn: 'Force remove', titleVi: 'Ép xóa worktree', descEn: 'With remove only: discard changed, untracked, and ignored files and remove the worktree anyway. Without it, remove refuses a worktree that still has such files.', descVi: 'Chỉ dùng với remove: xóa cả file đã sửa, file chưa được Git theo dõi và file bị ignore rồi vẫn xóa worktree. Không có cờ này, remove từ chối worktree còn những file đó.', exampleCommand: '/ak:worktree remove feat-demo --force',
+          exampleCommandVi: '/ak:worktree remove feat-demo --force' },
       { token: '--json', titleEn: 'Structured output', titleVi: 'Output có cấu trúc', descEn: 'Return structured result and error fields for automation and audits.', descVi: 'Trả result và error có cấu trúc cho automation và audit.', exampleCommand: '/ak:worktree status --json',
           exampleCommandVi: '/ak:worktree status --json' },
     ],
@@ -83,7 +88,7 @@ const data: SkillInfographic = {
           exampleCommandVi: '/ak:worktree list --json' },
       { name: 'status', syntax: '/ak:worktree status [--json]', titleEn: 'Status', titleVi: 'Trạng thái', descEn: 'Inspect worktree health, normalized paths, current/main flags, dirty state, branch existence, detected base, and ahead/behind counts.', descVi: 'Kiểm sức khỏe worktree, path chuẩn hóa, cờ current/main, dirty state, branch tồn tại, base phát hiện và số ahead/behind.', outcomeEn: 'Current checkout health plus normalized worktree records and base-branch divergence details.', outcomeVi: 'Sức khỏe checkout hiện tại cùng record worktree chuẩn hóa và chi tiết độ lệch với branch nền.', exampleCommand: '/ak:worktree status --json',
           exampleCommandVi: '/ak:worktree status --json' },
-      { name: 'remove', syntax: '/ak:worktree remove <name-or-path> [--dry-run] [--json]', titleEn: 'Remove', titleVi: 'Remove', descEn: 'Force-remove one matched worktree by exact name or path, then attempt a safe branch delete.', descVi: 'Force-remove một worktree khớp theo tên hoặc path chính xác, rồi thử xóa branch an toàn.', arguments: [{ token: '<name-or-path>', titleEn: 'Worktree target', titleVi: 'Mục tiêu worktree', descEn: 'Exact worktree name or absolute path. Use status and dry-run first because removal can delete uncommitted checkout files.', descVi: 'Tên worktree chính xác hoặc path tuyệt đối. Dùng status và dry-run trước vì remove có thể xóa file checkout chưa commit.', required: true }], outcomeEn: 'Matched worktree removed when not dry-run; merged branches may be deleted safely, while unmerged branches are kept and reported.', outcomeVi: 'Worktree khớp được remove khi không dry-run; branch đã merge có thể được xóa an toàn, branch chưa merge được giữ và báo rõ.', exampleCommand: '/ak:worktree remove /Users/me/app-worktrees/feat-demo --dry-run',
+      { name: 'remove', syntax: '/ak:worktree remove <name-or-path> [--force] [--dry-run] [--json]', titleEn: 'Remove', titleVi: 'Remove', descEn: 'Remove one matched clean worktree by exact name or path, then attempt a safe branch delete. It refuses a worktree with changed, untracked, or ignored files unless --force is passed.', descVi: 'Xóa một worktree sạch khớp theo tên hoặc path chính xác, rồi thử xóa branch an toàn. Lệnh từ chối worktree còn file đã sửa, file chưa được Git theo dõi hoặc file bị ignore, trừ khi thêm --force.', arguments: [{ token: '<name-or-path>', titleEn: 'Worktree target', titleVi: 'Mục tiêu worktree', descEn: 'Exact worktree name or absolute path. Use status and --dry-run first: the preview lists the files a removal would lose, and --force discards them.', descVi: 'Tên worktree chính xác hoặc path tuyệt đối. Dùng status và --dry-run trước: bản xem trước liệt kê những file sẽ mất nếu xóa, còn --force sẽ xóa luôn các file đó.', required: true }], outcomeEn: 'Matched clean worktree removed when not dry-run; a worktree with uncommitted, untracked, or ignored files is refused and those files are listed unless --force is used. Merged branches may be deleted safely, while unmerged branches are kept and reported.', outcomeVi: 'Worktree sạch khớp được remove khi không dry-run; worktree còn file chưa commit, chưa được Git theo dõi hoặc bị ignore thì bị từ chối kèm danh sách file, trừ khi dùng --force. Branch đã merge có thể được xóa an toàn, branch chưa merge được giữ và báo rõ.', exampleCommand: '/ak:worktree remove /Users/me/app-worktrees/feat-demo --dry-run',
           exampleCommandVi: '/ak:worktree remove /Users/me/app-worktrees/feat-demo --dry-run' },
       { name: 'prune', syntax: '/ak:worktree prune [--dry-run] [--json]', titleEn: 'Prune', titleVi: 'Prune', descEn: 'Clean stale Git worktree metadata. Use dry-run first for an audit pass.', descVi: 'Dọn metadata Git worktree stale. Dùng dry-run trước cho lượt audit.', outcomeEn: 'Stale metadata entries are listed in preview or removed during the confirmed prune operation.', outcomeVi: 'Entry metadata stale được liệt kê khi preview hoặc bị xóa trong thao tác prune đã xác nhận.', exampleCommand: '/ak:worktree prune --dry-run',
           exampleCommandVi: '/ak:worktree prune --dry-run' },
@@ -96,7 +101,7 @@ const data: SkillInfographic = {
   ],
   promptExamples: [
     { labelEn: 'Create feature worktree', labelVi: 'Tạo worktree feature', command: '/ak:worktree create billing dashboard',
-      commandVi: '/ak:worktree create billing dashboard', whenEn: 'You need an isolated worktree for parallel feature development.', whenVi: 'Cần một worktree tách biệt để phát triển feature song song.', expectedEn: 'Reads repo info, infers feat plus billing-dashboard, creates the checkout, copies env templates, and installs detected dependencies.', expectedVi: 'Đọc thông tin repo, suy ra feat và billing-dashboard, tạo checkout, copy env template rồi cài dependency đã phát hiện.', recommended: true },
+      commandVi: '/ak:worktree create billing dashboard', whenEn: 'You need an isolated worktree for parallel feature development.', whenVi: 'Cần một worktree tách biệt để phát triển feature song song.', expectedEn: 'Reads repo info, infers feat plus billing-dashboard, creates the checkout, copies env templates, and installs dependencies only when the work needs them.', expectedVi: 'Đọc thông tin repo, suy ra feat và billing-dashboard, tạo checkout, copy env template và chỉ cài dependency khi công việc cần.', recommended: true },
     { labelEn: 'Preserve exact branch', labelVi: 'Giữ nguyên branch', command: '/ak:worktree create ND-1377-cleanup-docs',
       commandVi: '/ak:worktree create ND-1377-cleanup-docs', whenEn: 'An issue tracker or team convention already supplied the branch name.', whenVi: 'Issue tracker hoặc quy ước team đã đưa sẵn tên branch.', expectedEn: 'Chooses --no-prefix, preserves uppercase and issue-key characters exactly, and creates the worktree without adding a feat/fix prefix.', expectedVi: 'Chọn --no-prefix, giữ nguyên chữ hoa và ký tự mã issue, rồi tạo worktree mà không thêm prefix feat/fix.' },
     { labelEn: 'Monorepo project', labelVi: 'Project monorepo', command: '/ak:worktree create web fix checkout redirect',
@@ -110,7 +115,7 @@ const data: SkillInfographic = {
     { labelEn: 'List worktrees', labelVi: 'Liệt kê worktree', command: '/ak:worktree list --json',
       commandVi: '/ak:worktree list --json', whenEn: 'You need every registered worktree path and branch in one listing.', whenVi: 'Khi cần mọi path và branch worktree đã đăng ký trong một listing.', expectedEn: 'Lists registered worktrees with normalized paths and branch names and does not mutate checkouts.', expectedVi: 'Liệt kê worktree đã đăng ký với path chuẩn hóa và tên branch, không mutate checkout.' },
     { labelEn: 'Remove worktree', labelVi: 'Xóa worktree', command: '/ak:worktree remove billing-dashboard',
-      commandVi: '/ak:worktree remove billing-dashboard', whenEn: 'A named feature worktree should be removed after the branch is finished.', whenVi: 'Khi worktree feature đã đặt tên cần được xóa sau khi branch xong.', expectedEn: 'Removes that named worktree checkout after confirmation and leaves other worktrees untouched.', expectedVi: 'Xóa checkout worktree đúng tên sau khi xác nhận và không đụng các worktree khác.' },
+      commandVi: '/ak:worktree remove billing-dashboard', whenEn: 'A named feature worktree should be removed after the branch is finished.', whenVi: 'Khi worktree feature đã đặt tên cần được xóa sau khi branch xong.', expectedEn: 'Removes that named worktree checkout after confirmation when it is clean, refuses and lists the files when it still has uncommitted, untracked, or ignored ones, and leaves other worktrees untouched.', expectedVi: 'Xóa checkout worktree đúng tên sau khi xác nhận nếu nó sạch, từ chối và liệt kê file nếu còn file chưa commit, chưa được Git theo dõi hoặc bị ignore, và không đụng các worktree khác.' },
   ],
 };
 

@@ -1,8 +1,20 @@
 ---
 // Internal sources (do not publish on the page):
-// Authority: AgentKit stable v2.17.0 (c3cf1de), ClaudeKit stable v4.5.2 (07d8c24).
-// Paid remote migrate preflight: PreflightRemoteMigrateKit on 2.17.0 (not v2.8.0-beta.4).
-// - ak login requires --email | --license-key | --api-key: apps/cli/internal/commands/authcmd/commands.go
+// Authority: AgentKit stable origin/main v3.4.0 (4cc377a), beta origin/dev v3.5.0-beta.18 (5c73f68),
+// ClaudeKit stable v4.5.2 (07d8c24).
+// - ak login: --email (terminal only) | --api-key-stdin | AGENTKIT_API_KEY; --api-key warns (key shows in
+//   the process list); --license-key is the Desktop App device activation and does not by itself grant CLI
+//   kit access: apps/cli/internal/commands/authcmd/commands.go + ak-docs stable reference/cli/login
+// - ak kit init (project, claude-code target, not --global) refuses a project that still has ClaudeKit
+//   skills/plugin: apps/cli/internal/commands/kitcmd/ck_project_init_guard.go. Stable text
+//   "ClaudeKit project detected; run ak migrate --from=ck --yes" (previews only). Beta (#4563, origin/dev)
+//   names the applying command. Drop the Beta pill once it reaches stable.
+// - Beta CLAUDE_CONFIG_DIR warning (notice claude_home_profile_mismatch, #4576):
+//   apps/cli/internal/runtime/claudehome/write_target_mismatch.go on origin/dev only.
+// - Unlicensed legacy kit is skipped by ak migrate, ClaudeKit files kept (#3307): ak-docs stable
+//   guides/migrating-from-claudekit
+// - Global takeover removes only .ck.json + statusline.cjs + CK settings residue after a snapshot:
+//   apps/cli/internal/commands/kitcmd/ownership.go
 // - --remote is release default; explicit flag deprecates: apps/cli/internal/commands/kitcmd/init.go
 // - doctor exits 0 unless --exit-on-fail: apps/cli/internal/commands/doctorcmd/doctor.go
 // - residual_ck_content advisory, empty FixCmd: apps/cli/internal/runtime/doctor/checks/residual_ck.go
@@ -102,7 +114,7 @@ const phases = isVi
       },
       {
         title: 'Cài AgentKit (stable)',
-        body: 'Installer → doctor --exit-on-fail → login tường minh → kit init (không --remote).',
+        body: 'Installer → doctor --exit-on-fail → login (email hoặc API key) → kit init (không --remote).',
       },
       {
         title: 'Portable + leftovers',
@@ -128,7 +140,7 @@ const phases = isVi
       },
       {
         title: 'Install AgentKit (stable)',
-        body: 'Installer → doctor --exit-on-fail → explicit login → kit init (no --remote).',
+        body: 'Installer → doctor --exit-on-fail → login (email or API key) → kit init (no --remote).',
       },
       {
         title: 'Portable + leftovers',
@@ -364,11 +376,14 @@ const installAk = isVi
 ak --version
 ak doctor --exit-on-fail
 
-# Email/OTP tương tác (stable bắt buộc có flag tường minh)
+# Email/OTP: chỉ chạy trong terminal thật, không kèm --yes / --json / --no-interactive
 ak login --email you@example.com
-# Hoặc non-interactive (đừng dán key thật vào chat/screenshot):
-# ak login --license-key "$AGENTKIT_LICENSE_KEY" --no-interactive
-# ak login --api-key "$AGENTKIT_API_KEY" --no-interactive
+# Hoặc cho script/CI, dùng API key (đừng dán key thật vào chat/screenshot):
+# printf '%s' "$AK_KEY" | ak login --api-key-stdin
+# AGENTKIT_API_KEY=ak_live_... ak login
+# Tránh --api-key <key>: key lộ trong danh sách process và CLI ak in cảnh báo.
+ak whoami
+ak licenses
 
 # Remote registry là mặc định bản release — không truyền --remote
 ak kit init engineer --yes --no-interactive
@@ -385,11 +400,14 @@ ak kit init engineer --yes --no-interactive
 ak --version
 ak doctor --exit-on-fail
 
-# Interactive email/OTP (stable requires an explicit flag)
+# Email/OTP: real terminal only, without --yes / --json / --no-interactive
 ak login --email you@example.com
-# Or non-interactive (do not paste real keys into chats/screenshots):
-# ak login --license-key "$AGENTKIT_LICENSE_KEY" --no-interactive
-# ak login --api-key "$AGENTKIT_API_KEY" --no-interactive
+# Or for scripts/CI, use an API key (do not paste real keys into chats/screenshots):
+# printf '%s' "$AK_KEY" | ak login --api-key-stdin
+# AGENTKIT_API_KEY=ak_live_... ak login
+# Avoid --api-key <key>: the key shows in the process list and the ak CLI prints a warning.
+ak whoami
+ak licenses
 
 # Remote registry is the release default — do not pass --remote
 ak kit init engineer --yes --no-interactive
@@ -863,6 +881,66 @@ ak audit engineer --project-dir . --json
         </>
       )}
     </p>
+    <AkCallout variant="warn" title={isVi ? 'Nếu ak kit init báo "ClaudeKit project detected"' : 'If ak kit init says "ClaudeKit project detected"'}>
+      <ul class="mt-1 list-disc space-y-1 pl-5 text-sm">
+        <li>
+          {isVi
+            ? 'Nghĩa là project đó vẫn còn skill hoặc plugin của ClaudeKit. CLI ak dừng lại, chưa cài gì vào project.'
+            : 'It means that project still has ClaudeKit skills or a ClaudeKit plugin. The ak CLI stops and installs nothing into the project.'}
+        </li>
+        <li>
+          {isVi ? (
+            <>
+              Quay lại bước 02 cho đúng project đó (dry-run trước), hoặc đổi sang{' '}
+              <a class="font-semibold underline-offset-2 hover:underline" href={translatePath('/guides/migrate-claudekit-to-agentkit')}>
+                chuyển dần
+              </a>
+              .
+            </>
+          ) : (
+            <>
+              Go back to step 02 for that exact project (dry-run first), or switch to the{' '}
+              <a class="font-semibold underline-offset-2 hover:underline" href={translatePath('/guides/migrate-claudekit-to-agentkit')}>
+                soft migrate
+              </a>{' '}
+              path.
+            </>
+          )}
+        </li>
+        <li>
+          {isVi ? (
+            <>
+              Lệnh in kèm thông báo, <AkInlineCode text="ak migrate --from=ck --yes" />, chỉ <strong>xem trước</strong> —
+              không ghi gì. Chạy xong mà vẫn bị chặn là bình thường.
+            </>
+          ) : (
+            <>
+              The command printed with that message, <AkInlineCode text="ak migrate --from=ck --yes" />, only{' '}
+              <strong>previews</strong> — it writes nothing. Being stopped again after running it is expected.
+            </>
+          )}
+        </li>
+      </ul>
+    </AkCallout>
+    {/* Source: ak-cli #4563 (ck_project_init_guard.go) + #4576 (claudehome/write_target_mismatch.go), origin/dev v3.5.0-beta.18. Drop once they reach stable. */}
+    <p class="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+      <span class="mr-1 rounded-full bg-purple-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-purple-700 dark:bg-purple-900/30 dark:text-purple-300">Beta</span>
+      {isVi ? (
+        <>
+          Trên CLI ak bản beta, thông báo trên in sẵn cả lệnh xem trước lẫn lệnh ghi thật (
+          <AkInlineCode text="ak migrate --from=ck --dry-run=false --yes" />). Bản beta cũng cảnh báo (không chặn) khi{' '}
+          <AkInlineCode text="CLAUDE_CONFIG_DIR" /> trỏ tới một thư mục khác nơi AgentKit ghi lúc cài global: AgentKit ghi vào{' '}
+          <AkInlineCode text="AGENTKIT_CLAUDE_HOME" />, nếu không đặt thì là <AkInlineCode text="~/.claude" />.
+        </>
+      ) : (
+        <>
+          On the beta ak CLI, that message prints both the preview command and the one that writes for real (
+          <AkInlineCode text="ak migrate --from=ck --dry-run=false --yes" />). The beta also warns (without stopping) when{' '}
+          <AkInlineCode text="CLAUDE_CONFIG_DIR" /> points at a different folder than the one AgentKit writes on a global install: AgentKit writes to{' '}
+          <AkInlineCode text="AGENTKIT_CLAUDE_HOME" />, or <AkInlineCode text="~/.claude" /> when that is not set.
+        </>
+      )}
+    </p>
   </AkSection>
 
   <AkSection eyebrow="04" title={isVi ? 'Rà leftover (trước khi gỡ lệnh ck)' : 'Review leftovers (before removing ck)'}>
@@ -912,7 +990,7 @@ ak audit engineer --project-dir . --json
             <a class="font-semibold underline-offset-2 hover:underline" href={translatePath('/guides/migrate-claudekit-to-agentkit')}>
               ak migrate
             </a>{' '}
-            — xem trước mặc định; thường giữ file bạn đã chỉnh. Chi tiết nằm ở trang soft migrate. Preflight migrate remote không chặn kit trả phí bằng luật local/dev.
+            — xem trước mặc định; thường giữ file bạn đã chỉnh. Kit mà tài khoản chưa có license sẽ bị bỏ qua, file ClaudeKit của kit đó giữ nguyên. Chi tiết nằm ở trang chuyển dần.
           </>
         ) : (
           <>
@@ -920,7 +998,7 @@ ak audit engineer --project-dir . --json
             <a class="font-semibold underline-offset-2 hover:underline" href={translatePath('/guides/migrate-claudekit-to-agentkit')}>
               ak migrate
             </a>{' '}
-            — preview by default; usually keeps files you customized. Details live on the soft-migrate page. Remote migrate preflight does not reject paid kits with the local/dev rule.
+            — preview by default; usually keeps files you customized. A kit your account has no license for is skipped and its ClaudeKit files stay unchanged. Details live on the soft-migrate page.
           </>
         )}
       </li>

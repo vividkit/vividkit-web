@@ -18,6 +18,11 @@ const currentLang = lang || getLangFromUrl(Astro.url);
 const isVi = currentLang === 'vi';
 const translatePath = useTranslatedPath(currentLang);
 
+// Source: ak-cli v3.4.0 stable (origin/main) docs/conformance/runtime-support-matrix.md "Runtime overview"
+// and apps/cli/internal/runtime/kitremote/materialize.go (valid `ak kit init --target` list; agy is not a
+// release-contract runtime, it installs from the claude-code package). Install targets named in the Runtimes callout:
+// claude-code, codex, cursor, dsh, opencode (production stage), grok, omp, pi, agy (spike stage).
+// Rechecked against v3.5.0-beta.18 (origin/dev): same target list, so no beta note on this page.
 const surfaces = isVi
   ? [
       { icon: 'CLI', title: 'AgentKit CLI (ak)', body: 'Xác thực, resolve, verify, cài, cập nhật, chẩn đoán và gỡ nội dung do AgentKit quản lý.', accent: 'teal' as const },
@@ -131,8 +136,14 @@ const surfaces = isVi
   >
     <AkCallout variant="info">
       {isVi
-        ? 'Claude Code và Codex là target hạng nhất. Cursor và portable targets có thể nhận nội dung qua adapter. Skills, Agents, Hooks, permissions và lifecycle events có thể khác nhau — đừng giả định parity.'
-        : 'Claude Code and Codex are first-class targets. Cursor and portable targets may receive content through adapters. Skills, Agents, Hooks, permissions, and lifecycle events can differ — do not assume parity.'}
+        ? 'AgentKit chạy cùng các coding assistant như Claude Code và Codex. CLI ak cũng cài Kit vào Cursor, DeepSeek Harness, OpenCode, Grok Build, Oh My Pi, Pi và Antigravity qua adapter. Các adapter đang ở những giai đoạn phát triển khác nhau và không được kiểm thử như nhau trên mọi hệ điều hành. Skills, Agents, Hooks, permissions và lifecycle events có thể khác nhau — đừng giả định parity. '
+        : 'AgentKit works with coding assistants such as Claude Code and Codex. The ak CLI also installs Kits into Cursor, DeepSeek Harness, OpenCode, Grok Build, Oh My Pi, Pi, and Antigravity through adapters. Adapters are at different stages of development and are not tested equally on every operating system. Skills, Agents, Hooks, permissions, and lifecycle events can differ — do not assume parity. '}
+      <a
+        class="font-semibold text-teal-700 underline-offset-2 hover:underline dark:text-teal-300"
+        href={translatePath('/guides/agentkit/runtime-support')}
+      >
+        {isVi ? 'Xem Hỗ trợ runtime' : 'See Runtime support'}
+      </a>.
     </AkCallout>
   </AkSection>
 

@@ -3,7 +3,7 @@
   "hash": "2515053ba8015b96cc12a2f47751c33e167d1755c534c594b2da3c2d0e543c39",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/core/skills/ak-plan/SKILL.md",
-  "pinnedAt": "2026-12-06T13:46:18.825Z",
+  "pinnedAt": "2026-12-21T10:35:42.405Z",
   "snapshot": {
     "name": "ak-plan",
     "description": "Create, validate or review implementation plans with acceptance criteria and executable phases; cook implements them.",

@@ -105,8 +105,8 @@ const data: SkillInfographic = {
       "number": 2,
       "titleEn": "Search packaged references",
       "titleVi": "Tìm reference đóng gói",
-      "descEn": "Use `python3 scripts/search.py` across examples, API, use-cases, or categories to find relevant patterns before inventing scene architecture.",
-      "descVi": "Dùng `python3 scripts/search.py` trong examples, API, use-cases hoặc categories để tìm pattern phù hợp trước khi tự nghĩ kiến trúc scene."
+      "descEn": "Use `python scripts/search.py` (`python3` on macOS/Linux when `python` is missing) across examples, API, use-cases, or categories to find relevant patterns before inventing scene architecture.",
+      "descVi": "Dùng `python scripts/search.py` (`python3` trên macOS/Linux khi không có `python`) trong examples, API, use-cases hoặc categories để tìm pattern phù hợp trước khi tự nghĩ kiến trúc scene."
     },
     {
       "number": 3,

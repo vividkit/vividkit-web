@@ -3,7 +3,7 @@
   "hash": "6dab7704f30250ba664bfcecfb1a6ce97451b3e08bc26d4159660099c8308ee1",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-review-pr/SKILL.md",
-  "pinnedAt": "2026-12-06T13:46:18.826Z",
+  "pinnedAt": "2026-12-21T10:35:42.405Z",
   "snapshot": {
     "name": "ak-review-pr",
     "description": "Review GitHub PRs for correctness, regressions and security; fix, reply and merge modes authorize those steps.",

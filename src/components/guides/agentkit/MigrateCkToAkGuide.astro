@@ -1,10 +1,18 @@
 ---
 import { akInvocationText } from '@/data/guides/agentkit-invocation';
 // Internal sources (do not publish on the page):
-// Authority: AgentKit stable v2.17.0 (c3cf1de). PreflightRemoteMigrateKit in
-// kitcmd/paid_kit_gate.go does not call ValidateProductLocalKitActivation —
+// Authority: AgentKit stable origin/main v3.4.0 (4cc377a), beta origin/dev v3.5.0-beta.18 (5c73f68).
+// ak-docs stable guides/migrating-from-claudekit + reference/cli/migrate; apps/cli/internal/commands/migratecmd.
+// PreflightRemoteMigrateKit in kitcmd/paid_kit_gate.go does not call ValidateProductLocalKitActivation —
 // logged-in remote migrate of paid kits is the supported path on current stable.
-// - Soft path: ak migrate --from=ck (dry-run default true)
+// - Soft path: ak migrate --from=ck (dry-run default true); apply needs --dry-run=false AND --yes
+// - ak migrate prefs also defaults to --dry-run=true (migratecmd/prefs.go)
+// - Unlicensed legacy kit is skipped, ClaudeKit files kept (#3307)
+// - ak migrate rollback: immediate, no prompt; at installed/finalize_pending it finalizes and deletes the
+//   quarantine instead of restoring ClaudeKit; never removes the installed AgentKit replacement
+// - Apply refusals: unowned file in a Codex replacement skill dir (runtime/migrate/legacy_prepared_transition.go),
+//   install appeared after review (legacy_install_revalidation.go)
+// - Beta only: ak kit init refusal names the applying command (#4563); CLAUDE_CONFIG_DIR warning (#4576)
 // - Clean cutover is a separate guide — ck uninstall + ak kit init
 
 import { getLangFromUrl, useTranslatedPath, type Language } from '@/i18n';
@@ -31,23 +39,23 @@ const whatItDoes = isVi
       { icon: 'SCN', title: 'Scan', body: 'Quét install ClaudeKit (ck) và lập kế hoạch chuyển sang AgentKit.', accent: 'teal' as const },
       { icon: 'CLS', title: 'Classify', body: 'CK-owned/standard, custom/unknown, conflict đang active.', accent: 'cyan' as const },
       { icon: 'DRY', title: 'Dry-run default', body: 'Mặc định không ghi file cho đến khi bạn opt-in rõ ràng.', accent: 'emerald' as const },
-      { icon: 'BKP', title: 'Backup on apply', body: 'Khi apply: tạo backup, rồi ghi target sau safety gate và --yes.', accent: 'amber' as const },
+      { icon: 'BKP', title: 'Backup on apply', body: 'Khi apply: tạo backup, rồi ghi target sau safety gate, cần cả --dry-run=false và --yes.', accent: 'amber' as const },
     ]
   : [
       { icon: 'SCN', title: 'Scan', body: 'Scans a ClaudeKit (ck) install and plans a transition to AgentKit.', accent: 'teal' as const },
       { icon: 'CLS', title: 'Classify', body: 'CK-owned/standard, custom/unknown, and active conflicts.', accent: 'cyan' as const },
       { icon: 'DRY', title: 'Dry-run default', body: 'Nothing is written until you explicitly opt in.', accent: 'emerald' as const },
-      { icon: 'BKP', title: 'Backup on apply', body: 'On apply: creates a backup, then writes the target after safety gates and --yes.', accent: 'amber' as const },
+      { icon: 'BKP', title: 'Backup on apply', body: 'On apply: creates a backup, then writes the target after safety gates; needs both --dry-run=false and --yes.', accent: 'amber' as const },
     ];
 
 const recovery = isVi
   ? [
-      { title: 'ak migrate rollback', body: 'Khôi phục pre-apply state từ journal migrate gần nhất (khi có).' },
+      { title: 'ak migrate rollback', body: 'Chạy ngay, không hỏi lại và không có xem trước. Chỉ khôi phục những gì lần migrate gần nhất đã ghi nhận. Nếu AgentKit đã cài xong phần thay thế, lệnh này hoàn tất migrate (xóa bản ClaudeKit đang cách ly) chứ không đưa ClaudeKit trở lại, và không gỡ kit AgentKit đã cài.' },
       { title: 'ak backups list / restore', body: 'Danh sách và restore backup AgentKit — scope restore có giới hạn.' },
       { title: 'Bản sao thủ công', body: 'Thư mục agentkit-pre-migrate-backup là lớp an toàn ngoài tool.' },
     ]
   : [
-      { title: 'ak migrate rollback', body: 'Restores pre-apply state from the latest migration journal when available.' },
+      { title: 'ak migrate rollback', body: 'Runs at once, with no confirmation and no preview. It restores only what the latest migration recorded. If AgentKit already finished installing the replacement, it completes the migration (deletes the quarantined ClaudeKit copy) instead of bringing ClaudeKit back, and it does not remove the AgentKit kit that was installed.' },
       { title: 'ak backups list / restore', body: 'List and restore AgentKit backups — restore scope is limited.' },
       { title: 'Manual copy', body: 'Your agentkit-pre-migrate-backup folder is the outside-the-tool safety net.' },
     ];
@@ -125,8 +133,8 @@ Write-Host "Safety copy completed at: $dest"`;
         </h3>
         <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
           {isVi
-            ? 'ak migrate --from=ck: quét cài đặt, đề xuất kế hoạch, mặc định chỉ xem trước. File bạn đã chỉnh thường được giữ (không phải cam kết “luôn luôn”). ClaudeKit vẫn dùng được nếu chưa sẵn sàng rời hẳn.'
-            : 'ak migrate --from=ck: scans your install, proposes a plan, previews by default. Files you customized are usually kept (not an “always” promise). ClaudeKit still works if you are not ready to leave fully.'}
+            ? 'ak migrate --from=ck: quét cài đặt, đề xuất kế hoạch, mặc định chỉ xem trước. File bạn đã chỉnh thường được giữ (không phải cam kết “luôn luôn”). Xem trước không đổi gì, nên ClaudeKit vẫn chạy như cũ cho đến khi bạn ghi thật.'
+            : 'ak migrate --from=ck: scans your install, proposes a plan, previews by default. Files you customized are usually kept (not an “always” promise). The preview changes nothing, so ClaudeKit keeps working as before until you apply.'}
         </p>
         <p class="mt-3 text-xs font-medium text-amber-800 dark:text-amber-200">
           {isVi ? 'Phù hợp khi muốn chuyển từ từ và giữ setting cũ.' : 'Best when you want a gradual move and keep your custom setup.'}
@@ -169,9 +177,12 @@ Write-Host "Safety copy completed at: $dest"`;
     <AkCallout variant="info" title={isVi ? 'Apply kit trả phí' : 'Paid-kit apply'}>
       {isVi ? (
         <>
-          Ghi thật cần <AkInlineCode text="--yes" /> (dry-run vẫn mặc định). Kit trả phí (Engineer, …) cài từ registry sau{' '}
-          <AkInlineCode text="ak login" />. Preflight migrate remote không chặn kit trả phí bằng luật local/dev.
-          Nếu apply dở: <AkInlineCode text="ak migrate rollback" /> hoặc bản sao thủ công, rồi xem{' '}
+          Ghi thật cần <strong>cả hai</strong> cờ <AkInlineCode text="--dry-run=false" /> và <AkInlineCode text="--yes" />. Chỉ có <AkInlineCode text="--yes" /> thì vẫn là xem trước; chỉ có <AkInlineCode text="--dry-run=false" /> thì lệnh bị từ chối.
+          Kit trả phí (Engineer, …) cài từ registry sau <AkInlineCode text="ak login" /> — kiểm tra trước bằng{' '}
+          <AkInlineCode text="ak whoami" /> và <AkInlineCode text="ak licenses" />.
+          Kit mà tài khoản chưa có license sẽ bị bỏ qua và file ClaudeKit của kit đó giữ nguyên; nếu không kit nào có license thì không có gì được chuyển.
+          Nếu apply dừng giữa chừng: chạy lại xem trước. Khi CLI ak báo còn một lần chuyển đang dở, chọn một trong hai: chạy lại lệnh ghi thật để làm tiếp, hoặc <AkInlineCode text="ak migrate rollback" /> để khôi phục những gì đã được ghi nhận.
+          Lưu ý <AkInlineCode text="ak migrate rollback" /> chạy ngay, không hỏi lại và không có xem trước, nên kiểm tra bản sao thủ công trước khi chạy (chi tiết ở phần Recovery bên dưới). Muốn dứt hẳn thì xem{' '}
           <a class="font-semibold underline-offset-2 hover:underline" href={translatePath('/guides/agentkit/clean-cutover-from-claudekit')}>
             gỡ hẳn ClaudeKit
           </a>
@@ -179,9 +190,12 @@ Write-Host "Safety copy completed at: $dest"`;
         </>
       ) : (
         <>
-          Writes need <AkInlineCode text="--yes" /> (dry-run stays the default). Paid kits (Engineer, …) install from the registry after{' '}
-          <AkInlineCode text="ak login" />. Remote migrate preflight does not reject paid kits with the local/dev rule.
-          If apply stops mid-flight: <AkInlineCode text="ak migrate rollback" /> or your manual copy, then see{' '}
+          Writes need <strong>both</strong> <AkInlineCode text="--dry-run=false" /> and <AkInlineCode text="--yes" />. <AkInlineCode text="--yes" /> alone still only previews; <AkInlineCode text="--dry-run=false" /> alone is refused.
+          Paid kits (Engineer, …) install from the registry after <AkInlineCode text="ak login" /> — check first with{' '}
+          <AkInlineCode text="ak whoami" /> and <AkInlineCode text="ak licenses" />.
+          A kit your account has no license for is skipped and its ClaudeKit files stay unchanged; if no kit is licensed, nothing is migrated.
+          If apply stops mid-flight: run the preview again. When the ak CLI reports a migration still in progress, pick one: re-run the apply command to continue, or <AkInlineCode text="ak migrate rollback" /> to restore what was recorded.
+          Note that <AkInlineCode text="ak migrate rollback" /> runs at once, with no confirmation and no preview, so check your manual copy before running it (details in Recovery below). For a full leave, see{' '}
           <a class="font-semibold underline-offset-2 hover:underline" href={translatePath('/guides/agentkit/clean-cutover-from-claudekit')}>
             clean cutover
           </a>
@@ -295,6 +309,36 @@ Write-Host "Safety copy completed at: $dest"`;
         ? 'Mặc định --dry-run=true. Preview liệt kê category, conflict, recommended actions và recovery commands.'
         : 'Default is --dry-run=true. The preview lists categories, conflicts, recommended actions, and recovery commands.'}
     </p>
+    <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+      {isVi ? (
+        <>
+          Đến đây vì <AkInlineCode text="ak kit init" /> báo <AkInlineCode text="ClaudeKit project detected" />? Lệnh in kèm thông báo đó,{' '}
+          <AkInlineCode text="ak migrate --from=ck --yes" />, chỉ xem trước — chưa ghi gì. Xem xong thì dùng lệnh ghi thật ở phần Apply bên dưới.
+        </>
+      ) : (
+        <>
+          Here because <AkInlineCode text="ak kit init" /> said <AkInlineCode text="ClaudeKit project detected" />? The command printed with that message,{' '}
+          <AkInlineCode text="ak migrate --from=ck --yes" />, only previews — nothing is written yet. After reviewing it, use the apply command in the next section.
+        </>
+      )}
+    </p>
+    {/* Source: ak-cli #4563 (kitcmd/ck_project_init_guard.go) + #4576 (claudehome/write_target_mismatch.go), origin/dev v3.5.0-beta.18. Drop once they reach stable. */}
+    <p class="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+      <span class="mr-1 rounded-full bg-purple-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-purple-700 dark:bg-purple-900/30 dark:text-purple-300">Beta</span>
+      {isVi ? (
+        <>
+          Trên CLI ak bản beta, thông báo đó in sẵn cả lệnh xem trước lẫn lệnh ghi thật. Bản beta cũng cảnh báo (không chặn) khi{' '}
+          <AkInlineCode text="CLAUDE_CONFIG_DIR" /> trỏ tới thư mục khác nơi <AkInlineCode text="ak migrate" /> sửa: AgentKit ghi vào{' '}
+          <AkInlineCode text="AGENTKIT_CLAUDE_HOME" />, nếu không đặt thì là <AkInlineCode text="~/.claude" />.
+        </>
+      ) : (
+        <>
+          On the beta ak CLI, that message prints both the preview command and the one that writes for real. The beta also warns (without stopping) when{' '}
+          <AkInlineCode text="CLAUDE_CONFIG_DIR" /> points at a different folder than the one <AkInlineCode text="ak migrate" /> edits: AgentKit writes to{' '}
+          <AkInlineCode text="AGENTKIT_CLAUDE_HOME" />, or <AkInlineCode text="~/.claude" /> when that is not set.
+        </>
+      )}
+    </p>
   </AkSection>
 
   <AkSection eyebrow={isVi ? 'Apply' : 'Apply'} title={isVi ? 'Ghi file — chỉ sau backup + preview ổn' : 'Writes files — only after backup + a good preview'}>
@@ -305,14 +349,59 @@ Write-Host "Safety copy completed at: $dest"`;
     </AkCallout>
     <AkCodeBlock
       title="shell"
-      code={`ak migrate --from=ck --dry-run=false --yes
-# Stale lock from a crashed apply:
+      code={isVi
+        ? `ak migrate --from=ck --dry-run=false --yes
+# Chỉ khi CLI ak báo lock cũ do một lần apply bị crash, và không còn migrate nào đang chạy:
+# ak migrate --from=ck --force-unlock --dry-run=false --yes
+# Cài dạng project plugin cho Claude Code (chỉ khi bạn chủ ý chọn):
+# ak migrate --from=ck --switch-to-plugin --dry-run=false --yes
+# Chỉ chuyển preferences ClaudeKit cũ sang config.yaml của AgentKit (mặc định cũng chỉ xem trước):
+# ak migrate prefs --dry-run
+# ak migrate prefs --dry-run=false --yes`
+        : `ak migrate --from=ck --dry-run=false --yes
+# Only when the ak CLI reports a stale lock from a crashed apply, and no migration is still running:
 # ak migrate --from=ck --force-unlock --dry-run=false --yes
 # Claude Code project plugin delivery (only when intended):
 # ak migrate --from=ck --switch-to-plugin --dry-run=false --yes
-# Legacy ClaudeKit prefs into AgentKit config.yaml:
-# ak migrate prefs`}
+# Legacy ClaudeKit preferences only, into AgentKit config.yaml (also previews by default):
+# ak migrate prefs --dry-run
+# ak migrate prefs --dry-run=false --yes`}
     />
+    <AkCallout variant="info" title={isVi ? 'Khi lệnh ghi thật từ chối chạy' : 'When apply refuses to run'}>
+      <ul class="mt-1 list-disc space-y-1 pl-5 text-sm">
+        <li>
+          {isVi
+            ? 'Bản xem trước còn conflict: xử lý conflict rồi xem trước lại. Đừng lách bằng cách cài đè.'
+            : 'The preview still lists conflicts: resolve them and preview again. Do not work around it with a forced reinstall.'}
+        </li>
+        <li>
+          {isVi ? (
+            <>
+              Thư mục skill Codex mà AgentKit sắp cài (vd. <AkInlineCode text="~/.agents/skills/ak-<name>" />) đang có file không phải do AgentKit cài (hoặc đã bị sửa sau khi AgentKit cài):
+              chưa có gì bị đổi. Dời thư mục skill mà thông báo nêu tên ra chỗ khác (hoặc xóa nếu không cần) rồi chạy lại.
+            </>
+          ) : (
+            <>
+              A Codex skill folder AgentKit is about to install (e.g. <AkInlineCode text="~/.agents/skills/ak-<name>" />) holds a file AgentKit did not install (or one that changed since AgentKit installed it):
+              nothing was changed. Move the skill folder the message names elsewhere (or delete it if you do not need it), then re-run.
+            </>
+          )}
+        </li>
+        <li>
+          {isVi ? (
+            <>
+              Thông báo kết thúc bằng <AkInlineCode text="nothing was changed, review the transition again" />: máy đã khác so với lúc bạn xem trước
+              (vd. một bản cài AgentKit vừa xuất hiện). Xem trước lại rồi mới ghi thật.
+            </>
+          ) : (
+            <>
+              The message ends with <AkInlineCode text="nothing was changed, review the transition again" />: the machine changed since your preview
+              (e.g. an AgentKit install just appeared). Preview again before applying.
+            </>
+          )}
+        </li>
+      </ul>
+    </AkCallout>
   </AkSection>
 
   <AkSection eyebrow={isVi ? 'Verify' : 'Verify'} title={isVi ? 'Sau migrate' : 'After migration'}>

@@ -3,7 +3,7 @@
   "hash": "226ced1383edfd7ad085c52f910cbfaac6cf2346e8ebd5268580311f007a5663",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/core/skills/ak-test/SKILL.md",
-  "pinnedAt": "2026-12-06T13:46:18.826Z",
+  "pinnedAt": "2026-12-21T10:35:42.406Z",
   "snapshot": {
     "name": "ak-test",
     "description": "Run unit, integration, e2e and UI tests with coverage analysis, build verification, visual regression and QA reports.",

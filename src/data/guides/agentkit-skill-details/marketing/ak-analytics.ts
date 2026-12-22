@@ -7,8 +7,8 @@ const data: SkillInfographic = {
   header: {
     titleEn: '/ak:analytics — Marketing Analytics',
     titleVi: '/ak:analytics — Phân tích marketing',
-    taglineEn: "Measure campaign performance, KPIs, attribution, ROI, A/B results, funnel health, and reporting dashboards so marketing decisions are driven by comparable evidence.",
-    taglineVi: "Đo hiệu suất campaign, KPI, attribution, ROI, kết quả A/B, sức khỏe funnel và dashboard báo cáo để quyết định marketing dựa trên bằng chứng có thể so sánh.",
+    taglineEn: "Measure campaign performance, KPIs, attribution, ROI, A/B results, funnel health, reporting dashboards, and GA4 traffic from AI assistants so marketing decisions are driven by comparable evidence.",
+    taglineVi: "Đo hiệu suất campaign, KPI, attribution, ROI, kết quả A/B, sức khỏe funnel, dashboard báo cáo và traffic GA4 đến từ trợ lý AI để quyết định marketing dựa trên bằng chứng có thể so sánh.",
   },
   hardGate: {
     type: "warning",
@@ -39,14 +39,17 @@ const data: SkillInfographic = {
     "Cần ý nghĩa thống kê trước khi biến khác biệt A/B test thành quyết định.",
     "Báo insight và hành động ưu tiên, không chỉ ném số liệu.",
   ],
-  expertiseAreasEn: ["KPI frameworks", "Reporting dashboards", "Attribution analysis", "ROI calculation", "A/B test analysis", "Funnel optimization", "GA4 reporting"],
-  expertiseAreasVi: ["Khung KPI", "Dashboard báo cáo", "Phân tích attribution", "Tính ROI", "Phân tích A/B test", "Tối ưu funnel", "Báo cáo GA4"],
+  // AI-assistant sessions: ak-cli origin/main (v3.4.0) SKILL.md + references/ai-assistant-referrers.md.
+  expertiseAreasEn: ["KPI frameworks", "Reporting dashboards", "Attribution analysis", "ROI calculation", "A/B test analysis", "Funnel optimization", "GA4 reporting", "AI-assistant traffic in GA4"],
+  expertiseAreasVi: ["Khung KPI", "Dashboard báo cáo", "Phân tích attribution", "Tính ROI", "Phân tích A/B test", "Tối ưu funnel", "Báo cáo GA4", "Traffic từ trợ lý AI trong GA4"],
   promptExamples: [{ labelEn: "Campaign report", labelVi: "Báo cáo campaign", command: "/ak:analytics campaign performance",
       commandVi: '/ak:analytics campaign performance', whenEn: "A campaign needs KPI, ROI, and channel-performance analysis.", whenVi: "Khi campaign cần phân tích KPI, ROI và hiệu suất theo kênh.", expectedEn: "Produce a structured performance readout with comparable metrics, insights, and prioritized actions drawn from the available results.", expectedVi: "Báo cáo hiệu suất có cấu trúc với metric so sánh được, insight và hành động ưu tiên.", recommended: true },
     { labelEn: "ROI analysis", labelVi: "Phân tích ROI", command: "/ak:analytics ROI report",
       commandVi: '/ak:analytics báo cáo ROI', whenEn: "Marketing spend needs to be tied to conversions, revenue, and attribution assumptions.", whenVi: "Khi cần nối spend marketing với conversion, doanh thu và giả định attribution.", expectedEn: "Show ROI calculations with attribution caveats, benchmarks, and recommended budget moves so spending decisions stay grounded.", expectedVi: "Tính ROI kèm lưu ý attribution, benchmark và đề xuất chuyển ngân sách." },
     { labelEn: 'CAC vs LTV', labelVi: 'CAC so với LTV', command: '/ak:analytics CAC vs LTV last 90 days',
-      commandVi: '/ak:analytics CAC vs LTV 90 ngày qua', whenEn: 'You need a KPI readout with comparable timeframe and a decision, not a vanity chart.', whenVi: 'Khi cần đọc KPI theo khung thời gian so sánh được và ra quyết định, không phải chart cho có.', expectedEn: 'Provide ratio calculations, fair comparison notes, and a recommended next action after the figures are compared.', expectedVi: 'Tính tỷ lệ, ghi chú so sánh công bằng và hành động tiếp theo.' }
+      commandVi: '/ak:analytics CAC vs LTV 90 ngày qua', whenEn: 'You need a KPI readout with comparable timeframe and a decision, not a vanity chart.', whenVi: 'Khi cần đọc KPI theo khung thời gian so sánh được và ra quyết định, không phải chart cho có.', expectedEn: 'Provide ratio calculations, fair comparison notes, and a recommended next action after the figures are compared.', expectedVi: 'Tính tỷ lệ, ghi chú so sánh công bằng và hành động tiếp theo.' },
+    { labelEn: 'AI-assistant traffic', labelVi: 'Traffic từ trợ lý AI', command: '/ak:analytics AI assistant sessions by landing page',
+      commandVi: '/ak:analytics session từ trợ lý AI theo landing page', whenEn: 'You want to know which pages visitors from ChatGPT, Gemini, Copilot, Perplexity, or Claude land on in GA4.', whenVi: 'Khi muốn biết khách đến từ ChatGPT, Gemini, Copilot, Perplexity hoặc Claude vào trang nào trong GA4.', expectedEn: 'Reports GA4 sessions from AI assistants by assistant and landing page, stated as a lower bound of real visits and not as how often AI answers mention the site.', expectedVi: 'Báo cáo session GA4 đến từ trợ lý AI theo từng trợ lý và landing page, nêu rõ đây là mức tối thiểu số lượt truy cập thật, không phải tần suất câu trả lời AI nhắc tới site.' }
   ],
   skillStack: [
     { name: "GA4", type: 'tool' },

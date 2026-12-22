@@ -78,8 +78,8 @@ const data: SkillInfographic = {
       "number": 10,
       "titleEn": "Confirm final state",
       "titleVi": "Xác nhận trạng thái cuối",
-      "descEn": "Ask for final summary confirmation before Ready, then emit only the handoff packet and scope guard; never auto-start /goal.",
-      "descVi": "Xin xác nhận tóm tắt cuối trước khi Ready, rồi chỉ xuất handoff packet và scope guard; không bao giờ tự khởi động /goal."
+      "descEn": "Ask for final summary confirmation before Ready, including the Claude Code /goal turn limit when that opener is in the packet. Then emit only the handoff packet with the scope guard and openers for Codex /goal, Claude Code /goal, and a Claude long-run session as the fallback; never auto-start /goal.",
+      "descVi": "Xin xác nhận tóm tắt cuối trước khi Ready, gồm cả giới hạn số lượt của Claude Code /goal khi packet có opener đó. Sau đó chỉ xuất handoff packet kèm scope guard và các opener cho Codex /goal, Claude Code /goal và phiên Claude long-run làm phương án dự phòng; không bao giờ tự khởi động /goal."
     }
   ],
   "hardGate": {
@@ -103,13 +103,13 @@ const data: SkillInfographic = {
     "Outcome contracts",
     "Long-run readiness preflight",
     "Contract-preserving review",
-    "Codex /goal and Claude long-run handoff packets"
+    "Handoff packets for Codex /goal, Claude Code /goal, and Claude long-run sessions"
   ],
   "expertiseAreasVi": [
     "Outcome contract",
     "Preflight trước phiên chạy dài",
     "Review giữ nguyên hợp đồng",
-    "Packet bàn giao cho Codex /goal và Claude long-run"
+    "Packet bàn giao cho Codex /goal, Claude Code /goal và phiên Claude long-run"
   ],
   "invocation": {
     "syntax": "/ak:goal-warmup \"<goal>\" [--fast]",
@@ -226,8 +226,8 @@ const data: SkillInfographic = {
     "titleVi": "Kết quả goal-warmup",
     "patternEn": "State, contract status, plan path/session, blocker count, fast-path status, and next action.",
     "patternVi": "Trạng thái, tình trạng contract, path hoặc session của plan, số blocker, trạng thái fast path và bước kế tiếp.",
-    "descEn": "The terminal artifact is a handoff packet for a user-started long-run, not an execution run.",
-    "descVi": "Artifact cuối là packet bàn giao cho phiên chạy dài do user khởi động, không phải một lượt execution."
+    "descEn": "The terminal artifact is a handoff packet for a user-started long-run, not an execution run. A Ready packet carries three openers: Codex /goal, Claude Code /goal (a one-line condition of at most 4,000 characters with a turn limit, left out with a stated reason when it cannot fit or be shown in the conversation), and the Claude long-run instruction as the fallback.",
+    "descVi": "Artifact cuối là packet bàn giao cho phiên chạy dài do user khởi động, không phải một lượt execution. Packet Ready có ba opener: Codex /goal, Claude Code /goal (điều kiện một dòng tối đa 4.000 ký tự kèm giới hạn số lượt, được bỏ ra kèm lý do khi không vừa hoặc không thể hiện được trong hội thoại) và hướng dẫn Claude long-run làm phương án dự phòng."
   }
 };
 

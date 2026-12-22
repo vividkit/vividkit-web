@@ -50,8 +50,8 @@ const data: SkillInfographic = {
       number: 5,
       titleEn: "Use scripts",
       titleVi: "Dùng script",
-      descEn: "When needed, generate video, create storyboard, analyze video, extract captions, or optimize for platform with the listed scripts.",
-      descVi: "Khi cần, dùng các script đã liệt kê để tạo video, tạo storyboard, phân tích video, trích caption hoặc tối ưu theo nền tảng."
+      descEn: "When needed, generate video, create storyboard, analyze video, extract captions, or optimize for platform with the listed scripts. generate-video.cjs calls multix and needs GEMINI_API_KEY in its environment; check that the key is set without printing it, and prefer the ak secrets vault.",
+      descVi: "Khi cần, dùng các script đã liệt kê để tạo video, tạo storyboard, phân tích video, trích caption hoặc tối ưu theo nền tảng. generate-video.cjs gọi multix và cần GEMINI_API_KEY trong môi trường chạy; kiểm tra key đã được đặt mà không in ra, và ưu tiên dùng kho bí mật ak secrets."
     },
     {
       number: 6,

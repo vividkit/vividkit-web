@@ -4,8 +4,8 @@
   "kitRootHint": "../../../../../../../Users/thieunv/code/contrib/agentkit/ak-cli",
   "stableRef": "origin/main",
   "betaRef": "origin/dev",
-  "stableCommit": "1e32e1549b4de4562909972961ceccf17522ba59",
-  "betaCommit": "2ce4c9c83471fdd36ea8cfa7be0a49cec8ec9928",
+  "stableCommit": "4cc377a894dc99a53fb5d11f93947c24f361cf96",
+  "betaCommit": "ad1f980c7d79cecfca43ad7b18afac391f9d04ca",
   "stableVersion": "0.0.0",
   "betaVersion": "0.0.0",
   "kits": {
@@ -321,6 +321,7 @@
         "ak-motion-graphics",
         "ak-motion-video",
         "ak-onboarding-cro",
+        "ak-page-cro",
         "ak-paid-ads",
         "ak-play",
         "ak-pricing-strategy",
@@ -702,6 +703,7 @@
         "ak-motion-graphics",
         "ak-motion-video",
         "ak-onboarding-cro",
+        "ak-page-cro",
         "ak-paid-ads",
         "ak-plan",
         "ak-play",
@@ -728,7 +730,9 @@
         "ak-youtube",
         "ak-youtube-thumbnail-design"
       ],
-      "betaOnly": [],
+      "betaOnly": [
+        "ak-page-cro"
+      ],
       "stableOnly": []
     }
   },
@@ -777,12 +781,12 @@
         ]
       },
       "stable": {
-        "tree": "e948ffe0c1ad781f7d65b91a2b68ee17fd448fa5",
-        "skillMd": "d60523f234f4a37499b75dfb92c15a276b474adb"
+        "tree": "46f1f560dfc6baec3c50691f017b61f1053579a5",
+        "skillMd": "684969cf2d429308c46e4c8c37292e724cbebf91"
       },
       "beta": {
-        "tree": "5b5ea26184f1f519641825161a212c4e19b7c90c",
-        "skillMd": "d60523f234f4a37499b75dfb92c15a276b474adb"
+        "tree": "e1c625d6e4e33e1c52f779a8a87d28764604afa1",
+        "skillMd": "684969cf2d429308c46e4c8c37292e724cbebf91"
       }
     },
     "core/ak-ai-multimodal": {
@@ -855,11 +859,11 @@
         ]
       },
       "stable": {
-        "tree": "bb1b7ab3216a872ffe506ece792ae1e96b9faf6a",
-        "skillMd": "e6dca673f279ed719b9d23e400da57dc791b7aff"
+        "tree": "f76e781845ffed7b93320129778323df3fc5f37a",
+        "skillMd": "960fab11b12d0d9eb26406f494905568d017d011"
       },
       "beta": {
-        "tree": "36f03c0265a642dc95c0101ebf297a6e5dc9ec3e",
+        "tree": "f76e781845ffed7b93320129778323df3fc5f37a",
         "skillMd": "960fab11b12d0d9eb26406f494905568d017d011"
       }
     },
@@ -933,7 +937,7 @@
         ]
       },
       "stable": {
-        "tree": "0a13c15a8ae555861d329cb6b7366ac8578197fc",
+        "tree": "e05b76721c054fed4ce6d467b705744f4e779a98",
         "skillMd": "8ae59a2f276248e38319073605b7f3a6e3f3a731"
       },
       "beta": {
@@ -1015,7 +1019,7 @@
         "skillMd": "fee5e60fbc33a9e71d7fbc60a10030770fd28841"
       },
       "beta": {
-        "tree": "6a5cc17e39a01392af5b451b0d2c7d6e5904ec68",
+        "tree": "74c5d8fa1724b0cf86ab6900120c8bada648ab55",
         "skillMd": "fee5e60fbc33a9e71d7fbc60a10030770fd28841"
       }
     },
@@ -1089,12 +1093,12 @@
         ]
       },
       "stable": {
-        "tree": "bc935090472b483a22fc579a74ad11ddbf40295e",
-        "skillMd": "b11338d2b6db797faec7fe2a38af0dfebe0b2c86"
+        "tree": "d46f969371314d9f01264ca1e8b1e918c3e2bcb5",
+        "skillMd": "648ce8e1128bfd174236f7c0a15a87ab0d0b3aeb"
       },
       "beta": {
-        "tree": "bc935090472b483a22fc579a74ad11ddbf40295e",
-        "skillMd": "b11338d2b6db797faec7fe2a38af0dfebe0b2c86"
+        "tree": "d46f969371314d9f01264ca1e8b1e918c3e2bcb5",
+        "skillMd": "648ce8e1128bfd174236f7c0a15a87ab0d0b3aeb"
       }
     },
     "core/ak-enhance-ux-ax": {
@@ -1119,8 +1123,8 @@
         "skillMd": "c74374c2b1c239e3bf47bb58a56272e24d3d5b03"
       },
       "beta": {
-        "tree": "ffdd84bcbfd4fd80944268639315a7e34a29be07",
-        "skillMd": "c74374c2b1c239e3bf47bb58a56272e24d3d5b03"
+        "tree": "d701e21783e85abfe1008ac6bb68f14d45deb1da",
+        "skillMd": "95c2091ba43ca0c2bdda170a04b9ecfdd41cf009"
       }
     },
     "core/ak-explain": {
@@ -1145,7 +1149,7 @@
         "skillMd": "957737c7523b572b1c939c8dae5fd1a902a1d685"
       },
       "beta": {
-        "tree": "6064732b880303ab5f3a1fa15893f3910ecf44f9",
+        "tree": "1d77f31883876fdc691bbc3364652b98193e41c6",
         "skillMd": "957737c7523b572b1c939c8dae5fd1a902a1d685"
       }
     },
@@ -1171,7 +1175,7 @@
         "skillMd": "6446cdebd85e4842662b459c894162583d845677"
       },
       "beta": {
-        "tree": "1f60c607d09148a023d119c6892391f271fb6c44",
+        "tree": "288f625f24bf095bc92976a3d0f66be7932a3ff8",
         "skillMd": "6446cdebd85e4842662b459c894162583d845677"
       }
     },
@@ -1223,7 +1227,7 @@
         "skillMd": "c77e1a0d7dbd69e52a19757dcfcc3cfaba4c7a4c"
       },
       "beta": {
-        "tree": "d695875c6b4065db35c4251f7d6857442ec4ded4",
+        "tree": "a4ec41ded8a4f5d97f206e9b5031471cff55f906",
         "skillMd": "c77e1a0d7dbd69e52a19757dcfcc3cfaba4c7a4c"
       }
     },
@@ -1245,7 +1249,7 @@
         ]
       },
       "stable": {
-        "tree": "2d3babce0821ec9a32e1e0a7e03c024253018a4a",
+        "tree": "d67e5283b1b22b419102d10a196ce8977cba8bd9",
         "skillMd": "514f80d73fe93d8ef17ddb883533c19039a6c87d"
       },
       "beta": {
@@ -1323,8 +1327,8 @@
         ]
       },
       "stable": {
-        "tree": "38182ab155df9dd58fd9e9c50bfa66246846f3e7",
-        "skillMd": "0655466b105c06e78fb930c1bfb410ee9e8d7347"
+        "tree": "e67eeaad6d8e817dc8b13ac9d358dbd6fddf2e16",
+        "skillMd": "24404333d7929c308b64c43d58c6b1bb31da2322"
       },
       "beta": {
         "tree": "e67eeaad6d8e817dc8b13ac9d358dbd6fddf2e16",
@@ -1531,12 +1535,12 @@
         ]
       },
       "stable": {
-        "tree": "1b595ca92f62e698c443c4686b12a4dc1121ac85",
-        "skillMd": "db5a8c6fe4a111e4a0c14f2538bfef9cecf94542"
+        "tree": "4246e84dacd0e7a67a64078f7b14651118b2f815",
+        "skillMd": "4205135db1b60918c99038d1381ab23c6001357c"
       },
       "beta": {
-        "tree": "63ab2273c9a798c026514a712074c04af70bbfa6",
-        "skillMd": "7916c4efa5ab852b1ba916f23bc91188fd6301d7"
+        "tree": "4246e84dacd0e7a67a64078f7b14651118b2f815",
+        "skillMd": "4205135db1b60918c99038d1381ab23c6001357c"
       }
     },
     "core/ak-skill-creator": {
@@ -1557,12 +1561,12 @@
         ]
       },
       "stable": {
-        "tree": "d82f9b0185b84d58f1650648f43a4cd56a193739",
-        "skillMd": "ca6e69c9304a51f0b986f297712facf4c5c0fb2c"
+        "tree": "8722f01c3192ff12d63b44d75e568396c618269f",
+        "skillMd": "58f35b20fd96c7b8354b7f73f5e85f6f424983bd"
       },
       "beta": {
-        "tree": "d82f9b0185b84d58f1650648f43a4cd56a193739",
-        "skillMd": "ca6e69c9304a51f0b986f297712facf4c5c0fb2c"
+        "tree": "bcf185c45683fbc1f09249bcefaa133a66dc8646",
+        "skillMd": "58f35b20fd96c7b8354b7f73f5e85f6f424983bd"
       }
     },
     "core/ak-sowat": {
@@ -1639,7 +1643,7 @@
         "skillMd": "3250df20eb073cf144e4c29b0ddcf4d64224a384"
       },
       "beta": {
-        "tree": "286e0bd22df7a8131b2ff62931a3465a6c17ee48",
+        "tree": "0a0f1b0d6bf9cfb1cd28e150310c22d5ccd5d389",
         "skillMd": "3250df20eb073cf144e4c29b0ddcf4d64224a384"
       }
     },
@@ -1687,11 +1691,11 @@
         ]
       },
       "stable": {
-        "tree": "baee7e8866f29396cdfb51dfe44b56b515c8d595",
-        "skillMd": "c5032a403ae402818dd46466a152c5e7810b06df"
+        "tree": "35d92d874a569d2b39c32c25d482175dab7c92b2",
+        "skillMd": "b80b63c076bc58073d33e6e932c160c1bc375530"
       },
       "beta": {
-        "tree": "a75312e51cb7e72aa42546a699971ee4af20204b",
+        "tree": "35d92d874a569d2b39c32c25d482175dab7c92b2",
         "skillMd": "b80b63c076bc58073d33e6e932c160c1bc375530"
       }
     },
@@ -1765,8 +1769,8 @@
         ]
       },
       "stable": {
-        "tree": "0782e9ce22378dacd16e9eee71158bb89b8deb8a",
-        "skillMd": "0b1379150225f9eca68b074e1d54efdfb422a2be"
+        "tree": "5f68866e99ec48e73c796bec1bbc010b20def723",
+        "skillMd": "d234eb23b5d56a3d35a9b1350a0e60761231a98e"
       },
       "beta": {
         "tree": "5f68866e99ec48e73c796bec1bbc010b20def723",
@@ -1789,12 +1793,12 @@
         ]
       },
       "stable": {
-        "tree": "fa711481baca7829aceeb9c035989e1a2813ec5b",
-        "skillMd": "bcc91db6e43f3e6b4ba5f91e4ee146634fea2874"
+        "tree": "8054fa9c69266c8746ceb271bce568024d9ff5d0",
+        "skillMd": "881c535d608e72e81a7504d25591ab3359a6dc8a"
       },
       "beta": {
-        "tree": "fa711481baca7829aceeb9c035989e1a2813ec5b",
-        "skillMd": "bcc91db6e43f3e6b4ba5f91e4ee146634fea2874"
+        "tree": "8054fa9c69266c8746ceb271bce568024d9ff5d0",
+        "skillMd": "881c535d608e72e81a7504d25591ab3359a6dc8a"
       }
     },
     "engineer/ak-agentize": {
@@ -1861,12 +1865,12 @@
         ]
       },
       "stable": {
-        "tree": "23baf1dcb1aebfadd26fc194d934efa84b62e0bd",
-        "skillMd": "43409023c47cc650b1fd7fedecdc13dccd0609f6"
+        "tree": "f8674ad7e2582db7589dd812877a0e333d1afeb4",
+        "skillMd": "95f39530ecc74200346866101989cab3868fdea9"
       },
       "beta": {
-        "tree": "5ae10f7b1fc95dbff8bd03705d932fabb1c458cc",
-        "skillMd": "579660b678b118e9d1fddc62a4460253115bc545"
+        "tree": "f8674ad7e2582db7589dd812877a0e333d1afeb4",
+        "skillMd": "95f39530ecc74200346866101989cab3868fdea9"
       }
     },
     "engineer/ak-autoresearch": {
@@ -2005,12 +2009,12 @@
         ]
       },
       "stable": {
-        "tree": "763cb47555a65e67371e11acc2d4684ad84e16fb",
-        "skillMd": "f68fcd4c7d61eb429152c4abcf50f8109fea4f64"
+        "tree": "99bf178323e9235e9db0335157b17367145e8394",
+        "skillMd": "d02cc6a9fad32ea7b7924268fabf5e1f576aa275"
       },
       "beta": {
-        "tree": "763cb47555a65e67371e11acc2d4684ad84e16fb",
-        "skillMd": "f68fcd4c7d61eb429152c4abcf50f8109fea4f64"
+        "tree": "99bf178323e9235e9db0335157b17367145e8394",
+        "skillMd": "d02cc6a9fad32ea7b7924268fabf5e1f576aa275"
       }
     },
     "engineer/ak-coding-level": {
@@ -2053,12 +2057,12 @@
         ]
       },
       "stable": {
-        "tree": "fbf25fdb9f09785da116b7de6acdae3d079ca0fc",
-        "skillMd": "8e1d3fbce82bda967428e6f1760b141e5cd41b4c"
+        "tree": "8d219298c718bcf5b4d581e1f776c1818e3be48a",
+        "skillMd": "c60ab23ce92a56aa566caceed49be1b09b83f382"
       },
       "beta": {
-        "tree": "f2e7383436b43bb9efb07e23e85a9cefd9fb16f3",
-        "skillMd": "8e1d3fbce82bda967428e6f1760b141e5cd41b4c"
+        "tree": "8d219298c718bcf5b4d581e1f776c1818e3be48a",
+        "skillMd": "c60ab23ce92a56aa566caceed49be1b09b83f382"
       }
     },
     "engineer/ak-cti-expert": {
@@ -2081,7 +2085,7 @@
         "skillMd": "bf1e21d5fe64b7e52b01608becfda03e6333bbf7"
       },
       "beta": {
-        "tree": "a42d7a143afa80a4c37b5f344b1c377b66becb80",
+        "tree": "5166d83ff7ccc42e9dbda7d92c14d1528031ad58",
         "skillMd": "bf1e21d5fe64b7e52b01608becfda03e6333bbf7"
       }
     },
@@ -2173,12 +2177,12 @@
         ]
       },
       "stable": {
-        "tree": "6ce239ed9e5845ee3ae6a947d300a01938fcb7a5",
-        "skillMd": "a3dc7b5184fe8e4d8d672772c5203ce86db9548f"
+        "tree": "a8ee4470ab2ffe350e59fd8e6ae9e03cce9754f9",
+        "skillMd": "5cce6a11ace42251252071650dd01cd6a2519c4e"
       },
       "beta": {
-        "tree": "6ce239ed9e5845ee3ae6a947d300a01938fcb7a5",
-        "skillMd": "a3dc7b5184fe8e4d8d672772c5203ce86db9548f"
+        "tree": "a8ee4470ab2ffe350e59fd8e6ae9e03cce9754f9",
+        "skillMd": "5cce6a11ace42251252071650dd01cd6a2519c4e"
       }
     },
     "engineer/ak-diagram": {
@@ -2197,8 +2201,8 @@
         ]
       },
       "stable": {
-        "tree": "b137c38e8a74cc70e44a17691c737f43e4fcb06f",
-        "skillMd": "73f146c9cf32133aac30197befa49e72983ef045"
+        "tree": "b2d853447c18941e99d2cf945f9f6525b3864d31",
+        "skillMd": "d1b18975cff047ebbc07e54d0e368270fe98baf9"
       },
       "beta": {
         "tree": "b2d853447c18941e99d2cf945f9f6525b3864d31",
@@ -2225,7 +2229,7 @@
         "skillMd": "74bab8fe27940ac57416a9f97b50b03192a298e9"
       },
       "beta": {
-        "tree": "827fa0d31e9037246ab4c090417796988109f6d3",
+        "tree": "f78a5abc9c6e82277c26b2b2992a7c45df8e7be0",
         "skillMd": "74bab8fe27940ac57416a9f97b50b03192a298e9"
       }
     },
@@ -2249,7 +2253,7 @@
         "skillMd": "4eb381c92524f3633cea2dde8627c1f6581e0daf"
       },
       "beta": {
-        "tree": "de1e02b8218a9b47b69c584ad67ba88dd1ce2ecb",
+        "tree": "92d00418fb2bf419ccc660e588f3f615888deff7",
         "skillMd": "4eb381c92524f3633cea2dde8627c1f6581e0daf"
       }
     },
@@ -2269,11 +2273,11 @@
         ]
       },
       "stable": {
-        "tree": "d3e6f39b499d3827df6f68198912da97ed917f57",
-        "skillMd": "c6be0fec2729c48fefc634ee062c27078c61c0dc"
+        "tree": "9a0ff0871b004b1b88f9b8d0832645943ee8304f",
+        "skillMd": "d4d8f9fddf0e0c7bd3cf287980c656a3535b83bf"
       },
       "beta": {
-        "tree": "9a0ff0871b004b1b88f9b8d0832645943ee8304f",
+        "tree": "123168fcbe7b8963ab83869b59d2805cbd3c519f",
         "skillMd": "d4d8f9fddf0e0c7bd3cf287980c656a3535b83bf"
       }
     },
@@ -2341,12 +2345,12 @@
         ]
       },
       "stable": {
-        "tree": "01d2c65015075acd5c85077b71d9f235a4c00401",
-        "skillMd": "970b04e5a80f7f6e2a1e3483d200475ce73a709f"
-      },
-      "beta": {
         "tree": "02d05191bda18dd5676e9e8ec9a843254f0e3979",
         "skillMd": "c5fed692d61a6d59b175b7d35c25f4f73b9d7cd1"
+      },
+      "beta": {
+        "tree": "3facd647eabcb82953b02335350633b1a22b7724",
+        "skillMd": "827e20bd6a269874ce36a1d1ba84c107797ea8cf"
       }
     },
     "engineer/ak-gkg": {
@@ -2389,8 +2393,8 @@
         ]
       },
       "stable": {
-        "tree": "7909eef26ec478e56c0edf01499f2d5cfc4eaf74",
-        "skillMd": "f867c7b4704411927063fd3285e60dbe3bb1ad3d"
+        "tree": "54f5b5a9dd60ecb79b02ef8e69e319bfa90e2fa7",
+        "skillMd": "b124cc3528120c9062651c2d8040f4fd07de70e9"
       },
       "beta": {
         "tree": "54f5b5a9dd60ecb79b02ef8e69e319bfa90e2fa7",
@@ -2653,12 +2657,12 @@
         ]
       },
       "stable": {
-        "tree": "40df982b839ed87211bcacc1283c818c5c78d5b7",
+        "tree": "40db515f59f8d4aac569f8097eb60649753d4ca5",
         "skillMd": "2f8a42c874e31180060cf2c4f1ac668179517a5a"
       },
       "beta": {
-        "tree": "f9b602f38d4124c6eb5d06759b2bdbb939900b0b",
-        "skillMd": "2f8a42c874e31180060cf2c4f1ac668179517a5a"
+        "tree": "2a67737651a0b0bfbd0a1ffd939081fa5061c151",
+        "skillMd": "1d77d0a9fd9e012183a5121493fe13c90fb1a43f"
       }
     },
     "engineer/ak-page-builder": {
@@ -2705,7 +2709,7 @@
         "skillMd": "f70ac16a6be591b660f650c1243c6954eea294a1"
       },
       "beta": {
-        "tree": "3818d7545e5961bb3b95efee1c7cb135608d4142",
+        "tree": "dd740e60dc09ef01fc2eefb8f5be76cf35864979",
         "skillMd": "f70ac16a6be591b660f650c1243c6954eea294a1"
       }
     },
@@ -2845,12 +2849,12 @@
         ]
       },
       "stable": {
-        "tree": "eb0e2d006adbe881b38ee811ee993ffdedebea25",
-        "skillMd": "765a5f2c4d169edc0fc782a6b44df43d727f2f73"
+        "tree": "33ffed334b2ac297427e1fe61fdb0d75925cba03",
+        "skillMd": "0d1927174e9a94d9bf28dcb5844d66ff10e9547c"
       },
       "beta": {
-        "tree": "eb0e2d006adbe881b38ee811ee993ffdedebea25",
-        "skillMd": "765a5f2c4d169edc0fc782a6b44df43d727f2f73"
+        "tree": "33ffed334b2ac297427e1fe61fdb0d75925cba03",
+        "skillMd": "0d1927174e9a94d9bf28dcb5844d66ff10e9547c"
       }
     },
     "engineer/ak-repomix": {
@@ -2897,8 +2901,8 @@
         "skillMd": "b5091f161dfe712134a7a5560650e78b8dd473ba"
       },
       "beta": {
-        "tree": "d608c6cc0cfc2c302db233bfce969385dadd6d48",
-        "skillMd": "b5091f161dfe712134a7a5560650e78b8dd473ba"
+        "tree": "8ebb215d19a19318c718cb720d78878af847a1ec",
+        "skillMd": "cb64558591df7a65ac0be3e34ebb6525a9cfa4ed"
       }
     },
     "engineer/ak-retro": {
@@ -2941,12 +2945,12 @@
         ]
       },
       "stable": {
-        "tree": "5925c8f692aa0007000bc10eb83a1cbf1fa2edca",
-        "skillMd": "e4f647d3c2d6b3e3d5c8f872e597748a100fb846"
+        "tree": "9d1e58bd9bfee30eb2dcfcbb273c65c53ef91f13",
+        "skillMd": "d3a4988f8726717436c26a61a1d5d0c9b3ca9836"
       },
       "beta": {
-        "tree": "6ad9dd307dba585fccc964dfe46846bcbab30423",
-        "skillMd": "e4f647d3c2d6b3e3d5c8f872e597748a100fb846"
+        "tree": "3eca542a841eebb5adde72198521574186397451",
+        "skillMd": "d3a4988f8726717436c26a61a1d5d0c9b3ca9836"
       }
     },
     "engineer/ak-scenario": {
@@ -3037,12 +3041,12 @@
         ]
       },
       "stable": {
-        "tree": "aad603633d5c3435a4edca66eec8b70b1399e9a5",
-        "skillMd": "4dc3335690ae2ba237188807e88aea71c6a99c3f"
+        "tree": "58ffaf143920fa6e5e47d299847a13b044435acb",
+        "skillMd": "66bed8a6db34414502566a8a942ab40340e9f31b"
       },
       "beta": {
-        "tree": "ed203909b1ee364e8d21884d5a8725c598d8a208",
-        "skillMd": "47db9ccad5b6dcedc59e35b3ae98b7438d7fcf22"
+        "tree": "d8bea3c0d1472df41581ace4eb172c6a8d6cc8d4",
+        "skillMd": "66bed8a6db34414502566a8a942ab40340e9f31b"
       }
     },
     "engineer/ak-shopify": {
@@ -3089,7 +3093,7 @@
         "skillMd": "ffe2003c36f2cc8f3a7aaab70bb1073a99a991ae"
       },
       "beta": {
-        "tree": "9758a8f7ebfc7778a96103f35fd7f030cb53891c",
+        "tree": "029308b8caaccb2f3d40a01748c2c9bc6d84ebd2",
         "skillMd": "ffe2003c36f2cc8f3a7aaab70bb1073a99a991ae"
       }
     },
@@ -3281,7 +3285,7 @@
         "skillMd": "fe427015f856c00cda7fc8aaf993eb1f8f86fd97"
       },
       "beta": {
-        "tree": "b72463e2b125612bf970c5987609f28ff6d608de",
+        "tree": "60a28c6114188d07ae0234b46cafaa85660d1d13",
         "skillMd": "fe427015f856c00cda7fc8aaf993eb1f8f86fd97"
       }
     },
@@ -3325,12 +3329,12 @@
         ]
       },
       "stable": {
-        "tree": "2de44577f46251021e086b247c4882038af1c38b",
-        "skillMd": "f9ff0fb6b6fa621c3a737160a4dd4162b9a2faab"
+        "tree": "618d929a1dec6026e4099cc2b165f0aa477924f2",
+        "skillMd": "759c905360f1878f549cc6e70753b3dfe13b0074"
       },
       "beta": {
-        "tree": "58ce0cff3cc68953e5ab85ffe1c4291ba6047faf",
-        "skillMd": "ed5ac9f04d30c9bd9ad8febe2c356fcd23e73461"
+        "tree": "618d929a1dec6026e4099cc2b165f0aa477924f2",
+        "skillMd": "759c905360f1878f549cc6e70753b3dfe13b0074"
       }
     },
     "marketing/ak-ab-test-setup": {
@@ -3373,11 +3377,11 @@
         ]
       },
       "stable": {
-        "tree": "5c7b6339dae5934dfe59ae29849fb5963bad9bf2",
+        "tree": "fb8bf8f2821a232eeb9d5c7982cc824e1c416c86",
         "skillMd": "afa77e467085125ca161a7dcb4204b61c6357540"
       },
       "beta": {
-        "tree": "5c7b6339dae5934dfe59ae29849fb5963bad9bf2",
+        "tree": "fb8bf8f2821a232eeb9d5c7982cc824e1c416c86",
         "skillMd": "afa77e467085125ca161a7dcb4204b61c6357540"
       }
     },
@@ -3421,8 +3425,8 @@
         ]
       },
       "stable": {
-        "tree": "bd0735199f143d78b1b6ec71ba2bf745e3974c19",
-        "skillMd": "56bedbf3fb14afcf85cf61ef1e46edff6cd55b36"
+        "tree": "475293d207aaf540be9a7711e55909ea42a7198a",
+        "skillMd": "5358a6813d0a64362cdbd685891f819f74121bd2"
       },
       "beta": {
         "tree": "475293d207aaf540be9a7711e55909ea42a7198a",
@@ -3445,11 +3449,11 @@
         ]
       },
       "stable": {
-        "tree": "9b969a7ac52f22385dd24ac83850111ee1052598",
+        "tree": "319286e57bc50d63c4717c4b01d9397e7794c8dd",
         "skillMd": "a68a81c57a394c8e1428781a2dac2e7166f6c0ee"
       },
       "beta": {
-        "tree": "9b969a7ac52f22385dd24ac83850111ee1052598",
+        "tree": "319286e57bc50d63c4717c4b01d9397e7794c8dd",
         "skillMd": "a68a81c57a394c8e1428781a2dac2e7166f6c0ee"
       }
     },
@@ -3469,12 +3473,12 @@
         ]
       },
       "stable": {
-        "tree": "1a67031f7abcbc2713bdcce2760212cdee0d8c15",
-        "skillMd": "db3c855d00f1a6ab5fd17e6802d5e7b594a72325"
+        "tree": "fede7a65c1c28c8a6976502fabdd41bdc7ef586c",
+        "skillMd": "a8b240294d9c65ec57f49f1472e17db3cd52d80d"
       },
       "beta": {
-        "tree": "1a67031f7abcbc2713bdcce2760212cdee0d8c15",
-        "skillMd": "db3c855d00f1a6ab5fd17e6802d5e7b594a72325"
+        "tree": "fede7a65c1c28c8a6976502fabdd41bdc7ef586c",
+        "skillMd": "a8b240294d9c65ec57f49f1472e17db3cd52d80d"
       }
     },
     "marketing/ak-brand": {
@@ -3497,7 +3501,7 @@
         "skillMd": "3f60ba99207e215113a14d17306d827beb976817"
       },
       "beta": {
-        "tree": "622f47f5b1568da71974df9d09d16f9fcf33db9a",
+        "tree": "b34edeee3347a8811a858f2279fa6199e91e80e6",
         "skillMd": "3f60ba99207e215113a14d17306d827beb976817"
       }
     },
@@ -3565,8 +3569,8 @@
         ]
       },
       "stable": {
-        "tree": "e52ee499357161b009e5b9c2daef09e07cec77b5",
-        "skillMd": "751323533692a4697af02138f5c34fa6fddd34f9"
+        "tree": "2d66f508433efd878906488b4d517f5dca3492b8",
+        "skillMd": "82b4a299ae648dd848903126f8d514ff44ffc1c8"
       },
       "beta": {
         "tree": "2d66f508433efd878906488b4d517f5dca3492b8",
@@ -3661,12 +3665,12 @@
         ]
       },
       "stable": {
-        "tree": "2a5fb32ba3fcf59bf6554942badfd9793ee70519",
-        "skillMd": "9aeb4659c1fb5cf29f01ffae636bd032d4b678d1"
+        "tree": "26c5bd66a7e360ec879dcd9232ecfbdbffcbc177",
+        "skillMd": "a2e826c22b45d4c01233b31c765364d2cb7bca5b"
       },
       "beta": {
-        "tree": "2a5fb32ba3fcf59bf6554942badfd9793ee70519",
-        "skillMd": "9aeb4659c1fb5cf29f01ffae636bd032d4b678d1"
+        "tree": "26c5bd66a7e360ec879dcd9232ecfbdbffcbc177",
+        "skillMd": "a2e826c22b45d4c01233b31c765364d2cb7bca5b"
       }
     },
     "marketing/ak-elevenlabs": {
@@ -3713,7 +3717,7 @@
         "skillMd": "0e4e8b0982926c880bebd5f85e8eef11aef91aad"
       },
       "beta": {
-        "tree": "6aee9387130d3b0ce986a70716c3403f7f3308f8",
+        "tree": "f73400dfc989f83fe97c4fceb2061962c055faf7",
         "skillMd": "0e4e8b0982926c880bebd5f85e8eef11aef91aad"
       }
     },
@@ -3761,8 +3765,8 @@
         "skillMd": "60b8b7cfd62274b312f1e361a1c3726b94959c33"
       },
       "beta": {
-        "tree": "aa5a7c3d828baa9830ab95eb8172f1e9447f9a7d",
-        "skillMd": "60b8b7cfd62274b312f1e361a1c3726b94959c33"
+        "tree": "63195b57b7541ec03582d4d64d36dff354b7e808",
+        "skillMd": "872c68d025f2ed3fb0110a021b407364f99d82e8"
       }
     },
     "marketing/ak-free-tool-strategy": {
@@ -3901,11 +3905,11 @@
         ]
       },
       "stable": {
-        "tree": "f8d0da86012ea62757485113b19c09e07c613c47",
+        "tree": "5772084ee0993977d6391c9c2f57f19a894ee6c4",
         "skillMd": "da98b54c173f761954956c1174ff428caac2e1d2"
       },
       "beta": {
-        "tree": "f8d0da86012ea62757485113b19c09e07c613c47",
+        "tree": "a363f77b2592c6c4999b8d7599f9d3323be3dc0e",
         "skillMd": "da98b54c173f761954956c1174ff428caac2e1d2"
       }
     },
@@ -3997,12 +4001,12 @@
         ]
       },
       "stable": {
-        "tree": "d937e8ab5130e9dd133a52bc62c34c30a9dfc3e8",
-        "skillMd": "2930c436e0c5889e30a828a50b7882c92d9c50c9"
-      },
-      "beta": {
         "tree": "df1e397c96dbf7fbd6078d51fc1a0b3c71090f01",
         "skillMd": "c8e2761df7635ffcadbdc5102f453dafec9acc7d"
+      },
+      "beta": {
+        "tree": "25438b322cdcfd43a2795f22977e79f6056289bc",
+        "skillMd": "b682df4ea7571c50719fc11ef0d88851db44bd00"
       }
     },
     "marketing/ak-motion-design": {
@@ -4045,12 +4049,12 @@
         ]
       },
       "stable": {
-        "tree": "d5cf109eabf6390adc1f493e6bf068780362aa95",
-        "skillMd": "f5432d105bf63784cd69087b9fc6dfb8eb561717"
+        "tree": "72b06ea41d0cf28382d8a3c59cf46710d9e88fb0",
+        "skillMd": "ac0c98e91a3f67f89e8a7a1f0a3a47ba78047b73"
       },
       "beta": {
-        "tree": "d5cf109eabf6390adc1f493e6bf068780362aa95",
-        "skillMd": "f5432d105bf63784cd69087b9fc6dfb8eb561717"
+        "tree": "72b06ea41d0cf28382d8a3c59cf46710d9e88fb0",
+        "skillMd": "ac0c98e91a3f67f89e8a7a1f0a3a47ba78047b73"
       }
     },
     "marketing/ak-motion-video": {
@@ -4073,7 +4077,7 @@
         "skillMd": "01b5010b9b6caa5a74560fbaf9988912e972f002"
       },
       "beta": {
-        "tree": "dedc4f0c7258b870bbc0083683ab962c0134fddc",
+        "tree": "834c6e8f58943c87221d0f6ea1954a563cd01a0b",
         "skillMd": "01b5010b9b6caa5a74560fbaf9988912e972f002"
       }
     },
@@ -4097,8 +4101,30 @@
         "skillMd": "b8e4f139e00bc07df0d45add80d8b45639b528ae"
       },
       "beta": {
-        "tree": "d4083b514fbb0664ca8162fac968f16208c3d0c0",
-        "skillMd": "b8e4f139e00bc07df0d45add80d8b45639b528ae"
+        "tree": "98a8cc48f455370bc32752bccda8abd144d69cdc",
+        "skillMd": "9a31e49fbdd5828a56681be1469b6d714a4c3e1c"
+      }
+    },
+    "marketing/ak-page-cro": {
+      "id": "ak-page-cro",
+      "sourceKit": "marketing",
+      "gitPath": {
+        "stable": null,
+        "beta": "kits/marketing/skills/ak-page-cro"
+      },
+      "surfaces": {
+        "stable": [],
+        "beta": [
+          "marketing"
+        ]
+      },
+      "stable": {
+        "tree": null,
+        "skillMd": null
+      },
+      "beta": {
+        "tree": "1f41c86ba73692f9f90c2d278994804a28ec271b",
+        "skillMd": "e8bc2f44a8f11b12a26c2901524bf59807dc1efc"
       }
     },
     "marketing/ak-paid-ads": {
@@ -4141,12 +4167,12 @@
         ]
       },
       "stable": {
-        "tree": "5aa0e9adc247e99d60df3bc2c5439c101b85784b",
-        "skillMd": "caa52bf46cc56a2b1230953ed4d976cb77fa80e4"
+        "tree": "3cc797a6c3c21606b4c30ff4dc6d2042839776d3",
+        "skillMd": "c6801061d97cfe2648dcfbc11f1017c0f50d9e4e"
       },
       "beta": {
-        "tree": "5aa0e9adc247e99d60df3bc2c5439c101b85784b",
-        "skillMd": "caa52bf46cc56a2b1230953ed4d976cb77fa80e4"
+        "tree": "2f02b2ab5c0754f943bfc32e8791f408103a64af",
+        "skillMd": "c6801061d97cfe2648dcfbc11f1017c0f50d9e4e"
       }
     },
     "marketing/ak-pricing-strategy": {
@@ -4213,12 +4239,12 @@
         ]
       },
       "stable": {
-        "tree": "59d7b4eb04afd03f916c6c328d44cb15a9041966",
-        "skillMd": "4a90385a56e439ab94f3ba41b59a79c3a72b6e8a"
+        "tree": "75c7b04e154fd672f1e09b5f986582554e6fe2b0",
+        "skillMd": "a82825a89c8f98679850f453bd7ee18d014b95e4"
       },
       "beta": {
-        "tree": "e911673d218904f6289d6e0d00b985a21fe0806c",
-        "skillMd": "a82825a89c8f98679850f453bd7ee18d014b95e4"
+        "tree": "0fa5aac6b424a90af098edbeae5d2eed342d1de1",
+        "skillMd": "2fe8e034880e24d9cc1ee342617a694a05e6a4f0"
       }
     },
     "marketing/ak-slides": {
@@ -4241,7 +4267,7 @@
         "skillMd": "fa208095e1cbc6a58bc6e41614ac0674104146a2"
       },
       "beta": {
-        "tree": "547871337be6f82506cb2617fc925a6bf92cf395",
+        "tree": "a72e062d78786fd356055365ea4a5b1d1d966f06",
         "skillMd": "fa208095e1cbc6a58bc6e41614ac0674104146a2"
       }
     },
@@ -4309,11 +4335,11 @@
         ]
       },
       "stable": {
-        "tree": "eb583c733bb2faa96ea9163513a747184ae37dc0",
+        "tree": "3841a2f77699357ab54c930f79b7b11e125a7678",
         "skillMd": "4924d7df1524856281b317a46fba962c707c181b"
       },
       "beta": {
-        "tree": "eb583c733bb2faa96ea9163513a747184ae37dc0",
+        "tree": "7d9b49ef050a61e4e4f0aaf25dfddbf866ef2638",
         "skillMd": "4924d7df1524856281b317a46fba962c707c181b"
       }
     },
@@ -4337,7 +4363,7 @@
         "skillMd": "87470c02038580f35438b473a686d4513a2eb85d"
       },
       "beta": {
-        "tree": "7b533e141f6dbda307719a885cf2763b2e36dc3a",
+        "tree": "0ce9c8468d246fbee2febe5f5ea17a87159db4b1",
         "skillMd": "87470c02038580f35438b473a686d4513a2eb85d"
       }
     },
@@ -4357,12 +4383,12 @@
         ]
       },
       "stable": {
-        "tree": "99843ce3e82f4ffb5889d1e8a327f770c6cad491",
-        "skillMd": "00178ec54be2779fd303233bc509a5818bba565b"
+        "tree": "35ce4cf1d28099dece34b620b0539c15dac5c05f",
+        "skillMd": "2709faa6b91efb5cbc01db1ecea0596c50ea3c17"
       },
       "beta": {
-        "tree": "99843ce3e82f4ffb5889d1e8a327f770c6cad491",
-        "skillMd": "00178ec54be2779fd303233bc509a5818bba565b"
+        "tree": "35ce4cf1d28099dece34b620b0539c15dac5c05f",
+        "skillMd": "2709faa6b91efb5cbc01db1ecea0596c50ea3c17"
       }
     }
   }

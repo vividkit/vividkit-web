@@ -22,8 +22,8 @@ const data: SkillInfographic = {
       "number": 1,
       "titleEn": "Parse target",
       "titleVi": "Phân tích mục tiêu",
-      "descEn": "Parse the user prompt for search targets, key directories, patterns, file types, lines of code, and the right subagent scale.",
-      "descVi": "Phân tích yêu cầu để lấy mục tiêu tìm kiếm, thư mục chính, pattern, loại file, số dòng code và quy mô subagent phù hợp."
+      "descEn": "Parse the user prompt for search targets, key directories, patterns, file types, and lines of code. For one path or symbol, search locally and return the verified path and role directly, with no standalone report.",
+      "descVi": "Phân tích yêu cầu để lấy mục tiêu tìm kiếm, thư mục chính, pattern, loại file và số dòng code. Nếu chỉ tìm một đường dẫn hoặc symbol, tìm ngay trên máy và trả về đường dẫn kèm vai trò đã kiểm chứng, không cần báo cáo riêng."
     },
     {
       "number": 2,
@@ -36,15 +36,15 @@ const data: SkillInfographic = {
       "number": 3,
       "titleEn": "Divide scopes",
       "titleVi": "Chia phạm vi",
-      "descEn": "Split the codebase into non-overlapping logical segments only when delegation is permitted and more than two agents are worth the overhead.",
-      "descVi": "Chỉ chia codebase thành các phần logic không chồng lấn khi delegation được phép và hơn hai agent đáng chi phí."
+      "descEn": "Only when the user authorized delegation and the search spans independent domains, give each agent a distinct directory or pattern scope with no overlap. Use as few agents as cover those domains.",
+      "descVi": "Chỉ khi người dùng đã cho phép giao việc cho subagent và việc tìm kiếm trải trên các vùng độc lập, giao cho mỗi agent một phạm vi thư mục hoặc pattern riêng, không chồng lấn. Dùng ít agent nhất đủ phủ các vùng đó."
     },
     {
       "number": 4,
       "titleEn": "Register scout work",
       "titleVi": "Đăng ký việc scout",
-      "descEn": "Register one concise scoped work item per agent in the live task-management surface when available; otherwise update the active plan.",
-      "descVi": "Đăng ký một việc ngắn theo phạm vi cho mỗi agent trong bề mặt task-management nếu có; nếu không thì cập nhật active plan."
+      "descEn": "With more than two agents, register one concise scoped work item per agent in the live task-management surface when available; otherwise update the active plan.",
+      "descVi": "Khi có hơn hai agent, đăng ký một việc ngắn theo phạm vi cho mỗi agent trong bề mặt task-management nếu có; nếu không thì cập nhật active plan."
     },
     {
       "number": 5,
@@ -55,30 +55,30 @@ const data: SkillInfographic = {
     },
     {
       "number": 6,
-      "titleEn": "Collect quickly",
-      "titleVi": "Thu kết quả nhanh",
-      "descEn": "Wait up to three minutes per agent, skip non-responders, and record timed-out scopes honestly.",
-      "descVi": "Chờ tối đa ba phút mỗi agent, bỏ qua agent không phản hồi và ghi rõ phạm vi bị timeout."
+      "titleEn": "Collect results",
+      "titleVi": "Thu kết quả",
+      "descEn": "Do not block on a stalled agent: skip it without restarting, record the completed scopes, and list the uncovered scopes.",
+      "descVi": "Không chờ agent bị treo: bỏ qua mà không khởi động lại, ghi các phạm vi đã xong và liệt kê phạm vi chưa được phủ."
     },
     {
       "number": 7,
       "titleEn": "Report findings",
       "titleVi": "Báo cáo phát hiện",
-      "descEn": "Organize outputs with project-organization, then aggregate relevant files with one-line roles, relationships, timed-out scopes, and unresolved questions.",
-      "descVi": "Sắp xếp đầu ra bằng project-organization, rồi gom file liên quan với vai trò một dòng, quan hệ, phạm vi timeout và câu hỏi chưa rõ."
+      "descEn": "Aggregate the findings into one report: relevant files with one-line roles, relationships, uncovered scopes, and unresolved questions listed last.",
+      "descVi": "Gom phát hiện thành một báo cáo: file liên quan với vai trò một dòng, quan hệ, phạm vi chưa được phủ và câu hỏi chưa rõ đặt ở cuối."
     }
   ],
   "corePrinciplesEn": [
     "Scouting finds files and context; it does not implement the change",
     "Portable search and scoped reads come before agents",
-    "Delegation must be permitted and worth the overhead; `--ultra` fails closed",
-    "Reports should list relevant files, relationships, timed-out scopes, and honest gaps"
+    "Delegation needs the user's authorization and independent domains; `--ultra` fails closed",
+    "Reports should list relevant files, relationships, uncovered scopes, and honest gaps"
   ],
   "corePrinciplesVi": [
     "Scout để tìm file và ngữ cảnh, không phải triển khai thay đổi",
     "Tìm kiếm portable và đọc hẹp phải đi trước agent",
-    "Delegation phải được phép và đáng chi phí; `--ultra` fail-closed",
-    "Báo cáo cần nêu file liên quan, quan hệ, phạm vi timeout và khoảng trống thật"
+    "Giao việc cho subagent cần người dùng cho phép và các vùng tìm kiếm độc lập; `--ultra` dừng hẳn nếu không đủ điều kiện",
+    "Báo cáo cần nêu file liên quan, quan hệ, phạm vi chưa được phủ và khoảng trống thật"
   ],
   "invocation": {
     "syntax": "/ak:scout [search-target] [ext] [--ultra]",
@@ -119,7 +119,7 @@ const data: SkillInfographic = {
       "modeVi": "Scout nội bộ",
       "research": "search_files, scoped read_file, then permitted Explore agents",
       "redTeam": "None",
-      "validation": "Project-organization plus concise Scout Report"
+      "validation": "Concise Scout Report with uncovered scopes named"
     },
     {
       "flag": "ext",
@@ -181,10 +181,10 @@ const data: SkillInfographic = {
   "reportOutput": {
     "titleEn": "Scout Report",
     "titleVi": "Báo cáo Scout",
-    "patternEn": "Chat report or organized report path after project-organization is invoked",
-    "patternVi": "Báo cáo trong chat hoặc đường dẫn đã sắp xếp sau khi gọi project-organization",
-    "descEn": "Relevant files with one-line roles, relationships, unresolved questions, and timed-out scopes named instead of hidden.",
-    "descVi": "File liên quan kèm vai trò một dòng, quan hệ, câu hỏi còn mở và phạm vi timeout được nêu thay vì giấu đi."
+    "patternEn": "Relevant Files + Unresolved Questions",
+    "patternVi": "File liên quan + Câu hỏi còn mở",
+    "descEn": "Relevant files with one-line roles, relationships, unresolved questions, and uncovered scopes named instead of hidden.",
+    "descVi": "File liên quan kèm vai trò một dòng, quan hệ, câu hỏi còn mở và phạm vi chưa được phủ được nêu thay vì giấu đi."
   }
 };
 

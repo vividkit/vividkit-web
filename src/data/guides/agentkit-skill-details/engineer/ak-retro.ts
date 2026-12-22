@@ -239,8 +239,8 @@ const data: SkillInfographic = {
       "command": "/ak:retro 1m --format html",
       "whenEn": "Use when engineering history should be shared as a standalone HTML retrospective with the skill's additive visual layer.",
       "whenVi": "Dùng khi cần chia sẻ lịch sử kỹ thuật dưới dạng retrospective HTML độc lập với lớp trực quan bổ sung của skill.",
-      "expectedEn": "Writes plans/reports/retro-{YYMMDD}-1m.html as a self-contained report with inline CSS, real metric tables, formulas, recommendations, and configured editorial visuals where enabled.",
-      "expectedVi": "Ghi plans/reports/retro-{YYMMDD}-1m.html dưới dạng báo cáo tự chứa với CSS inline, bảng chỉ số thật, công thức, khuyến nghị và trực quan biên tập theo cấu hình khi được bật."
+      "expectedEn": "Writes plans/reports/{YYMMDD}-retro-1m.html as a self-contained report with inline CSS, real metric tables, formulas, recommendations, and configured editorial visuals where enabled.",
+      "expectedVi": "Ghi plans/reports/{YYMMDD}-retro-1m.html dưới dạng báo cáo tự chứa với CSS inline, bảng chỉ số thật, công thức, khuyến nghị và trực quan biên tập theo cấu hình khi được bật."
     },
     {
       "labelEn": "Bounded date-range audit",
@@ -255,8 +255,8 @@ const data: SkillInfographic = {
   "reportOutput": {
     "titleEn": "Retro report",
     "titleVi": "Báo cáo retro",
-    "patternEn": "plans/reports/retro-{YYMMDD}-{slug}.md or .html",
-    "patternVi": "plans/reports/retro-{YYMMDD}-{slug}.md hoặc .html",
+    "patternEn": "plans/reports/{YYMMDD}-retro-{slug}.md or .html",
+    "patternVi": "plans/reports/{YYMMDD}-retro-{slug}.md hoặc .html",
     "descEn": "Under-200-line retrospective report with metrics, formulas, highlights, recommendations, and optional visual sections.",
     "descVi": "Báo cáo retrospective dưới 200 dòng, có chỉ số, công thức, điểm nổi bật, khuyến nghị và phần trực quan tùy chọn."
   }

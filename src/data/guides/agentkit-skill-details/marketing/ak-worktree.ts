@@ -57,8 +57,8 @@ const data: SkillInfographic = {
       number: 6,
       titleEn: "Bootstrap deps",
       titleVi: "Cài dependency",
-      descEn: "Install dependencies based on lockfiles and language manifests in the new worktree.",
-      descVi: "Cài dependency theo lockfile và manifest ngôn ngữ trong worktree mới."
+      descEn: "Only when the work needs dependencies and the new worktree lacks a usable environment, install them based on lockfiles and language manifests.",
+      descVi: "Chỉ khi công việc cần dependency và worktree mới chưa có môi trường dùng được, cài theo lockfile và manifest ngôn ngữ."
     },
     {
       number: 7,
@@ -126,8 +126,8 @@ const data: SkillInfographic = {
     },
     {
       flag: "remove <name-or-path>",
-      modeEn: "Force-remove one exact approved worktree and then try branch deletion.",
-      modeVi: "Force-remove đúng một worktree đã duyệt rồi thử xóa branch.",
+      modeEn: "Remove one exact approved clean worktree and then try branch deletion; it refuses changed, untracked, or ignored files unless --force is passed, and remove --dry-run lists them.",
+      modeVi: "Xóa đúng một worktree sạch đã duyệt rồi thử xóa branch; lệnh từ chối khi còn file đã sửa, file chưa được Git theo dõi hoặc file bị ignore trừ khi thêm --force, và remove --dry-run liệt kê các file đó.",
       research: "Exact target",
       redTeam: "Uncommitted work",
       validation: "Removal result",

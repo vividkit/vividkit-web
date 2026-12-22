@@ -14,8 +14,8 @@ const data: SkillInfographic = {
     type: "warning",
     titleEn: "A source URL is not permission",
     titleVi: "URL nguồn không phải quyền sử dụng",
-    contentEn: "Only process, download, quote, transform, or redistribute material you are allowed to use; obtain consent before reusing likeness, voice, or private information and review copyright, platform, publicity, privacy, and advertising requirements.",
-    contentVi: "Chỉ process, download, quote, transform hoặc redistribute nội dung bạn được phép dùng; xin consent trước khi dùng lại likeness, voice hoặc thông tin riêng tư và review yêu cầu copyright, platform, publicity, privacy và advertising."
+    contentEn: "Only process, download, quote, transform, and redistribute material you are allowed to use. Obtain consent before reusing a person's likeness, voice, or private information, and review platform terms plus applicable copyright, publicity, privacy, and advertising requirements.",
+    contentVi: "Chỉ xử lý, tải về, trích dẫn, chuyển thể và phát hành lại nội dung bạn được phép dùng. Xin sự đồng ý trước khi dùng lại hình ảnh, giọng nói hoặc thông tin riêng tư của một người, đồng thời xem lại điều khoản của nền tảng cùng các yêu cầu hiện hành về bản quyền, quyền hình ảnh cá nhân, quyền riêng tư và quảng cáo."
   },
   processFlow: [
     {
@@ -36,8 +36,8 @@ const data: SkillInfographic = {
       number: 3,
       titleEn: "Fetch source",
       titleVi: "Lấy nguồn",
-      descEn: "Use VidCap content/media API knowledge and vidcap.py for captions, transcripts, downloads, summaries, or comment data as required.",
-      descVi: "Dùng kiến thức VidCap content/media API và vidcap.py để lấy caption, transcript, download, summary hoặc dữ liệu comment khi cần."
+      descEn: "Use VidCap content/media API knowledge and vidcap.py for captions, transcripts, downloads, summaries, or comment data as required. The VidCap client needs VIDCAP_API_KEY; keep it in the ak secrets vault when you can, or in the optional .env inside the skill folder (see .env.example).",
+      descVi: "Dùng kiến thức VidCap content/media API và vidcap.py để lấy caption, transcript, download, summary hoặc dữ liệu comment khi cần. VidCap client cần VIDCAP_API_KEY; nên cất key trong vault ak secrets khi có thể, hoặc trong file .env tùy chọn nằm trong thư mục skill (xem .env.example)."
     },
     {
       number: 4,

@@ -1,14 +1,14 @@
 {
   "slug": "ship",
-  "hash": "e2940a9cba638d43a6e888e4f17be8af0a156fb9a20b295688e29cf64f2d82ba",
+  "hash": "1e49585de3702e820114785248cd63680960efbf4137ffb55536932de652f273",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-ship/SKILL.md",
-  "pinnedAt": "2026-12-06T13:46:18.826Z",
+  "pinnedAt": "2026-12-21T10:35:42.406Z",
   "snapshot": {
     "name": "ak-ship",
     "description": "Ship a completed branch via tests, review, commit, push and PR, with official/beta aliases, Kongming advice and reviewed merge plus CI convergence.",
     "when_to_use": "Invoke when work is done and needs a PR.",
-    "argument_hint": "[official|stable|main|beta|dev|next] [--both] [--advice] [--merge] [--skip-tests] [--skip-review] [--skip-journal] [--skip-docs] [--social] [--yes-post] [--yes-post-private] [--dry-run]",
+    "argument_hint": "[official|stable|main|beta|dev|next] [--both] [--advice] [--merge] [--skip-tests] [--skip-review] [--skip-risk] [--skip-journal] [--skip-docs] [--social] [--yes-post] [--yes-post-private] [--dry-run]",
     "version": null
   }
 }
