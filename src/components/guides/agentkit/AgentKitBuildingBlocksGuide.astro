@@ -104,6 +104,20 @@ const faqs = isVi
     {isVi
       ? 'Hook giúp đồng bộ state, chạy check, hoặc feedback. Runtime event models khác nhau — file Hook tồn tại không chứng minh đã được đăng ký hoặc đã chạy.'
       : 'Hooks help keep state in sync, run checks, or provide feedback. Runtime event models differ — a Hook file does not prove registration or execution.'}
+    {/* Source: ak-cli v3.4.0 stable (origin/main) docs/guides/destructive-command-guard.md, kits/core/hooks/hooks.json (new since v3.3.2; unchanged on v3.5.0-beta.18). Not every runtime runs Kit hooks (matrix: dsh hooks are sidecar-preserved). */}
+    <p class="mt-2">
+      {isVi ? (
+        <>
+          Ví dụ: Kit có sẵn hook <AkInlineCode text="destructive-command-guard" />. Trên runtime có chạy hook của Kit, hook này chặn lệnh sẽ xóa sạch thư mục home, gốc ổ đĩa, thư mục hệ thống hoặc cả ổ đĩa trước khi agent chạy lệnh đó. Dọn dẹp bình thường trong project như{' '}
+          <AkInlineCode text="rm -rf ./dist" /> không bị ảnh hưởng. Đây là lưới an toàn cho lỗi vô ý, không phải sandbox: hook chỉ đọc nội dung lệnh, không thấy được việc một script hay chương trình làm sau khi đã chạy.
+        </>
+      ) : (
+        <>
+          Example: Kits ship a <AkInlineCode text="destructive-command-guard" /> hook. On a runtime that runs Kit hooks, it stops a command that would wipe your home folder, a drive root, a system folder, or a whole disk before the agent runs it. Ordinary project clean-up such as{' '}
+          <AkInlineCode text="rm -rf ./dist" /> is not affected. It is a safety net for mistakes, not a sandbox: it only reads the command text and cannot see what a script or program does once it starts.
+        </>
+      )}
+    </p>
   </AkCallout>
 
   <AkSection

@@ -19,22 +19,35 @@ const isVi = currentLang === 'vi';
 /** VividKit referral — 30% off AgentKit storefront (Desktop / promotions as offered). */
 const agentKitReferralUrl = 'https://agentkit.best/?ref=OMG49S8R';
 
+/**
+ * Maintainer source (not reader copy): capability cards checked against ak-cli
+ * stable v3.4.0 (origin/main) - packages/ui/src/i18n/catalogs/en/{account-portal,
+ * mcp-gateway,kits,sessions,analytics}.ts, packages/ui/src/utils/session-source-label.ts,
+ * apps/cli/internal/runtime/guisurfaces/surfaces.go - and ak-docs desktop-app pages.
+ * v3.5.0-beta.18 (origin/dev) adds no Desktop feature that this page describes.
+ */
 const canDo = isVi
   ? [
       { icon: '01', title: 'Scan local setup', body: 'Coding agent, project đã đăng ký, Kit, health, config và trạng thái update.', accent: 'teal' as const },
-      { icon: '02', title: 'Kits & skills', body: 'Duyệt, cài Kit được cấp phép, preview và apply update được hỗ trợ.', accent: 'cyan' as const },
+      { icon: '02', title: 'Kits & skills', body: 'Duyệt, cài Kit được cấp phép, preview và apply update được hỗ trợ. So sánh phiên bản Kit trong bản cài global của từng runtime với bản mới nhất.', accent: 'cyan' as const },
       { icon: '03', title: 'Projects', body: 'Đăng ký project local; xem install theo project và global.', accent: 'violet' as const },
-      { icon: '04', title: 'Activity & sessions', body: 'Activity local + session evidence Claude Code / Codex được hỗ trợ.', accent: 'amber' as const },
-      { icon: '05', title: 'MCP', body: 'List/verify server; preview thay đổi config trước khi apply.', accent: 'blue' as const },
+      { icon: '04', title: 'Activity & sessions', body: 'Activity local + session của Claude Code, Codex, OpenCode và Gemini CLI. Thấy session nào đang chạy hoặc đang chờ bạn. Session OpenCode chỉ hiện thông tin, chưa hiện nội dung hội thoại.', accent: 'amber' as const },
+      { icon: '05', title: 'MCP', body: 'List/verify server; preview thay đổi config trước khi apply. Xem connection, tool, yêu cầu duyệt và policy của hosted MCP gateway.', accent: 'blue' as const },
       { icon: '06', title: 'Config & stores', body: 'Sửa settings AgentKit, xem effective values, định vị data store local.', accent: 'emerald' as const },
+      { icon: '07', title: 'Account portal', body: 'Xem tài khoản agentkit.best và Contributor program: đơn hàng, license, download, team, bảo mật. Chỉ đọc - mọi thay đổi làm trên website.', accent: 'rose' as const },
+      { icon: '08', title: 'Usage limits', body: 'Xem đã dùng bao nhiêu phần trăm limit của từng provider và khi nào reset. Gợi ý runtime khác khi runtime đang dùng sắp chạm limit.', accent: 'teal' as const },
+      { icon: '09', title: 'Secrets', body: 'Lưu secret vào vault, trả lời yêu cầu truy cập của agent, xem audit log.', accent: 'violet' as const },
     ]
   : [
       { icon: '01', title: 'Scan local setup', body: 'Coding agents, registered projects, Kits, health, config, and update status.', accent: 'teal' as const },
-      { icon: '02', title: 'Kits & skills', body: 'Browse, install licensed Kits, preview and apply supported updates.', accent: 'cyan' as const },
+      { icon: '02', title: 'Kits & skills', body: "Browse, install licensed Kits, preview and apply supported updates. Compare the Kit version in each runtime's global install with the latest one.", accent: 'cyan' as const },
       { icon: '03', title: 'Projects', body: 'Register local projects; inspect project and global installs.', accent: 'violet' as const },
-      { icon: '04', title: 'Activity & sessions', body: 'Local activity plus supported Claude Code / Codex session evidence.', accent: 'amber' as const },
-      { icon: '05', title: 'MCP', body: 'List/verify servers; preview config changes before applying.', accent: 'blue' as const },
+      { icon: '04', title: 'Activity & sessions', body: 'Local activity plus sessions from Claude Code, Codex, OpenCode, and Gemini CLI. See which sessions are running or waiting for you. OpenCode sessions show details only, not the conversation.', accent: 'amber' as const },
+      { icon: '05', title: 'MCP', body: 'List/verify servers; preview config changes before applying. Review hosted MCP gateway connections, tools, approvals, and policies.', accent: 'blue' as const },
       { icon: '06', title: 'Config & stores', body: 'Edit AgentKit settings, inspect effective values, locate local stores.', accent: 'emerald' as const },
+      { icon: '07', title: 'Account portal', body: 'Read your agentkit.best account and Contributor program: orders, licenses, downloads, teams, security. Read-only - every change happens on the website.', accent: 'rose' as const },
+      { icon: '08', title: 'Usage limits', body: 'See how much of each provider limit is used and when it resets. Suggests another runtime when the current one is close to its limit.', accent: 'teal' as const },
+      { icon: '09', title: 'Secrets', body: 'Store secrets in the vault, answer agent access requests, review the audit log.', accent: 'violet' as const },
     ];
 
 const setup = isVi
@@ -325,6 +338,54 @@ const licenseTypes = isVi
 
   <AkSection eyebrow={isVi ? 'Khả năng' : 'Capabilities'} title={isVi ? 'Bạn có thể làm gì' : 'What you can do'}>
     <AkFeatureGrid features={canDo} columns={3} />
+    <ul class="space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+      <li class="flex gap-2">
+        <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-500" aria-hidden="true"></span>
+        <span>
+          {isVi ? (
+            <>
+              <strong class="text-slate-800 dark:text-slate-200">Account portal</strong> đọc bằng phiên <AkInlineCode text="ak login" /> trên máy này.
+              Chỉ kích hoạt Desktop bằng license key thì chưa xem được - chạy <AkInlineCode text="ak login" /> trong terminal rồi tải lại.
+            </>
+          ) : (
+            <>
+              The <strong class="text-slate-800 dark:text-slate-200">Account portal</strong> reads with the <AkInlineCode text="ak login" /> session on this machine.
+              Activating Desktop with a license key alone is not enough - run <AkInlineCode text="ak login" /> in a terminal, then reload.
+            </>
+          )}
+        </span>
+      </li>
+      <li class="flex gap-2">
+        <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-500" aria-hidden="true"></span>
+        <span>
+          {isVi ? (
+            <>
+              <strong class="text-slate-800 dark:text-slate-200">Hosted MCP gateway</strong>: đăng nhập gateway ngay trên trang MCP của Desktop để xem và duyệt. Thêm connection vẫn làm trong terminal bằng <AkInlineCode text="ak mcp gateway connections add" />.
+            </>
+          ) : (
+            <>
+              <strong class="text-slate-800 dark:text-slate-200">Hosted MCP gateway</strong>: sign in to the gateway on Desktop's MCP page to review and approve. Adding a connection still happens in a terminal with <AkInlineCode text="ak mcp gateway connections add" />.
+            </>
+          )}
+        </span>
+      </li>
+      <li class="flex gap-2">
+        <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-500" aria-hidden="true"></span>
+        <span>
+          {isVi ? (
+            <>
+              So sánh phiên bản Kit chỉ tính bản cài global. Desktop chưa có nút update global - copy lệnh Desktop hiển thị rồi chạy trong terminal.
+              Lệnh đó chỉ xem trước cho tới khi bạn thêm <AkInlineCode text="--yes" />.
+            </>
+          ) : (
+            <>
+              The Kit version comparison covers global installs only. Desktop has no global update button yet - copy the command it shows and run it in a terminal.
+              That command only previews until you add <AkInlineCode text="--yes" />.
+            </>
+          )}
+        </span>
+      </li>
+    </ul>
   </AkSection>
 
   <AkSection eyebrow={isVi ? 'Setup' : 'Setup'} title={isVi ? 'Bắt đầu an toàn' : 'Start safely'}>

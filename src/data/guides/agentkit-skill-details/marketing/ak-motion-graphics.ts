@@ -29,8 +29,8 @@ const data: SkillInfographic = {
       number: 3,
       titleEn: "Prefer in-repo",
       titleVi: "Ưu tiên nội bộ",
-      descEn: "Route to installed in-repo skills first: remotion, motion-video (beat-synced launch or explainer with voice-over, captions, and music), hyperframes, video, shader, threejs, media-processing, or mermaidjs-v11.",
-      descVi: "Route tới skill nội bộ đã cài trước: remotion, motion-video (video ra mắt hoặc giải thích khớp beat có voice-over, phụ đề và nhạc), hyperframes, video, shader, threejs, media-processing hoặc mermaidjs-v11."
+      descEn: "Route to installed in-repo skills first: remotion, motion-video (beat-synced launch or explainer with voice-over, captions, and music), hyperframes, video, or mermaidjs-v11. shader, threejs, and media-processing come from the Engineer kit, so they are routes only when that kit is installed too.",
+      descVi: "Route tới skill nội bộ đã cài trước: remotion, motion-video (video ra mắt hoặc giải thích khớp beat có voice-over, phụ đề và nhạc), hyperframes, video hoặc mermaidjs-v11. shader, threejs và media-processing thuộc kit Engineer, nên chỉ route tới chúng khi kit đó cũng đã được cài."
     },
     {
       number: 4,

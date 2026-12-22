@@ -7,18 +7,18 @@ const data: SkillInfographic = {
   "header": {
     "titleEn": "/ak:test — Engineering Test and QA",
     "titleVi": "/ak:test — Test và QA kỹ thuật",
-    "taglineEn": "Runs and designs unit, integration, e2e, UI, coverage, build, visual regression, suite-creation, suite-optimization, and deceptive-test audit workflows for engineering quality.",
-    "taglineVi": "Chạy và thiết kế workflow unit, integration, e2e, UI, coverage, build, visual regression, tạo test suite, tối ưu test suite và audit test yếu/gian lận cho chất lượng kỹ thuật."
+    "taglineEn": "Runs and designs unit, integration, e2e, UI, coverage, build, visual regression, suite-creation, suite-update, suite-optimization, and deceptive-test audit workflows for engineering quality.",
+    "taglineVi": "Chạy và thiết kế workflow unit, integration, e2e, UI, coverage, build, visual regression, tạo test suite, cập nhật test suite, tối ưu test suite và audit test yếu/gian lận cho chất lượng kỹ thuật."
   },
   "invocation": {
-    "syntax": "/ak:test [context] OR /ak:test ui [url] OR /ak:test <create|optimize|audit> [scope] [--advice] [--ultra] [--interview]",
+    "syntax": "/ak:test [context] OR /ak:test <run|exec> [context] OR /ak:test ui [url] OR /ak:test <create|update|optimize|audit|review> [scope] [--report] [--advice] [--ultra] [--interview]",
     "arguments": [
       {
         "token": "[context]",
         "titleEn": "Validation context",
         "titleVi": "Ngữ cảnh validation",
-        "descEn": "Describes the change, requirement, failing area, affected module, command, coverage threshold, or time boundary that should determine the smallest useful code-test scope. Omit it to choose an operation interactively.",
-        "descVi": "Mô tả thay đổi, yêu cầu, vùng lỗi, module ảnh hưởng, command, ngưỡng coverage hoặc giới hạn thời gian để xác định phạm vi test code nhỏ nhất hữu ích. Bỏ trống để chọn thao tác tương tác.",
+        "descEn": "Describes the change, requirement, failing area, affected module, command, coverage threshold, or time boundary that should determine the smallest useful code-test scope. Omit it to choose an operation interactively. Starting with run or exec names this default code-testing operation explicitly.",
+        "descVi": "Mô tả thay đổi, yêu cầu, vùng lỗi, module ảnh hưởng, command, ngưỡng coverage hoặc giới hạn thời gian để xác định phạm vi test code nhỏ nhất hữu ích. Bỏ trống để chọn thao tác tương tác. Mở đầu bằng run hoặc exec là gọi rõ tên thao tác test code mặc định này.",
         "required": false,
         "exampleCommand": "/ak:test \"Validate the session expiry change: run typecheck, focused session tests, affected integration tests, and coverage for the changed module.\""
       }
@@ -95,8 +95,48 @@ const data: SkillInfographic = {
         "exampleCommand": "/ak:test create \"Cover the account recovery workflow\" --interview"
       },
       {
+        "name": "update",
+        "syntax": "/ak:test update [scope] [--advice] [--interview]",
+        "titleEn": "Update suite",
+        "titleVi": "Cập nhật suite",
+        "descEn": "Reconciles existing tests with an accepted behavior or contract change. It names the change and its authority, runs the affected tests before editing, classifies each failure, and changes an assertion only where the accepted contract changed. A diff alone is not authority for a new expectation.",
+        "descVi": "Chỉnh test hiện có cho khớp với một thay đổi hành vi hoặc hợp đồng đã được chấp nhận. Skill nêu rõ thay đổi và nguồn căn cứ, chạy các test bị ảnh hưởng trước khi sửa, phân loại từng lỗi và chỉ đổi assertion ở chỗ hợp đồng đã chấp nhận thay đổi. Chỉ riêng diff thì chưa đủ căn cứ cho một kỳ vọng mới.",
+        "arguments": [
+          {
+            "token": "[scope]",
+            "titleEn": "Changed contract",
+            "titleVi": "Hợp đồng đã đổi",
+            "descEn": "The change and its authority (issue, plan, spec, schema, API contract, or your decision), plus behaviors that must stay unchanged.",
+            "descVi": "Thay đổi và nguồn căn cứ (issue, plan, spec, schema, hợp đồng API hoặc quyết định của bạn), cùng các hành vi phải giữ nguyên.",
+            "required": false,
+            "exampleCommand": "/ak:test update \"Align tests with the accepted session timeout change\""
+          }
+        ],
+        "options": [
+          {
+            "token": "--advice",
+            "titleEn": "Advisory checkpoints",
+            "titleVi": "Checkpoint cố vấn",
+            "descEn": "Adds Kongming advice after analysis, before suite or CI edits, and when stuck. Advice cannot bypass failing-test rules.",
+            "descVi": "Thêm cố vấn Kongming sau phân tích, trước khi sửa suite hoặc CI, và khi kẹt. Advice không được vượt quy tắc test lỗi.",
+            "exampleCommand": "/ak:test update session timeout tests --advice"
+          },
+          {
+            "token": "--interview",
+            "titleEn": "Approve changes",
+            "titleVi": "Duyệt thay đổi",
+            "descEn": "Presents proposed test and CI change groups before applying them, then applies only approved groups.",
+            "descVi": "Trình bày các nhóm sửa test và CI trước khi áp dụng, rồi chỉ áp dụng nhóm được duyệt.",
+            "exampleCommand": "/ak:test update session timeout tests --interview"
+          }
+        ],
+        "outcomeEn": "Updated tests with the authority for each, retired and new tests, defects handed to ak-debug or ak-fix, and any unresolved conflict. Each updated test is shown to fail against the old behavior or a deliberate mutation; no failing test is deleted, skipped, or loosened to get a green run.",
+        "outcomeVi": "Các test đã cập nhật kèm nguồn căn cứ cho từng test, test bị loại bỏ và test mới, lỗi triển khai chuyển sang ak-debug hoặc ak-fix, và mọi mâu thuẫn chưa giải quyết. Mỗi test đã cập nhật đều được chứng minh là fail với hành vi cũ hoặc một mutation có chủ ý; không test lỗi nào bị xóa, skip hay nới lỏng để có lần chạy xanh.",
+        "exampleCommand": "/ak:test update \"Align tests with the accepted session timeout change\""
+      },
+      {
         "name": "optimize",
-        "syntax": "/ak:test optimize [scope] [--advice] [--ultra] [--interview]",
+        "syntax": "/ak:test optimize [scope] [--report] [--advice] [--ultra] [--interview]",
         "titleEn": "Optimize suite",
         "titleVi": "Tối ưu suite",
         "descEn": "Analyzes CI, git history, code, and docs to reduce test time or cost while preserving safety-critical coverage. For repository-owned manifests it uses ak test optimize for deterministic ranked test selection; mandatory policy checks always stay.",
@@ -113,6 +153,14 @@ const data: SkillInfographic = {
           }
         ],
         "options": [
+          {
+            "token": "--report",
+            "titleEn": "Report only",
+            "titleVi": "Chỉ viết báo cáo",
+            "descEn": "Read-only run: writes the proposed optimization plan as a report and changes no test, CI workflow, or configuration.",
+            "descVi": "Chạy ở chế độ chỉ đọc: viết kế hoạch tối ưu đề xuất thành báo cáo và không sửa test, workflow CI hay cấu hình nào.",
+            "exampleCommand": "/ak:test optimize \"Plan pull-request CI savings\" --report"
+          },
           {
             "token": "--advice",
             "titleEn": "Advisory checkpoints",
@@ -144,11 +192,11 @@ const data: SkillInfographic = {
       },
       {
         "name": "audit",
-        "syntax": "/ak:test audit [scope] [--advice] [--ultra] [--interview]",
+        "syntax": "/ak:test <audit|review> [scope] [--report] [--advice] [--ultra] [--interview]",
         "titleEn": "Audit suite",
         "titleVi": "Audit suite",
-        "descEn": "Searches the suite and CI for deceptive, disabled, unfinished, ineffective, redundant, outdated, or unsafe tests, then reports ranked findings with proposed repairs. Audit alone does not authorize edits; repairs need separate suite-repair authority.",
-        "descVi": "Tìm trong suite và CI các test gian lận, bị tắt, chưa xong, kém hiệu quả, trùng lặp, lỗi thời hoặc không an toàn, rồi báo finding đã xếp hạng kèm đề xuất sửa. Riêng audit không cho phép sửa; muốn sửa cần được cấp quyền sửa suite riêng.",
+        "descEn": "Searches the suite and CI for deceptive, disabled, unfinished, ineffective, redundant, outdated, or unsafe tests, then reports ranked findings with proposed repairs. Audit alone does not authorize edits; repairs need separate suite-repair authority. The review operation is an alias of audit.",
+        "descVi": "Tìm trong suite và CI các test gian lận, bị tắt, chưa xong, kém hiệu quả, trùng lặp, lỗi thời hoặc không an toàn, rồi báo finding đã xếp hạng kèm đề xuất sửa. Riêng audit không cho phép sửa; muốn sửa cần được cấp quyền sửa suite riêng. Thao tác review là tên gọi khác của audit.",
         "arguments": [
           {
             "token": "[scope]",
@@ -161,6 +209,14 @@ const data: SkillInfographic = {
           }
         ],
         "options": [
+          {
+            "token": "--report",
+            "titleEn": "Report only",
+            "titleVi": "Chỉ viết báo cáo",
+            "descEn": "Read-only run: writes the findings as a report and changes no test, CI workflow, or configuration, even when repair would otherwise apply.",
+            "descVi": "Chạy ở chế độ chỉ đọc: viết finding thành báo cáo và không sửa test, workflow CI hay cấu hình nào, kể cả khi lẽ ra được phép sửa.",
+            "exampleCommand": "/ak:test audit frontend tests --report"
+          },
           {
             "token": "--advice",
             "titleEn": "Advisory checkpoints",
@@ -204,8 +260,8 @@ const data: SkillInfographic = {
       "number": 1,
       "titleEn": "Select operation",
       "titleVi": "Chọn thao tác",
-      "descEn": "With no arguments, present default, ui, create, optimize, and audit options; with context, proceed to the matching test scope.",
-      "descVi": "Khi không có tham số, đưa lựa chọn default, ui, create, optimize và audit; khi có ngữ cảnh, đi thẳng vào phạm vi test phù hợp."
+      "descEn": "With no arguments, present default (run, exec), ui, create, update, optimize, and audit (review) options; with context, proceed to the matching test scope.",
+      "descVi": "Khi không có tham số, đưa lựa chọn default (run, exec), ui, create, update, optimize và audit (review); khi có ngữ cảnh, đi thẳng vào phạm vi test phù hợp."
     },
     {
       "number": 2,
@@ -218,8 +274,8 @@ const data: SkillInfographic = {
       "number": 3,
       "titleEn": "Load workflow reference",
       "titleVi": "Nạp workflow reference",
-      "descEn": "Load code execution, UI testing, report format, create-suite, optimize-suite, or audit-suite guidance as appropriate.",
-      "descVi": "Nạp hướng dẫn code execution, UI testing, report format, create-suite, optimize-suite hoặc audit-suite theo trường hợp."
+      "descEn": "Load code execution, UI testing, report format, create-suite, update-suite, optimize-suite, or audit-suite guidance as appropriate.",
+      "descVi": "Nạp hướng dẫn code execution, UI testing, report format, create-suite, update-suite, optimize-suite hoặc audit-suite theo trường hợp."
     },
     {
       "number": 4,
@@ -232,8 +288,8 @@ const data: SkillInfographic = {
       "number": 5,
       "titleEn": "Execute tests",
       "titleVi": "Chạy test",
-      "descEn": "Use the project runner for unit, integration, e2e, coverage, build, or UI/browser verification. Reuse earlier results only when their source, inputs, configuration, and environment still match; mandatory gates always run.",
-      "descVi": "Dùng runner của dự án cho unit, integration, e2e, coverage, build hoặc kiểm UI/browser. Chỉ dùng lại kết quả cũ khi source, input, cấu hình và môi trường vẫn khớp; gate bắt buộc luôn được chạy."
+      "descEn": "Use the project runner for unit, integration, e2e, coverage, build, or UI/browser verification. Reuse earlier results only when their source, inputs, configuration, and environment still match; mandatory gates always run. Servers, watchers, browsers, containers, and temporary roots the run starts are recorded and stopped when it ends; another session's process is never stopped without confirmation.",
+      "descVi": "Dùng runner của dự án cho unit, integration, e2e, coverage, build hoặc kiểm UI/browser. Chỉ dùng lại kết quả cũ khi source, input, cấu hình và môi trường vẫn khớp; gate bắt buộc luôn được chạy. Server, watcher, browser, container và thư mục tạm do lần chạy khởi tạo đều được ghi lại và dừng khi chạy xong; không bao giờ dừng tiến trình của session khác khi chưa được xác nhận."
     },
     {
       "number": 6,
@@ -246,8 +302,8 @@ const data: SkillInfographic = {
       "number": 7,
       "titleEn": "Create or improve suites",
       "titleVi": "Tạo hoặc cải thiện suite",
-      "descEn": "For create, optimize, or audit, inspect the affected coverage, CI, history, and docs. Create and optimize then implement coverage or speed improvements; audit reports findings and proposed repairs and edits only with separate suite-repair authority.",
-      "descVi": "Với create, optimize hoặc audit, xem xét coverage, CI, lịch sử và docs bị ảnh hưởng. Create và optimize sau đó triển khai cải thiện coverage hoặc tốc độ; audit báo finding và đề xuất sửa, chỉ sửa khi được cấp quyền sửa suite riêng."
+      "descEn": "For create, update, optimize, or audit, inspect the affected coverage, CI, history, and docs. Create and optimize then implement coverage or speed improvements; update changes an assertion only where the accepted contract changed; audit reports findings and proposed repairs and edits only with separate suite-repair authority.",
+      "descVi": "Với create, update, optimize hoặc audit, xem xét coverage, CI, lịch sử và docs bị ảnh hưởng. Create và optimize sau đó triển khai cải thiện coverage hoặc tốc độ; update chỉ đổi assertion ở chỗ hợp đồng đã chấp nhận thay đổi; audit báo finding và đề xuất sửa, chỉ sửa khi được cấp quyền sửa suite riêng."
     },
     {
       "number": 8,
@@ -322,6 +378,26 @@ const data: SkillInfographic = {
       "expectedVi": "Scout codebase và docs, lập ma trận coverage, chạy ultra best-of-5 verifier cho thiết kế rồi triển khai suite test được chọn một lần."
     },
     {
+      "labelEn": "Update tests after a change",
+      "labelVi": "Cập nhật test sau thay đổi",
+      "command": "/ak:test update \"Align tests with the accepted session timeout change\"",
+      "commandVi": "/ak:test update \"Chỉnh test theo thay đổi session timeout đã được chấp nhận\"",
+      "whenEn": "Use when an accepted behavior, API, schema, or contract change leaves existing tests out of date.",
+      "whenVi": "Dùng khi một thay đổi hành vi, API, schema hoặc hợp đồng đã được chấp nhận làm test hiện có bị lỗi thời.",
+      "expectedEn": "Names the change and its authority, runs the affected tests before editing, classifies each failure, updates only assertions the new contract expects, hands implementation defects to ak-debug or ak-fix, and shows each updated test failing against the old behavior.",
+      "expectedVi": "Nêu rõ thay đổi và nguồn căn cứ, chạy các test bị ảnh hưởng trước khi sửa, phân loại từng lỗi, chỉ cập nhật assertion mà hợp đồng mới yêu cầu, chuyển lỗi triển khai sang ak-debug hoặc ak-fix, và chứng minh mỗi test đã cập nhật đều fail với hành vi cũ."
+    },
+    {
+      "labelEn": "Plan CI savings, no edits",
+      "labelVi": "Lên kế hoạch tiết kiệm CI, không sửa",
+      "command": "/ak:test optimize \"Plan pull-request CI savings\" --report",
+      "commandVi": "/ak:test optimize \"Lên kế hoạch giảm thời gian CI của pull request\" --report",
+      "whenEn": "Use when you want the optimization plan or audit findings in writing before anything in the suite or CI is touched.",
+      "whenVi": "Dùng khi bạn muốn có kế hoạch tối ưu hoặc finding audit bằng văn bản trước khi đụng vào suite hay CI.",
+      "expectedEn": "Inspects the affected tests and CI, then writes the proposed optimization plan as a report and changes no test, CI workflow, or configuration.",
+      "expectedVi": "Xem xét test và CI bị ảnh hưởng, rồi viết kế hoạch tối ưu đề xuất thành báo cáo và không sửa test, workflow CI hay cấu hình nào."
+    },
+    {
       "labelEn": "Optimize CI testing",
       "labelVi": "Tối ưu test CI",
       "command": "/ak:test optimize CI suite --interview",
@@ -344,6 +420,14 @@ const data: SkillInfographic = {
   ],
   "outputFlags": [
     {
+      "flag": "--report",
+      "titleEn": "Report only",
+      "titleVi": "Chỉ viết báo cáo",
+      "descEn": "With audit, review, or optimize: read-only. Writes the findings or the proposed optimization plan as a report and changes no test, CI workflow, or configuration.",
+      "descVi": "Với audit, review hoặc optimize: chỉ đọc. Viết finding hoặc kế hoạch tối ưu đề xuất thành báo cáo và không sửa test, workflow CI hay cấu hình nào.",
+      "exampleCommand": "/ak:test audit suite --report"
+    },
+    {
       "flag": "--advice",
       "titleEn": "Kongming advice",
       "titleVi": "Cố vấn Kongming",
@@ -355,8 +439,8 @@ const data: SkillInfographic = {
       "flag": "--ultra",
       "titleEn": "Ultra verifier",
       "titleVi": "Ultra verifier",
-      "descEn": "For create, optimize, or audit, runs five read-only candidates and a strongest-model verifier before implementation.",
-      "descVi": "Với create, optimize hoặc audit, chạy năm ứng viên read-only và một verifier mạnh trước khi triển khai.",
+      "descEn": "For create, optimize, or audit (review), runs five read-only candidates and a strongest-model verifier before implementation.",
+      "descVi": "Với create, optimize hoặc audit (review), chạy năm ứng viên read-only và một verifier mạnh trước khi triển khai.",
       "exampleCommand": "/ak:test create billing --ultra"
     },
     {
@@ -392,6 +476,14 @@ const data: SkillInfographic = {
       "research": "Coverage matrix",
       "redTeam": "Uncovered contracts",
       "validation": "New meaningful tests"
+    },
+    {
+      "flag": "update",
+      "modeEn": "Update suite",
+      "modeVi": "Cập nhật suite",
+      "research": "Changed contract + authority",
+      "redTeam": "Failure classification",
+      "validation": "Updated tests fail on old behavior"
     },
     {
       "flag": "optimize",

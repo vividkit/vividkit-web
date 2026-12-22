@@ -214,8 +214,8 @@ export const akEngineerSkills: AkSkillEntry[] = withAkInvocation([
     descriptionVi: "Review code có bằng chứng để tìm bug, lỗi hồi quy, vấn đề về khả năng bảo trì, độ tin cậy và chỗ còn thiếu kiểm chứng.",
     category: "testDebug",
     isCommon: true,
-    argumentHint: "[#PR | COMMIT | --pending | codebase [parallel]] [--ultra] [--advice] [--yagni]",
-    args: ["[#PR]", "[COMMIT]", "[codebase]"],
+    argumentHint: "[#PR | COMMIT | --pending | codebase] [parallel] [--ultra] [--advice] [--yagni]",
+    args: ["[#PR]", "[COMMIT]", "[codebase]", "[parallel]"],
     flags: ["--advice", "--pending", "--ultra", "--yagni"],
   },
   {
@@ -435,8 +435,8 @@ export const akEngineerSkills: AkSkillEntry[] = withAkInvocation([
     id: "ak-fable-thinking",
     command: "/ak:fable-thinking",
     commandCodex: "$ak:fable-thinking",
-    description: "Reason by the Claude Fable 5.1 protocol: grounded claims, multi-hypothesis diagnosis, self-review, Floor checks for trick questions, Constraint Loops for exact formats.",
-    descriptionVi: "Suy luận theo quy trình Claude Fable 5.1: khẳng định có bằng chứng, chẩn đoán nhiều giả thuyết, tự phản biện, Floor check để bắt câu hỏi bẫy, Constraint Loop để giữ đúng định dạng chính xác.",
+    description: "Reason by the Fable protocol: grounded claims, multi-hypothesis diagnosis, self-review, Floor checks for trick questions, Constraint Loops for exact formats.",
+    descriptionVi: "Suy luận theo quy trình Fable: khẳng định có bằng chứng, chẩn đoán nhiều giả thuyết, tự phản biện, Floor check để bắt câu hỏi bẫy, Constraint Loop để giữ đúng định dạng chính xác.",
     category: "planResearch",
     argumentHint: "[task or question to reason through]",
     args: ["[task or question to reason through]"],
@@ -583,8 +583,8 @@ export const akEngineerSkills: AkSkillEntry[] = withAkInvocation([
     id: "ak-hyperframes",
     command: "/ak:hyperframes",
     commandCodex: "$ak:hyperframes",
-    description: "Wrap the HeyGen HyperFrames CLI to render short social videos, launch clips and motion graphics from HTML compositions.",
-    descriptionVi: "Bọc CLI HeyGen HyperFrames để render video mạng xã hội ngắn, clip ra mắt sản phẩm và motion graphic từ composition HTML.",
+    description: "Wrap the HeyGen HyperFrames CLI to render short social videos, launch clips and motion graphics from HTML compositions, including catalog blocks, key-frame review and share links.",
+    descriptionVi: "Bọc CLI HeyGen HyperFrames để render video mạng xã hội ngắn, clip ra mắt sản phẩm và motion graphic từ composition HTML, kèm các block có sẵn trong catalog, xem lại key frame và link chia sẻ.",
     category: "aiMultimodal",
     argumentHint: "[composition or command]",
     args: ["[composition or command]"],
@@ -938,9 +938,9 @@ export const akEngineerSkills: AkSkillEntry[] = withAkInvocation([
     descriptionVi: "Ship một branch đã xong qua test, review, commit, push và tạo PR, có alias official/beta, tư vấn Kongming và merge sau review kèm chờ CI xanh.",
     category: "buildShip",
     isCommon: true,
-    argumentHint: "[official|stable|main|beta|dev|next] [--both] [--advice] [--merge] [--skip-tests] [--skip-review] [--skip-journal] [--skip-docs] [--social] [--yes-post] [--yes-post-private] [--dry-run]",
+    argumentHint: "[official|stable|main|beta|dev|next] [--both] [--advice] [--merge] [--skip-tests] [--skip-review] [--skip-risk] [--skip-journal] [--skip-docs] [--social] [--yes-post] [--yes-post-private] [--dry-run]",
     subcommands: ["official", "stable", "main", "beta", "dev", "next"],
-    flags: ["--advice", "--both", "--dry-run", "--merge", "--skip-docs", "--skip-journal", "--skip-review", "--skip-tests", "--social", "--yes-post", "--yes-post-private"],
+    flags: ["--advice", "--both", "--dry-run", "--merge", "--skip-docs", "--skip-journal", "--skip-review", "--skip-risk", "--skip-tests", "--social", "--yes-post", "--yes-post-private"],
   },
   {
     id: "ak-shopify",
@@ -1161,13 +1161,12 @@ export const akEngineerSkills: AkSkillEntry[] = withAkInvocation([
     id: "ak-xia",
     command: "/ak:xia",
     commandCodex: "$ak:xia",
-    description: "Extract, compare, port or adapt a feature from a GitHub or local repository into the current project.",
-    descriptionVi: "Lấy ra, so sánh, chuyển sang hoặc chỉnh một tính năng từ repo GitHub hoặc repo trên máy vào dự án đang làm.",
+    description: "Extract, compare, port or adapt a feature from a GitHub or local repository into the current project, or observe a running app into a behavior spec.",
+    descriptionVi: "Lấy ra, so sánh, chuyển sang hoặc chỉnh một tính năng từ repo GitHub hoặc repo trên máy vào dự án đang làm, hoặc quan sát một app đang chạy để viết thành bản mô tả hành vi (behavior spec).",
     category: "utilities",
-    argumentHint: "<github-url-or-owner/repo|local-path> [feature] [--compare|--copy|--improve|--port] [--auto|--fast]",
-    subcommands: ["local-path"],
+    argumentHint: "<github-url-or-owner/repo|local-path> [feature] [--compare|--copy|--improve|--port] [--observe <url-or-app>] [--auto|--fast]",
     args: ["[feature]"],
-    flags: ["--auto", "--compare", "--copy", "--fast", "--improve", "--port"],
+    flags: ["--auto", "--compare", "--copy", "--fast", "--improve", "--observe", "--port"],
   },
 ]);
 
@@ -1616,8 +1615,8 @@ export const akMarketingSkills: AkSkillEntry[] = withAkInvocation([
     id: "ak-hyperframes",
     command: "/ak:hyperframes",
     commandCodex: "$ak:hyperframes",
-    description: "Wrap the HeyGen HyperFrames CLI to render short social videos, launch clips and motion graphics from HTML compositions.",
-    descriptionVi: "Bọc CLI HeyGen HyperFrames để render video mạng xã hội ngắn, clip ra mắt sản phẩm và motion graphic từ composition HTML.",
+    description: "Wrap the HeyGen HyperFrames CLI to render short social videos, launch clips and motion graphics from HTML compositions, including catalog blocks, key-frame review and share links.",
+    descriptionVi: "Bọc CLI HeyGen HyperFrames để render video mạng xã hội ngắn, clip ra mắt sản phẩm và motion graphic từ composition HTML, kèm các block có sẵn trong catalog, xem lại key frame và link chia sẻ.",
     category: "videoMedia",
     argumentHint: "[composition or command]",
     args: ["[composition or command]"],
@@ -1774,6 +1773,18 @@ export const akMarketingSkills: AkSkillEntry[] = withAkInvocation([
     category: "growthCro",
     argumentHint: "[flow-url or description]",
     args: ["[flow-url or description]"],
+  },
+  {
+    id: "ak-page-cro",
+    command: "/ak-page-cro",
+    commandCodex: "$ak-page-cro",
+    description: "Diagnose why a marketing page (home, landing, pricing, feature, comparison, blog) is not converting; returns Quick Wins, High-Impact Changes, Test Ideas and Copy Alternatives.",
+    descriptionVi: "Chẩn đoán vì sao một trang marketing (trang chủ, landing, bảng giá, tính năng, so sánh, blog) chưa chuyển đổi; trả về bốn phần Quick Wins, High-Impact Changes, Test Ideas và Copy Alternatives.",
+    category: "growthCro",
+    isBeta: true,
+    argumentHint: "[page-url, path or pasted copy] [--type home|landing|pricing|feature|comparison|blog]",
+    args: ["[page-url, path or pasted copy]"],
+    flags: ["--type"],
   },
   {
     id: "ak-paid-ads",
@@ -2126,27 +2137,42 @@ export interface AkBetaPreviewItem {
 /**
  * Engineer Beta Preview: beta-only skills (origin/dev minus origin/main) plus core skills with
  * notable beta-only changes. Drop entries once the change reaches stable. Commands use the runtime
- * name ak-<slug>. Source: kits/engineer/skills/ak-ship/SKILL.md argument-hint, Flags table and
- * Step 5b, origin/dev (v3.4.0-beta.13) vs origin/main (v3.3.2).
+ * name ak-<slug>.
+ * Empty: origin/dev (v3.5.0-beta.18) vs origin/main (v3.4.0) has no beta-only engineer skill and no
+ * argument-hint or description delta in kits/core or kits/engineer. ak-ship --skip-risk (Step 5b
+ * merge-risk scorer) reached stable in v3.4.0 and now lives on the stable ak-ship row.
  */
-export const akEngineerBetaPreview: AkBetaPreviewItem[] = [
-  {
-    id: "ak-ship",
-    command: "/ak-ship",
-    commandCodex: "$ak-ship",
-    description: "New merge-risk step after tests and local review, before any version bump, commit, push or PR: ship draws a change outline, then a separate read-only reviewer that has not seen the conversation scores the diff that will ship. Fixes stay within the task, and it rescores at most once. A high rating is reported, not blocking. `--skip-risk` skips the score and the fixes; the change outline is still drawn.",
-    descriptionVi: "Thêm bước chấm rủi ro merge sau khi test và review cục bộ, trước mọi lần tăng version, commit, push hay PR: ship vẽ bản tóm lược thay đổi (change outline), rồi một reviewer riêng, chưa thấy cuộc hội thoại và chỉ đọc, chấm điểm phần diff sẽ ship. Phần sửa chỉ nằm trong phạm vi task, và chỉ chấm lại tối đa một lần. Mức rủi ro cao chỉ được báo, không chặn. `--skip-risk` bỏ qua bước chấm và phần sửa; bản tóm lược thay đổi vẫn được vẽ.",
-    badge: "enhanced",
-    flags: ["--skip-risk"],
-  },
-];
+export const akEngineerBetaPreview: AkBetaPreviewItem[] = [];
 
 /**
  * Marketing Beta Preview. Marketing inherits core, so it reuses the engineer "enhanced" entries
  * for skills the marketing kit also ships. Add marketing-only beta skills, beta-only core skills and upgrades here explicitly.
- * Empty: the marketing kit does not ship ak-ship, and ak-test's beta changes reached stable (v3.3.2).
+ * origin/dev (v3.5.0-beta.18) vs origin/main (v3.4.0): ak-page-cro is the only beta-only marketing
+ * skill (kits/marketing/kit.yaml appends.skills). No marketing or core skill the kit ships has an
+ * argument-hint or description delta between the two refs. ak-seo is "enhanced" from a body delta
+ * (SKILL.md Article Safety and routing table, references/article-publish.md, references/keyword-map.md,
+ * skill version 1.3.0 -> 1.4.0): wordpress.mjs status / update-live and keyword-map.mjs gsc. Those are
+ * helper-script commands, not /ak-seo flags, so the entry carries no flags.
  */
-export const akMarketingBetaPreview: AkBetaPreviewItem[] = [];
+export const akMarketingBetaPreview: AkBetaPreviewItem[] = [
+  {
+    id: "ak-page-cro",
+    command: "/ak-page-cro",
+    commandCodex: "$ak-page-cro",
+    description: "Reviews one marketing page and explains why it is not converting, in four fixed sections: Quick Wins, High-Impact Changes, Test Ideas and Copy Alternatives (2-3 options each for the headline, subhead and main CTA). Every recommendation cites evidence you supplied or is labeled a hypothesis with the metric that would confirm it. It never invents conversion numbers or social proof, and it does not edit or publish the page.",
+    descriptionVi: "Xem một trang marketing và chỉ ra vì sao trang chưa chuyển đổi, theo bốn phần cố định: Quick Wins, High-Impact Changes, Test Ideas và Copy Alternatives (tiêu đề, tiêu đề phụ và CTA chính, mỗi thứ có 2-3 phương án). Mỗi đề xuất phải dẫn bằng chứng bạn cung cấp, hoặc ghi rõ là giả thuyết kèm chỉ số sẽ xác nhận nó. Skill không bịa số liệu chuyển đổi hay bằng chứng xã hội, và không sửa hay publish trang.",
+    badge: "new",
+    flags: ["--type"],
+  },
+  {
+    id: "ak-seo",
+    command: "/ak-seo",
+    commandCodex: "$ak-seo",
+    description: "The article publish step can now check a WordPress post without writing anything: whether it is a draft, pending, scheduled, private or live, and whether someone edited it on WordPress since the last sync. It can also correct a post that is already live: it shows the diff first and writes only when the owner asks for that post and confirms. Deleting or rewriting content already on the live post needs a separate opt-in after the diff is reviewed. Use it when nobody else is editing the post. Pushing a draft and publishing still refuse a live post. With Search Console connected, low-CTR queries are matched against the keyword map to suggest articles worth refreshing; you decide, and nothing is edited or imported automatically.",
+    descriptionVi: "Bước publish bài viết giờ kiểm tra được trạng thái một bài WordPress mà không ghi gì: bài đang là bản nháp, chờ duyệt, đã lên lịch, riêng tư hay đã live, và có ai sửa bài trên WordPress từ lần đồng bộ gần nhất không. Skill cũng sửa được bài đã live: luôn cho xem phần khác biệt (diff) trước, và chỉ ghi khi chủ site yêu cầu sửa đúng bài đó và xác nhận. Muốn xóa hoặc viết lại nội dung đang có trên bài live thì phải cho phép riêng, sau khi đã xem diff. Chỉ nên dùng khi không ai khác đang sửa bài. Lệnh đẩy bản nháp và lệnh publish vẫn từ chối bài đã live. Khi đã kết nối Search Console, các truy vấn có CTR thấp được đối chiếu với keyword map để gợi ý bài nên làm mới; bạn là người quyết định, không có gì bị sửa hay nhập tự động.",
+    badge: "enhanced",
+  },
+];
 
 export const akEngineerSkillCount = akEngineerSkills.length;
 export const akMarketingSkillCount = akMarketingSkills.length;

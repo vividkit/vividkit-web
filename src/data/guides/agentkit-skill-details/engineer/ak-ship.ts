@@ -7,15 +7,15 @@ const data: SkillInfographic = {
   "header": {
     "titleEn": "/ak:ship — Unified Ship Pipeline",
     "titleVi": "/ak:ship — Quy trình ship hợp nhất",
-    "taglineEn": "Takes a completed feature branch through target detection, issue linking, merge, tests, review, versioning, changelog, journal/docs, commit, push, PR creation, optional reviewed merge, and opt-in social publishing.",
-    "taglineVi": "Đưa một nhánh tính năng đã hoàn tất qua nhận diện đích, liên kết issue, merge, test, review, tăng version, changelog, journal/docs, commit, push, tạo PR, tùy chọn merge đã review và đăng social khi người dùng bật rõ ràng."
+    "taglineEn": "Takes a completed feature branch through target detection, issue linking, merge, tests, review, a merge-risk rating, versioning, changelog, journal/docs, commit, push, PR creation, optional reviewed merge, and opt-in social publishing.",
+    "taglineVi": "Đưa một nhánh tính năng đã hoàn tất qua nhận diện đích, liên kết issue, merge, test, review, chấm rủi ro merge, tăng version, changelog, journal/docs, commit, push, tạo PR, tùy chọn merge đã review và đăng social khi người dùng bật rõ ràng."
   },
   "hardGate": {
     "type": "critical",
     "titleEn": "Uncommitted changes are included automatically",
     "titleVi": "Thay đổi chưa commit sẽ tự động bị gộp vào",
-    "contentEn": "`ak-ship` intentionally stages with `git add -A`. Clean or isolate the worktree before running it. An unrelated untracked file can otherwise be committed and pushed with the release. Abort or ask when on the target branch, or on unresolved conflicts, test failures it cannot repair within scope, critical findings that need a scope or product decision, major/minor version bumps, unknown modes or flags, downstream merge/CI uncertainty, private-repo social posting without explicit private opt-in, and any need to bypass branch protection or force-push.",
-    "contentVi": "`ak-ship` cố ý stage bằng `git add -A`. Hãy dọn sạch hoặc tách riêng worktree trước khi chạy. Nếu không, một file untracked không liên quan có thể bị commit và push cùng bản release. Dừng hoặc hỏi lại khi đang ở branch đích, có conflict chưa xử lý, test fail mà không sửa được trong phạm vi, phát hiện nghiêm trọng cần quyết định về phạm vi hoặc sản phẩm, cần tăng version major/minor, mode hoặc flag không rõ, trạng thái merge/CI phía sau chưa chắc chắn, đăng mạng xã hội cho repo private mà chưa có xác nhận rõ ràng, hoặc bất kỳ việc nào cần bỏ qua branch protection hay force-push."
+    "contentEn": "`ak-ship` automatically stages this task's own uncommitted changes (staged, unstaged, and new files) with `git add -- <owned-paths>`. Unrelated uncommitted files and existing staged work are left alone. Review the staged diff it reports; a clean or isolated worktree still makes the ship scope easiest to check. Abort or ask when on the target branch, or on unresolved conflicts, test failures it cannot repair within scope, critical findings that need a scope or product decision, major/minor version bumps, unknown modes or flags, downstream merge/CI uncertainty, private-repo social posting without explicit private opt-in, and any need to bypass branch protection or force-push.",
+    "contentVi": "`ak-ship` tự động stage các thay đổi chưa commit thuộc chính task này (đã stage, chưa stage và file mới) bằng `git add -- <owned-paths>`. File chưa commit không liên quan và phần đã stage sẵn từ trước được giữ nguyên. Hãy xem lại staged diff mà skill báo; worktree sạch hoặc tách riêng vẫn giúp kiểm tra phạm vi ship dễ nhất. Dừng hoặc hỏi lại khi đang ở branch đích, có conflict chưa xử lý, test fail mà không sửa được trong phạm vi, phát hiện nghiêm trọng cần quyết định về phạm vi hoặc sản phẩm, cần tăng version major/minor, mode hoặc flag không rõ, trạng thái merge/CI phía sau chưa chắc chắn, đăng mạng xã hội cho repo private mà chưa có xác nhận rõ ràng, hoặc bất kỳ việc nào cần bỏ qua branch protection hay force-push."
   },
   "processFlow": [
     {
@@ -55,27 +55,34 @@ const data: SkillInfographic = {
     },
     {
       "number": 6,
+      "titleEn": "Outline and merge risk",
+      "titleVi": "Phác thảo thay đổi và rủi ro merge",
+      "descEn": "Before any commit or push, draw a Change outline and have a fresh read-only code-reviewer subagent rate merge risk as low, medium, or high on five criteria. Lower the risks it can inside this task's own changes, re-run affected tests, and rescore at most once. A high rating is reported in the output and the PR body; it does not block the ship. --skip-risk skips the scorer and mitigation but still draws the outline.",
+      "descVi": "Trước mọi commit hoặc push, vẽ Change outline và để một subagent code-reviewer có ngữ cảnh mới, chỉ đọc, chấm rủi ro merge ở mức low, medium hoặc high theo năm tiêu chí. Giảm những rủi ro giảm được trong phạm vi thay đổi của chính task này, chạy lại test liên quan và chấm lại tối đa một lần. Mức high được báo trong output và PR body; nó không chặn lượt ship. --skip-risk bỏ phần chấm điểm và giảm rủi ro nhưng vẫn vẽ outline."
+    },
+    {
+      "number": 7,
       "titleEn": "Version and changelog",
       "titleVi": "Version và changelog",
       "descEn": "Auto-detect version and changelog files, bump patch automatically, ask on major/minor bumps, and silently skip missing files.",
       "descVi": "Tự tìm file version và changelog, tự tăng patch, hỏi khi cần major/minor, và âm thầm bỏ qua file không tồn tại."
     },
     {
-      "number": 7,
+      "number": 8,
       "titleEn": "Journal, docs, plan",
       "titleVi": "Journal, tài liệu, plan",
       "descEn": "Run journal and official-mode docs updates in the background unless skipped, and finalize/link a plan when the ship is plan-backed.",
       "descVi": "Chạy journal và cập nhật tài liệu cho official mode ở nền trừ khi bị bỏ qua, và hoàn tất/liên kết plan khi lượt ship có plan."
     },
     {
-      "number": 8,
+      "number": 9,
       "titleEn": "Commit, push, PR",
       "titleVi": "Commit, push, PR",
-      "descEn": "Create the conventional commit, push the current branch normally, and create a PR with honest evidence, linked issues, and ship mode.",
-      "descVi": "Tạo commit theo conventional commit, push nhánh hiện tại theo cách thường, rồi tạo PR có bằng chứng trung thực, issue liên kết và ship mode."
+      "descEn": "Stage only this task's changes, create the conventional commit, push the current branch normally, and create a PR with honest evidence, linked issues, ship mode, the Change outline, and the Merge risk section. When repository or user instructions forbid AI references, the PR body names no model, agent, or tool.",
+      "descVi": "Chỉ stage thay đổi của task này, tạo commit theo conventional commit, push nhánh hiện tại theo cách thường, rồi tạo PR có bằng chứng trung thực, issue liên kết, ship mode, Change outline và mục Merge risk. Khi hướng dẫn của repo hoặc của người dùng cấm nhắc tới AI, PR body không nêu tên model, agent hay tool nào."
     },
     {
-      "number": 9,
+      "number": 10,
       "titleEn": "Optional merge/social",
       "titleVi": "Merge/social tùy chọn",
       "descEn": "If --merge is present, hand the PR to ak:review-pr --fix --reply --merge; if --social is present, publish only after green gates and required opt-ins. In a repository whose own instructions name a batch-landing owner (merge train, landing bot), it stops after creating the ready PR and reports Merge=delegated, even with --merge.",
@@ -86,6 +93,7 @@ const data: SkillInfographic = {
     "Routine choices (patch bump, changelog, commit message) are decided automatically; it asks only for scope decisions or major/minor bumps",
     "Tests gate the ship; skip them only with same-revision evidence, and never publish on red results",
     "Local review goes to a fresh-context reviewer that has not seen the conversation",
+    "Merge risk is scored by a separate fresh read-only reviewer; a high rating is reported, not blocking",
     "Regular push only; never force-push or bypass branch protection",
     "Prefer honest Not run/Unavailable evidence over invented PR narrative"
   ],
@@ -93,6 +101,7 @@ const data: SkillInfographic = {
     "Các việc thường lệ (tăng patch, changelog, commit message) được tự quyết; chỉ hỏi khi cần quyết định phạm vi hoặc tăng major/minor",
     "Test là cổng chặn của lượt ship; chỉ bỏ khi đã có bằng chứng trên cùng revision, và không phát hành khi kết quả còn đỏ",
     "Review cục bộ giao cho reviewer có ngữ cảnh mới, chưa thấy cuộc hội thoại",
+    "Rủi ro merge do một reviewer riêng, có ngữ cảnh mới và chỉ đọc, chấm điểm; mức high chỉ được báo lại, không chặn lượt ship",
     "Chỉ push bình thường; không force-push hoặc vượt branch protection",
     "Ghi trung thực Not run/Unavailable thay vì bịa câu chuyện trong PR"
   ],
@@ -117,8 +126,8 @@ const data: SkillInfographic = {
       "command": "/ak:ship",
       "whenEn": "A completed branch needs the standard PR shipping workflow.",
       "whenVi": "Một nhánh đã hoàn tất cần quy trình ship PR tiêu chuẩn.",
-      "expectedEn": "Runs pre-flight mode detection, issue linking, target merge, tests, review, version/changelog updates, commit, push, and PR creation, then returns the PR URL or exact blocker.",
-      "expectedVi": "Chạy tiền kiểm mode, liên kết issue, merge nhánh đích, test, review, cập nhật version/changelog, commit, push và tạo PR, rồi trả URL PR hoặc blocker cụ thể.",
+      "expectedEn": "Runs pre-flight mode detection, issue linking, target merge, tests, review, the merge-risk rating, version/changelog updates, commit, push, and PR creation, then returns the PR URL or exact blocker.",
+      "expectedVi": "Chạy tiền kiểm mode, liên kết issue, merge nhánh đích, test, review, chấm rủi ro merge, cập nhật version/changelog, commit, push và tạo PR, rồi trả URL PR hoặc blocker cụ thể.",
       "recommended": true
     },
     {
@@ -150,7 +159,7 @@ const data: SkillInfographic = {
     }
   ],
   "invocation": {
-    "syntax": "/ak:ship [official|stable|main|beta|dev|next] [--both] [--advice] [--merge] [--skip-tests] [--skip-review] [--skip-journal] [--skip-docs] [--social] [--yes-post] [--yes-post-private] [--dry-run]",
+    "syntax": "/ak:ship [official|stable|main|beta|dev|next] [--both] [--advice] [--merge] [--skip-tests] [--skip-review] [--skip-risk] [--skip-journal] [--skip-docs] [--social] [--yes-post] [--yes-post-private] [--dry-run]",
     "arguments": [
       {
         "token": "[official|stable|main|beta|dev|next]",
@@ -198,9 +207,17 @@ const data: SkillInfographic = {
         "token": "--skip-review",
         "titleEn": "Skip local review",
         "titleVi": "Bỏ review local",
-        "descEn": "Omits the pre-landing review step. It does not approve the PR and does not skip the downstream ak:review-pr path requested by --merge.",
-        "descVi": "Bỏ bước review trước khi tạo PR. Cờ này không phê duyệt PR và không bỏ luồng ak:review-pr hạ nguồn khi có --merge.",
+        "descEn": "Omits the pre-landing review step. It does not approve the PR, does not skip the merge-risk step, and does not skip the downstream ak:review-pr path requested by --merge.",
+        "descVi": "Bỏ bước review trước khi tạo PR. Cờ này không phê duyệt PR, không bỏ bước chấm rủi ro merge và không bỏ luồng ak:review-pr hạ nguồn khi có --merge.",
         "exampleCommand": "/ak:ship --skip-review"
+      },
+      {
+        "token": "--skip-risk",
+        "titleEn": "Skip merge-risk scoring",
+        "titleVi": "Bỏ chấm rủi ro merge",
+        "descEn": "Skips the merge-risk scorer and its mitigation. The Change outline is still drawn, and the PR body records Merge risk as Not assessed: --skip-risk.",
+        "descVi": "Bỏ phần chấm rủi ro merge và phần giảm rủi ro đi kèm. Change outline vẫn được vẽ, và PR body ghi Merge risk là Not assessed: --skip-risk.",
+        "exampleCommand": "/ak:ship --skip-risk"
       },
       {
         "token": "--skip-journal",
@@ -246,8 +263,8 @@ const data: SkillInfographic = {
         "token": "--dry-run",
         "titleEn": "Preview only",
         "titleVi": "Chỉ xem trước",
-        "descEn": "Reads pre-flight state and prints the proposed pipeline without delegation, review-merge, social publishing, mutation, or stable-stage simulation for --both.",
-        "descVi": "Đọc trạng thái tiền kiểm và in pipeline dự kiến, không ủy quyền, không review-merge, không đăng social, không mutate và không mô phỏng stable stage cho --both.",
+        "descEn": "Reads pre-flight state and prints the proposed pipeline without delegation, merge-risk scoring, review-merge, social publishing, mutation, or stable-stage simulation for --both.",
+        "descVi": "Đọc trạng thái tiền kiểm và in pipeline dự kiến, không ủy quyền, không chấm rủi ro merge, không review-merge, không đăng social, không mutate và không mô phỏng stable stage cho --both.",
         "exampleCommand": "/ak:ship --dry-run"
       }
     ]
@@ -292,6 +309,14 @@ const data: SkillInfographic = {
       "descEn": "Skips the pre-landing review step, not the downstream review-pr merge path.",
       "descVi": "Bỏ review trước khi tạo PR, không bỏ luồng review-pr hạ nguồn khi merge.",
       "exampleCommand": "/ak:ship --skip-review"
+    },
+    {
+      "flag": "--skip-risk",
+      "titleEn": "Skip merge-risk scoring",
+      "titleVi": "Bỏ chấm rủi ro merge",
+      "descEn": "Skips the merge-risk scorer and mitigation; the Change outline is still drawn.",
+      "descVi": "Bỏ phần chấm rủi ro merge và giảm rủi ro; Change outline vẫn được vẽ.",
+      "exampleCommand": "/ak:ship --skip-risk"
     },
     {
       "flag": "--skip-journal",

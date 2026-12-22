@@ -3,6 +3,10 @@
 // featured:true = primary grid (16); featured:false = More recipes (20).
 // category/level English keys. Commands verbatim. Prose bilingual (*Vi fields).
 // No BETA badge for --advice alone (Validation Session 1).
+// Skill facts last checked against ak-cli origin/main v3.4.0 (stable) and
+// origin/dev v3.5.0-beta.18 (beta): every skill used here has the same SKILL.md
+// frontmatter on both refs, so no card step carries a beta label.
+// v3.4.0: code-review 2.1.0 adds diff `parallel`; ship 2.5.1 adds Step 5b merge risk (--skip-risk).
 
 import type { AkWorkflow } from "./types";
 import { akWorkflowPublicIds } from "./publish";
@@ -427,16 +431,16 @@ export const akEngineerWorkflows: AkWorkflow[] = withAkInvocation([
       "Put --tdd on plan when you want tests-first phases; pass the same --tdd to cook to match",
       "Optional --html on plan when you want visual plan.html review before accepting",
       "cook already runs tester + code-reviewer; extra /ak:test and /ak:code-review are optional independent gates",
-      "/ak:ship opens a PR — not proof of merge or green CI",
+      "/ak:ship opens a PR — not proof of merge or green CI. A high merge-risk rating is reported, not blocking: a person still decides the merge",
     ],
     tipBulletsVi: [
       "Bỏ /ak:advise khi framing đã vững — inline dùng model main session, không phải kongming",
       "--agent chỉ hỗ trợ đầy đủ trên Claude Code (advisor/fable + relay AskUserQuestion); trên Codex fallback về inline",
-      "--hard / --deep + --advice rất nặng — giữ cho việc high-risk",
+      "--hard --advice tốn kém (research + red-team + kongming sau các cổng) — giữ cho việc rủi ro cao",
       "Bật --tdd trên plan khi muốn phase tests-first; truyền cùng --tdd sang cook cho khớp",
       "Tuỳ chọn --html trên plan khi muốn duyệt plan.html trực quan trước khi chấp nhận",
       "cook đã chạy tester + code-reviewer; /ak:test và /ak:code-review thêm chỉ khi muốn cổng độc lập",
-      "/ak:ship mở PR — chưa chứng minh đã merge hay CI xanh",
+      "/ak:ship mở PR — chưa chứng minh đã merge hay CI xanh. Mức rủi ro merge cao chỉ được báo lại, không chặn ship: người vẫn quyết định merge",
     ],
     features: ["Primary --advice flagship", "advise ≠ kongming", "no BETA badge for flag"],
     adviceVariant: {
@@ -546,19 +550,26 @@ export const akEngineerWorkflows: AkWorkflow[] = withAkInvocation([
         number: 6,
         typeLabel: "Independent review gate",
         typeLabelVi: "Cổng review độc lập",
-        description: "Optional pending review before ship",
-        descriptionVi: "Tuỳ chọn review pending trước ship",
+        description: "Optional review of uncommitted changes before ship",
+        descriptionVi: "Tuỳ chọn review các thay đổi chưa commit trước ship",
         command: "/ak:code-review --pending",
         isSkill: true,
         optional: true,
+        optionalModes: [
+          {
+            flag: "parallel",
+            note: "large diff (about 300+ changed lines or 8+ files): several reviewers each take a part, then one pass checks where the parts meet; a smaller diff gets the normal single review. Cannot be combined with --ultra",
+            noteVi: "diff lớn (khoảng 300+ dòng đổi hoặc 8+ file): nhiều reviewer mỗi người xem một phần, rồi một lượt kiểm chỗ các phần giao nhau; diff nhỏ hơn vẫn review một lượt như thường. Không dùng chung với --ultra",
+          },
+        ],
         color: "bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400",
       },
 {
         number: 7,
         typeLabel: "Open PR",
         typeLabelVi: "Mở PR",
-        description: "Creates PR; then watch CI → merge → target CI",
-        descriptionVi: "Tạo PR; rồi theo dõi CI → merge → CI nhánh đích",
+        description: "Creates the PR with a merge-risk rating (low / medium / high) in its body; then watch CI → merge → target CI",
+        descriptionVi: "Tạo PR, trong phần mô tả có mức rủi ro khi merge (low / medium / high); rồi theo dõi CI → merge → CI nhánh đích",
         command: "/ak:ship",
         isSkill: true,
         color: "bg-rose-500/10 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400",
@@ -864,10 +875,17 @@ export const akEngineerWorkflows: AkWorkflow[] = withAkInvocation([
         number: 2,
         typeLabel: "Ship",
         typeLabelVi: "Ship",
-        description: "Merge main, test, review, commit, push, PR",
-        descriptionVi: "Gộp main, test, review, commit, push, PR",
+        description: "Merge main, test, review, merge-risk rating, commit, push, PR",
+        descriptionVi: "Gộp main, test, review, chấm rủi ro merge, commit, push, PR",
         command: "/ak:ship",
         isSkill: true,
+        optionalModes: [
+          {
+            flag: "--skip-risk",
+            note: "skip the merge-risk rating and the fixes made to lower it; the PR still gets the change outline. Does not skip tests or review",
+            noteVi: "bỏ bước chấm rủi ro merge và các chỉnh sửa để hạ rủi ro; PR vẫn có phần tóm tắt thay đổi. Không bỏ test hay review",
+          },
+        ],
         color: "bg-blue-500/10 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400",
       },
     ],
@@ -919,8 +937,8 @@ export const akEngineerWorkflows: AkWorkflow[] = withAkInvocation([
         number: 3,
         typeLabel: "Quick scan",
         typeLabelVi: "Quét nhanh",
-        description: "Secrets / deps / common patterns",
-        descriptionVi: "Secrets / deps / pattern thường",
+        description: "Leaked secrets + vulnerable dependencies only; skips code patterns and threat modeling",
+        descriptionVi: "Chỉ quét secrets bị lộ + dependency có lỗ hổng; bỏ qua pattern code và threat model",
         command: "/ak:security --secrets-only --deps-only",
         isSkill: true,
         color: "bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400",
@@ -1609,10 +1627,17 @@ export const akEngineerWorkflows: AkWorkflow[] = withAkInvocation([
         number: 1,
         typeLabel: "Review pending",
         typeLabelVi: "Review pending",
-        description: "Local uncommitted / branch diff",
-        descriptionVi: "Diff local / nhánh",
+        description: "Uncommitted changes (staged + unstaged)",
+        descriptionVi: "Thay đổi chưa commit (staged + unstaged)",
         command: "/ak:code-review --pending",
         isSkill: true,
+        optionalModes: [
+          {
+            flag: "parallel",
+            note: "large diff (about 300+ changed lines or 8+ files): several reviewers each take a part, then one pass checks where the parts meet; a smaller diff gets the normal single review. Cannot be combined with --ultra",
+            noteVi: "diff lớn (khoảng 300+ dòng đổi hoặc 8+ file): nhiều reviewer mỗi người xem một phần, rồi một lượt kiểm chỗ các phần giao nhau; diff nhỏ hơn vẫn review một lượt như thường. Không dùng chung với --ultra",
+          },
+        ],
         color: "bg-teal-500/10 dark:bg-teal-500/20 text-teal-600 dark:text-teal-400",
       },
 {
@@ -1672,8 +1697,8 @@ export const akEngineerWorkflows: AkWorkflow[] = withAkInvocation([
         number: 1,
         typeLabel: "Scan",
         typeLabelVi: "Quét",
-        description: "Secrets, deps, common OWASP patterns",
-        descriptionVi: "Secrets, deps, pattern OWASP thường",
+        description: "Leaked secrets + vulnerable dependencies only; skips code patterns and threat modeling",
+        descriptionVi: "Chỉ quét secrets bị lộ + dependency có lỗ hổng; bỏ qua pattern code và threat model",
         command: "/ak:security --secrets-only --deps-only",
         isSkill: true,
         color: "bg-teal-500/10 dark:bg-teal-500/20 text-teal-600 dark:text-teal-400",

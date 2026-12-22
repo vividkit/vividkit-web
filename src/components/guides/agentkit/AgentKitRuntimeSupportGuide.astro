@@ -17,6 +17,9 @@ const { lang } = Astro.props;
 const currentLang = lang || getLangFromUrl(Astro.url);
 const isVi = currentLang === 'vi';
 
+// Source: ak-cli docs/conformance/runtime-support-matrix.md, docs/adapters/{codex,omp}.md,
+// docs/operations/pi-migration-1.8.md and updatecmd/runtime_spec_test.go at origin/main (v3.4.0).
+// OpenCode is a production-stage adapter on stable; Antigravity (agy) installs into projects since v3.4.0.
 const runtimes = isVi
   ? [
       {
@@ -28,7 +31,7 @@ const runtimes = isVi
       {
         brandProvider: 'openai' as const,
         title: 'Codex',
-        body: 'Đưa kit vào Codex: tìm skill và gọi agent. Hook chỉ một phần — một số nhóm bị bỏ hoặc thu hẹp. Không có status line. File command có thể chỉ là nội dung hỗ trợ.',
+        body: 'Đưa kit vào Codex: tìm skill và gọi agent. Hook chỉ một phần — một số nhóm bị bỏ hoặc thu hẹp. Không có status line. File command có thể chỉ là nội dung hỗ trợ. Cài vào project sẽ thêm một đoạn trỏ ngắn vào AGENTS.md ở gốc repo để Codex đọc rules của kit.',
         accent: 'violet' as const,
       },
       {
@@ -38,30 +41,42 @@ const runtimes = isVi
         accent: 'cyan' as const,
       },
       {
+        brandProvider: 'opencode' as const,
+        title: 'OpenCode',
+        body: 'Đưa kit vào OpenCode: skills, agents, commands và rules (gộp thành một mục riêng của kit trong AGENTS.md). Cài vào project sẽ ghi thư mục .opencode/, cài global sẽ ghi vào ~/.config/opencode. Hook chỉ chạy trên OpenCode 2.x. Không có status line. Mới kiểm chứng trên macOS — Windows và Linux chưa được kiểm thử.',
+        accent: 'teal' as const,
+      },
+      {
         brandProvider: 'grok' as const,
         title: 'Grok',
-        body: 'Đưa kit vào Grok. Skills và agents theo bề mặt Grok hỗ trợ — đừng giả định đủ hook, status line hay slash command như Claude Code.',
+        body: 'Đưa kit vào Grok. Skills và agents theo bề mặt Grok hỗ trợ — đừng giả định đủ hook, status line hay slash command như Claude Code. AgentKit chưa chạy kiểm chứng runtime cho Grok, nên hãy kiểm tra hành vi thật trước khi dựa vào.',
         accent: 'amber' as const,
       },
       {
         brandSrc: '/guides/agentkit/pi.svg',
         brandAlt: 'Pi',
         title: 'Pi',
-        body: 'ak update chỉ làm mới Pi trong project. ak kit vẫn cài, refresh và gỡ Pi global khi profile cho phép.',
+        body: 'Đưa kit vào Pi: skills, rules và agents, còn hook chạy qua một extension của AgentKit. ak update và ak kit refresh làm mới Pi cả trong project lẫn trên máy (global). Tương thích với Pi 1.8 — bản này cần Node 22.19 trở lên.',
         accent: 'blue' as const,
       },
       {
         brandSrc: '/guides/agentkit/omp.svg',
         brandAlt: 'Oh My Pi',
         title: 'Oh My Pi',
-        body: 'Đưa kit vào Oh My Pi ở project và trên máy (user/global). Khác Pi — không gộp thành một runtime.',
+        body: 'Đưa kit vào Oh My Pi ở project và trên máy (user/global). Hook của kit chạy qua một extension của AgentKit. Chỉ những rule kit đánh dấu mới được nạp ở mọi lượt, phần còn lại nạp khi cần. Khác Pi — không gộp thành một runtime.',
         accent: 'rose' as const,
       },
       {
         brandProvider: 'deepseek' as const,
         title: 'DeepSeek Harness',
-        body: 'Đưa kit vào DeepSeek Harness từ kit đã có trên máy. Không lấy kit từ registry remote.',
+        body: 'Đưa kit vào DeepSeek Harness. Skills dùng được ở project và trên máy; rules chỉ có hiệu lực khi cài trên máy (global). Agents, commands và hooks chỉ được giữ làm file hỗ trợ, không chạy.',
         accent: 'emerald' as const,
+      },
+      {
+        brandProvider: 'google' as const,
+        title: 'Antigravity',
+        body: 'Đưa skills và agents vào Google Antigravity (agy). Trình cài đặt từng bước không liệt kê runtime này — hãy tự chọn bằng ak kit init --target agy. Cài vào project sẽ ghi thư mục .agents/, cài global sẽ ghi vào ~/.gemini. ak update không làm mới runtime này — hãy dùng ak kit refresh. Bước cài đã được thử, nhưng việc nạp và chạy skill trong Antigravity chưa được kiểm chứng trên hệ điều hành nào, nên hãy kiểm tra hành vi thật trước khi dựa vào.',
+        accent: 'blue' as const,
       },
     ]
   : [
@@ -74,7 +89,7 @@ const runtimes = isVi
       {
         brandProvider: 'openai' as const,
         title: 'Codex',
-        body: 'Delivers the Kit into Codex: skill discovery and agent dispatch. Hook support is partial — some groups drop or narrow. No status line. Command files may stay supporting content.',
+        body: 'Delivers the Kit into Codex: skill discovery and agent dispatch. Hook support is partial — some groups drop or narrow. No status line. Command files may stay supporting content. A project install adds a short pointer section to the repository-root AGENTS.md so Codex reads the kit rules.',
         accent: 'violet' as const,
       },
       {
@@ -84,30 +99,42 @@ const runtimes = isVi
         accent: 'cyan' as const,
       },
       {
+        brandProvider: 'opencode' as const,
+        title: 'OpenCode',
+        body: 'Delivers the Kit into OpenCode: skills, agents, commands, and rules (one kit section in AGENTS.md). A project install writes .opencode/, and a global install writes ~/.config/opencode. Hooks run on OpenCode 2.x only. No status line. Verified on macOS so far — Windows and Linux are not tested yet.',
+        accent: 'teal' as const,
+      },
+      {
         brandProvider: 'grok' as const,
         title: 'Grok',
-        body: 'Delivers the Kit into Grok. Skills and agents follow what Grok actually exposes — do not assume Claude Code hook, status line, or slash-command coverage.',
+        body: 'Delivers the Kit into Grok. Skills and agents follow what Grok actually exposes — do not assume Claude Code hook, status line, or slash-command coverage. AgentKit has not run its runtime certification on Grok yet, so check real behavior before you rely on it.',
         accent: 'amber' as const,
       },
       {
         brandSrc: '/guides/agentkit/pi.svg',
         brandAlt: 'Pi',
         title: 'Pi',
-        body: 'ak update refreshes Pi only inside a project. ak kit can still install, refresh, and remove global Pi when the profile allows it.',
+        body: 'Delivers the Kit into Pi: skills, rules, and agents, with hooks run through an AgentKit extension. ak update and ak kit refresh cover Pi both in a project and on the machine (global). Built against Pi 1.8, which needs Node 22.19 or newer.',
         accent: 'blue' as const,
       },
       {
         brandSrc: '/guides/agentkit/omp.svg',
         brandAlt: 'Oh My Pi',
         title: 'Oh My Pi',
-        body: 'Delivers the Kit into Oh My Pi at project and machine (user/global) scope. Separate from Pi — do not treat them as one runtime.',
+        body: 'Delivers the Kit into Oh My Pi at project and machine (user/global) scope. Kit hooks run through an AgentKit extension. Only the rules a kit marks load on every turn; the rest load on demand. Separate from Pi — do not treat them as one runtime.',
         accent: 'rose' as const,
       },
       {
         brandProvider: 'deepseek' as const,
         title: 'DeepSeek Harness',
-        body: 'Delivers the Kit into DeepSeek Harness from kits already on the machine. Does not fetch kits from the remote registry.',
+        body: 'Delivers the Kit into DeepSeek Harness. Skills work in a project and on the machine; rules are active only for a machine (global) install. Agents, commands, and hooks are kept as supporting files and do not run.',
         accent: 'emerald' as const,
+      },
+      {
+        brandProvider: 'google' as const,
+        title: 'Antigravity',
+        body: 'Delivers skills and agents into Google Antigravity (agy). Guided setup does not list this runtime — pick it yourself with ak kit init --target agy. A project install writes .agents/, and a global install writes under ~/.gemini. ak update does not refresh this runtime — use ak kit refresh. Installing was tested, but loading and running skills inside Antigravity is not verified on any operating system yet, so check real behavior before you rely on it.',
+        accent: 'blue' as const,
       },
     ];
 ---
@@ -177,6 +204,20 @@ const runtimes = isVi
   >
     <AkFeatureGrid features={runtimes} columns={2} />
 
+    {/* Source: ak-cli apps/cli/internal/commands/kitcmd/init.go (--switch-to-plugin help) and docs/conformance/runtime-support-matrix.md, origin/dev (v3.5.0-beta.18) vs origin/main (v3.4.0). Drop the Beta pill for each runtime once its plugin delivery reaches stable. */}
+    <p class="mt-4 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+      <span class="mr-1 rounded-full bg-purple-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-purple-700 dark:bg-purple-900/30 dark:text-purple-300">Beta</span>
+      {isVi ? (
+        <Fragment>
+          Ở bản stable, cài dạng plugin (<AkInlineCode text="--switch-to-plugin" />) chỉ có cho Claude Code, và cho Antigravity khi cài global. CLI ak bản beta mở rộng lựa chọn này sang: Antigravity trong project, OpenCode 2.x và Oh My Pi (project hoặc global), cùng Codex, Grok, Cursor và DeepSeek Harness (chỉ global). Cài native vẫn là mặc định và là cách được khuyên dùng. Dạng plugin có thể mang ít thành phần hơn — gói của DeepSeek Harness chỉ có skills, còn Codex vẫn giữ agents và rules ở dạng native — và chưa được kiểm chứng chính thức.
+        </Fragment>
+      ) : (
+        <Fragment>
+          On stable, plugin delivery (<AkInlineCode text="--switch-to-plugin" />) covers Claude Code, plus Antigravity at global scope. The beta ak CLI extends that opt-in to Antigravity in a project, OpenCode 2.x and Oh My Pi (project or global), and Codex, Grok, Cursor, and DeepSeek Harness (global only). Native install stays the default and the recommended mode. A plugin can carry less than a native install — the DeepSeek Harness bundle carries skills only, and Codex keeps agents and rules native — and plugin mode is not certified yet.
+        </Fragment>
+      )}
+    </p>
+
     <article class="mt-4 overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-amber-50/40 p-5 shadow-sm dark:border-slate-700 dark:from-slate-900/80 dark:via-slate-900/50 dark:to-amber-950/20 sm:p-6">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div class="min-w-0 space-y-1.5">
@@ -204,11 +245,9 @@ const runtimes = isVi
         {(
           isVi
             ? [
-                { name: 'OpenCode', brand: 'opencode' as const, tip: 'Load skill — không phải native harness' },
                 { name: 'Cline', brand: 'cline' as const, tip: 'Load skill — không phải native harness' },
               ]
             : [
-                { name: 'OpenCode', brand: 'opencode' as const, tip: 'Skills load — not a native harness' },
                 { name: 'Cline', brand: 'cline' as const, tip: 'Skills load — not a native harness' },
               ]
         ).map((chip) => (
@@ -229,14 +268,6 @@ const runtimes = isVi
         {isVi
           ? 'Đừng suy ra parity install/update/invocation chỉ vì skill hiện trong agent. Kiểm tra install summary và hành vi thật trên runtime của bạn.'
           : 'Do not infer install/update/invocation parity just because a skill appears in the agent. Check the install summary and real behavior on your runtime.'}
-      </p>
-
-      {/* Source: ak-cli docs/conformance/runtime-support-matrix.md, origin/dev (v3.2.0-beta.10) vs origin/main (v3.1.0). Drop once OpenCode reaches stable. */}
-      <p class="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-        <span class="mr-1 rounded-full bg-purple-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-purple-700 dark:bg-purple-900/30 dark:text-purple-300">Beta</span>
-        {isVi
-          ? 'CLI ak bản beta có thêm adapter OpenCode thử nghiệm: cài vào project sẽ ghi thư mục .opencode/ và một phần kit trong AGENTS.md, cài global sẽ ghi vào ~/.config/opencode. Adapter này chưa được kiểm chứng đầy đủ, và bản stable chưa cài được vào OpenCode.'
-          : 'The beta ak CLI adds an experimental OpenCode adapter: a project install writes .opencode/ plus a kit section in AGENTS.md, and a global install writes ~/.config/opencode. It is not certified yet, and the stable CLI cannot install into OpenCode.'}
       </p>
     </article>
   </AkSection>

@@ -1,6 +1,7 @@
 ---
 import { akInvocationText } from '@/data/guides/agentkit-invocation';
 // AgentKit troubleshooting (quick checks). Clean reinstall lives on its own page.
+// Source: ak-cli origin/main (v3.4.0) for stable copy, origin/dev (v3.5.0-beta.18) for the Beta note.
 import { getLangFromUrl, useTranslatedPath, type Language } from '@/i18n';
 import AkPageHero from './AkPageHero.astro';
 import AkSection from './AkSection.astro';
@@ -141,6 +142,18 @@ const desktopTips = isVi
         </p>
       </div>
     </div>
+    {/* Source: ak-cli origin/main (v3.4.0) kitcmd/rebuild_ownership.go withUninstallRebuildRoute + core/kitguidance/commands.go RebuildOwnershipCommand. */}
+    <div class="mt-4">
+      <AkCallout variant="warn" title={isVi ? 'ak kit uninstall từ chối gỡ?' : 'ak kit uninstall refuses to remove?'}>
+        {isVi
+          ? 'Khi ownership record của kit không đọc được, hoặc một lần dựng lại record bị ngắt giữa chừng, lệnh dừng lại và không gỡ gì. Thông báo lỗi in sẵn lệnh cần chạy trước, dạng '
+          : "When a kit's ownership record cannot be read, or an earlier rebuild of that record was interrupted, the command stops and removes nothing. The error prints the command to run first, in the form "}
+        <AkInlineCode text="ak kit refresh <kit> [--global] --target <runtime> --rebuild-ownership --yes" />
+        {isVi
+          ? '. Chạy đúng lệnh được in ra rồi gỡ lại. Lệnh đó tạo bản sao lưu trước, ghi nhận lại các file còn khớp với kit và giữ nguyên các file đã khác. Không xóa hay sửa tay các file record.'
+          : '. Run the exact command it prints, then uninstall again. That command takes a backup first, records again the files that still match the kit, and keeps the files that differ. Do not delete or hand-edit the record files.'}
+      </AkCallout>
+    </div>
   </AkSection>
 
   <AkSection
@@ -154,6 +167,143 @@ const desktopTips = isVi
           <span>{item}</span>
         </li>
       ))}
+    </ul>
+    {/* Source: ak-cli origin/main (v3.4.0) adapters/claude-code/plugin_activation.go resolveClaudeHome: global Claude Code writes go to AGENTKIT_CLAUDE_HOME, else ~/.claude; CLAUDE_CONFIG_DIR is not read for writes. */}
+    <div class="mt-4">
+      <AkCallout variant="info" title={isVi ? 'Claude Code chạy bằng profile riêng?' : 'Running Claude Code with a separate profile?'}>
+        {isVi ? 'Nếu bạn mở Claude Code với ' : 'If you start Claude Code with '}
+        <AkInlineCode text="CLAUDE_CONFIG_DIR" />
+        {isVi
+          ? ' trỏ sang thư mục khác, lệnh cài global của CLI ak vẫn ghi vào '
+          : ' pointing at another folder, a global install by the ak CLI still writes to '}
+        <AkInlineCode text="~/.claude" />
+        {isVi
+          ? ', nên profile đó không thấy skill. Cách sửa: đặt '
+          : ', so that profile does not see the skills. Fix: set '}
+        <AkInlineCode text="AGENTKIT_CLAUDE_HOME" />
+        {isVi
+          ? ' bằng đúng thư mục profile đó rồi cài lại. Cài theo project thì không bị ảnh hưởng.'
+          : ' to that same profile folder, then install again. Project installs are not affected.'}
+        {/* Source: ak-cli origin/main (v3.4.0) plugin_activation.go defaultClaudeRunnerWithConfig: with AGENTKIT_CLAUDE_HOME set, ak does not exec the claude CLI, so plugin delivery (--switch-to-plugin) is left for the user to activate. Native delivery is the default and is not affected. */}
+        <p class="mt-2">
+          {isVi
+            ? 'Cách sửa này dành cho kiểu cài mặc định. Nếu bạn cài kit dạng plugin của Claude Code bằng '
+            : 'This fix is for the default install. If you installed the kit as a Claude Code plugin with '}
+          <AkInlineCode text="--switch-to-plugin" />
+          {isVi
+            ? ', CLI ak không tự chạy lệnh claude khi biến này đang được đặt, nên plugin có thể chưa được bật.'
+            : ', the ak CLI does not run the claude command itself while this variable is set, so the plugin may not be enabled yet.'}
+        </p>
+        {/* Source: ak-cli origin/dev (v3.5.0-beta.18) cmdtree/claude_profile_mismatch.go + runtime/claudehome/write_target_mismatch.go; not on origin/main (v3.4.0). Drop the Beta pill once it reaches stable. */}
+        <p class="mt-2">
+          <span class="mr-1 rounded-full bg-purple-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-purple-700 dark:bg-purple-900/30 dark:text-purple-300">Beta</span>
+          {isVi
+            ? 'CLI ak bản beta tự cảnh báo trường hợp này khi bạn chạy lệnh cài, cập nhật hoặc gỡ kit global, và in sẵn giá trị cần đặt. Cảnh báo không chặn lệnh. Bản stable chưa có cảnh báo này.'
+            : 'The beta ak CLI warns about this when you run a global kit install, update, or uninstall, and prints the value to set. The warning does not stop the command. Stable does not show this warning yet.'}
+        </p>
+      </AkCallout>
+    </div>
+  </AkSection>
+
+  {/* Source: ak-cli origin/main (v3.4.0) docs/guides/destructive-command-guard.md, kits/core/hooks/hooks.json, kits/core/hooks/lib/destructive-command-checker.cjs. New since v3.3.2. */}
+  <AkSection
+    eyebrow={isVi ? 'Hook an toàn' : 'Safety hook'}
+    title={isVi ? 'Agent báo lệnh bị BLOCKED' : 'The agent says a command was BLOCKED'}
+  >
+    <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+      {isVi ? 'Hook ' : 'The '}
+      <AkInlineCode text="destructive-command-guard" />
+      {isVi
+        ? ' chặn lệnh shell có thể xóa sạch thư mục home, thư mục gốc của ổ đĩa, thư mục hệ thống hoặc cả ổ đĩa. Dọn dẹp bình thường trong project như '
+        : ' hook stops a shell command that would wipe your home directory, a drive or filesystem root, a system directory, or a whole disk. Ordinary clean-up inside a project such as '}
+      <AkInlineCode text="rm -rf ./dist" />
+      {isVi ? ' không bị ảnh hưởng.' : ' is not affected.'}
+    </p>
+    <div class="mt-4 grid gap-3 sm:grid-cols-3">
+      <div class="rounded-2xl border border-slate-200/80 bg-white/80 p-4 dark:border-slate-700 dark:bg-slate-900/50">
+        <h3 class="text-sm font-semibold text-slate-900 dark:text-white">{isVi ? 'Bạn thấy gì' : 'What you see'}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          {isVi ? 'Thông báo bắt đầu bằng ' : 'A message that starts with '}
+          <AkInlineCode text="BLOCKED:" />
+          {isVi ? ', có dòng ' : ', with a '}
+          <AkInlineCode text="Rule:" />
+          {isVi ? ' ghi tên quy tắc và dòng ' : ' line naming the rule and a '}
+          <AkInlineCode text="Next:" />
+          {isVi ? ' gợi ý cách viết lệnh an toàn hơn.' : ' line suggesting a safer form of the command.'}
+        </p>
+      </div>
+      <div class="rounded-2xl border border-teal-200/70 bg-teal-50/40 p-4 dark:border-teal-500/25 dark:bg-teal-950/20">
+        <h3 class="text-sm font-semibold text-teal-900 dark:text-teal-100">{isVi ? 'Nên làm' : 'Do'}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+          {isVi
+            ? 'Để agent chạy lại theo gợi ý ở dòng Next, thường là chỉ xóa đúng thư mục trong project. Chỉ khi bạn chắc chắn cần lệnh đó, tự mở session mới như bên dưới.'
+            : 'Let the agent retry with the form on the Next line, usually deleting only the exact folder inside the project. Only if you are sure you need the command, start a new session yourself as shown below.'}
+        </p>
+      </div>
+      <div class="rounded-2xl border border-amber-200/60 bg-amber-50/50 p-4 dark:border-amber-500/25 dark:bg-amber-950/20">
+        <h3 class="text-sm font-semibold text-amber-950 dark:text-amber-100">{isVi ? 'Không có tác dụng' : 'What does not work'}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-amber-950/90 dark:text-amber-50/90">
+          {isVi ? 'Viết ' : 'Writing '}
+          <AkInlineCode text="AK_ALLOW_DESTRUCTIVE=1" />
+          {isVi
+            ? ' ngay trong câu lệnh thì không được tính, vì câu lệnh do agent viết. Cũng không có công tắc nào trong '
+            : ' inside the command does not count, because the agent writes the command. There is also no switch in '}
+          <AkInlineCode text="ak config prefs" />
+          {isVi ? ' để tắt hook này.' : ' to turn this hook off.'}
+        </p>
+      </div>
+    </div>
+    <div class="mt-4">
+      <AkCodeBlock
+        title={isVi ? 'cho phép trong một session' : 'allow for one session'}
+        code={isVi
+          ? `# Chỉ bạn mới cho qua được: mở session agent với biến này (ví dụ với Claude Code)\nAK_ALLOW_DESTRUCTIVE=1 claude\n# Xong việc thì mở session mới, không kèm biến đó`
+          : `# Only you can let it through: start the agent session with this variable (Claude Code shown as an example)\nAK_ALLOW_DESTRUCTIVE=1 claude\n# When done, start a new session without it`}
+      />
+    </div>
+    <p class="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+      {isVi
+        ? 'Hook này là lưới an toàn cho lỗi vô ý, không phải sandbox: nó chỉ đọc câu lệnh agent gửi, không thấy được việc một script hay chương trình làm sau khi chạy. Bạn vẫn nên xem lại lệnh agent xin chạy.'
+        : 'This hook is a safety net for mistakes, not a sandbox: it only reads the command the agent sends and cannot see what a script or program does once it starts. Keep reviewing what the agent asks to run.'}
+    </p>
+  </AkSection>
+
+  {/* Source: ak-cli origin/main (v3.4.0) INSTALL.md "Windows code signing by channel" + docs/operations/release-procedure.md "Antivirus or EDR detections". Not stated here on purpose: the Windows version resource (#4719, apps/cli/cmd/winversion) landed on origin/dev after the v3.5.0-beta.18 tag, so no released build carries it yet. */}
+  <AkSection
+    eyebrow="Windows"
+    title={isVi ? 'Phần mềm diệt virus báo ak.exe hoặc ak-gui.exe' : 'Antivirus flags ak.exe or ak-gui.exe'}
+  >
+    <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+      {isVi
+        ? 'Phần mềm diệt virus hoặc công cụ bảo vệ máy của công ty có thể cảnh báo hoặc cách ly file chưa có chữ ký số của Windows (Authenticode). Bản stable có chữ ký này; bản beta thường không có. Kiểm tra file đang cài:'
+        : 'Antivirus or company endpoint protection can flag or quarantine a file that has no Windows code signature (Authenticode). Stable builds carry that signature; beta builds normally do not. Check the file you have installed:'}
+    </p>
+    <div class="mt-4">
+      <AkCodeBlock
+        title="PowerShell"
+        code={isVi
+          ? `# Status: Valid = có chữ ký, NotSigned = không có chữ ký\nGet-AuthenticodeSignature (Get-Command ak).Source | Format-List Status, SignerCertificate`
+          : `# Status: Valid = signed, NotSigned = not signed\nGet-AuthenticodeSignature (Get-Command ak).Source | Format-List Status, SignerCertificate`}
+      />
+    </div>
+    <ul class="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+      <li>
+        {isVi ? 'Máy công ty quản lý chặt: dùng stable và ở lại stable bằng ' : 'On a tightly managed company machine: use stable and stay on it with '}
+        <AkInlineCode text="ak update --channel stable" />
+        .
+      </li>
+      <li>
+        {isVi
+          ? 'Không tắt phần mềm bảo vệ. Nếu file có chữ ký hợp lệ mà vẫn bị báo, nhờ quản trị viên IT cho phép đúng file đó.'
+          : 'Do not turn the protection off. If a validly signed file is still flagged, ask your IT administrator to allow that specific file.'}
+      </li>
+      <li>
+        {isVi ? 'Trên Windows, ' : 'On Windows, '}
+        <AkInlineCode text="ak update" />
+        {isVi
+          ? ' in một dòng cảnh báo khi đang chạy trên beta hoặc chuyển sang beta. Cảnh báo không chặn lệnh.'
+          : ' prints a one-line warning when it runs on, or moves to, the beta channel. The warning does not stop the command.'}
+      </li>
     </ul>
   </AkSection>
 
@@ -198,6 +348,35 @@ const desktopTips = isVi
         </>
       )}
     </AkCallout>
+    {/* Source: ak-cli kitcmd/ck_project_init_guard.go. Stable (origin/main v3.4.0) prints "ClaudeKit project detected; run ak migrate --from=ck --yes"; ak migrate defaults to --dry-run=true (migratecmd/migrate.go), so that command only previews. Beta (#4563, origin/dev v3.5.0-beta.18) prints the applying and preview commands; drop the Beta pill once it reaches stable. */}
+    <div class="mt-4">
+      <AkCallout variant="warn" title={isVi ? 'ak kit init báo "ClaudeKit project detected"' : 'ak kit init says "ClaudeKit project detected"'}>
+        <ul class="mt-1 list-disc space-y-1 pl-5 text-sm">
+          <li>
+            {isVi
+              ? 'Project đó vẫn còn skill hoặc plugin của ClaudeKit. Khi cài kit vào project cho Claude Code, CLI ak dừng lại và chưa cài gì.'
+              : 'That project still has ClaudeKit skills or a ClaudeKit plugin. When installing a kit into the project for Claude Code, the ak CLI stops and installs nothing.'}
+          </li>
+          <li>
+            {isVi ? 'Lệnh in kèm thông báo, ' : 'The command printed with the message, '}
+            <AkInlineCode text="ak migrate --from=ck --yes" />
+            {isVi ? ', chỉ xem trước (dry-run), chưa ghi gì. Lệnh ghi thật là ' : ', only previews (dry-run) and writes nothing. The command that applies is '}
+            <AkInlineCode text="ak migrate --from=ck --dry-run=false --yes" />
+            {isVi ? '. Xem trước rồi mới ghi thật: ' : '. Preview first, then apply: '}
+            <a class="font-semibold underline-offset-2 hover:underline" href={translatePath('/guides/migrate-claudekit-to-agentkit')}>
+              {isVi ? 'hướng dẫn chuyển dần' : 'soft migrate guide'}
+            </a>
+            .
+          </li>
+          <li>
+            <span class="mr-1 rounded-full bg-purple-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-purple-700 dark:bg-purple-900/30 dark:text-purple-300">Beta</span>
+            {isVi
+              ? 'Trên CLI ak bản beta, thông báo in sẵn cả lệnh ghi thật lẫn lệnh xem trước, kèm bước chuyển vào đúng thư mục project.'
+              : 'On the beta ak CLI, the message prints both the applying command and the preview command, including the step that changes into the project folder.'}
+          </li>
+        </ul>
+      </AkCallout>
+    </div>
   </AkSection>
 
   <AkNextLinks

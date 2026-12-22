@@ -67,7 +67,6 @@ const data: SkillInfographic = {
   skillStack: [
     { name: 'ak:scout', type: 'skill' },
     { name: 'ak:debug', type: 'skill' },
-    { name: 'ak:sequential-thinking', type: 'skill' },
     { name: 'kongming', type: 'agent' },
     { name: 'code-reviewer', type: 'agent' },
   ],

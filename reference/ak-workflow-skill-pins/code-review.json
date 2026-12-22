@@ -1,14 +1,14 @@
 {
   "slug": "code-review",
-  "hash": "a9c0d5744159d43942628ce27e76a549654dd9fd1c334eb6cc5202a3c774121c",
+  "hash": "855f2fa94232c116f33d5d131d4b21830667323cf7547e228583f8e4a2b7e9c1",
   "source": "kit",
   "path": "ak-cli@origin/main:kits/engineer/skills/ak-code-review/SKILL.md",
-  "pinnedAt": "2026-12-06T13:46:18.824Z",
+  "pinnedAt": "2026-12-21T10:35:42.404Z",
   "snapshot": {
     "name": "ak-code-review",
     "description": "Review code for bugs, regressions, maintainability, reliability and verification gaps with evidence.",
     "when_to_use": "Invoke for pending changes, a PR number, a commit hash or a codebase scan.",
-    "argument_hint": "[#PR | COMMIT | --pending | codebase [parallel]] [--ultra] [--advice] [--yagni]",
+    "argument_hint": "[#PR | COMMIT | --pending | codebase] [parallel] [--ultra] [--advice] [--yagni]",
     "version": null
   }
 }

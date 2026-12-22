@@ -14,8 +14,8 @@ const data: SkillInfographic = {
     "type": "critical",
     "titleEn": "ak-team requires a live team lifecycle",
     "titleVi": "ak-team cần vòng đời team chạy thật",
-    "contentEn": "Claude Code and Cursor invoke this Skill as `/ak-team`; Codex invokes it as `$ak-team`. Execution requires live team creation, shared work, messaging, waiting, shutdown, and cleanup. If any required capability is unavailable, the workflow hard-stops instead of silently substituting ordinary subagents. Before starting, discover the live collaboration surface, and report the observed error if a required capability is absent or fails.",
-    "contentVi": "Claude Code và Cursor gọi Skill này bằng `/ak-team`; Codex gọi bằng `$ak-team`. Việc chạy cần tạo team thật, chia việc chung, nhắn tin, chờ, tắt và dọn dẹp. Nếu thiếu bất kỳ khả năng bắt buộc nào, workflow dừng cứng thay vì âm thầm dùng subagent thường để thay thế. Trước khi bắt đầu, hãy dò các khả năng cộng tác đang có thật, và báo đúng lỗi quan sát được nếu một khả năng bắt buộc bị thiếu hoặc lỗi."
+    "contentEn": "Claude Code and Cursor invoke this Skill as `/ak-team`. Codex does not receive it: the Codex projection leaves `ak-team` out because Codex has no complete team lifecycle. Execution requires live team creation, shared work, messaging, waiting, shutdown, and cleanup. If any required capability is unavailable, the workflow hard-stops instead of silently substituting ordinary subagents. The one exception is an installed herdr-core (hc) session route: when Agent Teams are unavailable and that route qualifies, each teammate runs as an `hc` session in its own worktree.",
+    "contentVi": "Claude Code và Cursor gọi Skill này bằng `/ak-team`. Codex không nhận Skill này: bản cài cho Codex bỏ `ak-team` ra vì Codex không có đủ vòng đời team. Việc chạy cần tạo team thật, chia việc chung, nhắn tin, chờ, tắt và dọn dẹp. Nếu thiếu bất kỳ khả năng bắt buộc nào, workflow dừng cứng thay vì âm thầm dùng subagent thường để thay thế. Ngoại lệ duy nhất là route phiên herdr-core (hc) đã cài: khi Agent Teams không dùng được và route đó đủ điều kiện, mỗi teammate chạy thành một phiên `hc` trong worktree riêng."
   },
   "processFlow": [
     {
@@ -36,8 +36,8 @@ const data: SkillInfographic = {
       "number": 3,
       "titleEn": "Create team",
       "titleVi": "Tạo team",
-      "descEn": "Create the team through the discovered lifecycle surface instead of relying on cached command names or ordinary subagent fallbacks.",
-      "descVi": "Tạo team qua lifecycle surface đã khám phá, không dựa vào tên lệnh cache sẵn hoặc fallback sang subagent thường."
+      "descEn": "Create the team through the discovered lifecycle surface instead of relying on cached command names or ordinary subagent fallbacks. When Agent Teams are unavailable, a qualifying herdr-core (hc) route can host the teammates while the lead keeps the shared task list, dependencies, and ownership; the run still aborts if the template needs plan approval or another capability that route lacks.",
+      "descVi": "Tạo team qua lifecycle surface đã khám phá, không dựa vào tên lệnh cache sẵn hoặc fallback sang subagent thường. Khi Agent Teams không dùng được, một route herdr-core (hc) đủ điều kiện có thể chạy các teammate, còn lead tự giữ danh sách việc chung, dependency và ownership; lượt chạy vẫn dừng nếu template cần duyệt plan hoặc một khả năng khác mà route đó không có."
     },
     {
       "number": 4,
@@ -76,13 +76,13 @@ const data: SkillInfographic = {
     }
   ],
   "corePrinciplesEn": [
-    "Use a live team surface or abort",
+    "Use a live team surface or abort; the only substitute is a qualifying herdr-core (hc) route",
     "The lead owns decomposition, integration, verification, shutdown, and cleanup",
     "Use the smallest team that creates genuinely independent workstreams",
     "Idle is not complete, and teammate completion is not proof"
   ],
   "corePrinciplesVi": [
-    "Dùng team surface live hoặc dừng",
+    "Dùng team surface live hoặc dừng; cách thay thế duy nhất là route herdr-core (hc) đủ điều kiện",
     "Lead chịu trách nhiệm chia việc, tích hợp, verification, shutdown và cleanup",
     "Dùng đội nhỏ nhất nhưng tạo được các luồng việc thật sự độc lập",
     "Idle không phải hoàn thành, và teammate báo xong không phải bằng chứng"

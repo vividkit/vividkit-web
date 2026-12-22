@@ -128,15 +128,15 @@ const data: SkillInfographic = {
       "number": 4,
       "titleEn": "Persist hierarchy",
       "titleVi": "Lưu phân cấp",
-      "descEn": "When continuity matters, persist MASTER.md and optional page overrides; page files override Master for that page.",
-      "descVi": "Khi cần dùng lâu dài, lưu MASTER.md và override theo page nếu có; file page sẽ ưu tiên hơn Master cho page đó."
+      "descEn": "When continuity matters, persist MASTER.md and optional page overrides in a project-named folder under design-system; page files override Master for that page.",
+      "descVi": "Khi cần dùng lâu dài, lưu MASTER.md và override theo page nếu có vào thư mục mang tên project trong design-system; file page sẽ ưu tiên hơn Master cho page đó."
     },
     {
       "number": 5,
       "titleEn": "Deep-search domains",
       "titleVi": "Tìm sâu theo domain",
-      "descEn": "Query product, style, color, typography, chart, UX, google-fonts, landing, react, web, or prompt domains for specific decisions.",
-      "descVi": "Truy vấn các domain product, style, color, typography, chart, UX, google-fonts, landing, react, web hoặc prompt cho từng quyết định cụ thể."
+      "descEn": "Query product, style, color, typography, chart, UX, google-fonts, landing, react, web, or icons domains for specific decisions.",
+      "descVi": "Truy vấn các domain product, style, color, typography, chart, UX, google-fonts, landing, react, web hoặc icons cho từng quyết định cụ thể."
     },
     {
       "number": 6,
@@ -263,8 +263,8 @@ const data: SkillInfographic = {
       "id": "bundled-cli-persistence",
       "titleEn": "Approved persistence only",
       "titleVi": "Chỉ persist khi đã duyệt",
-      "descEn": "The bundled CLI can persist an approved master design system and page overrides under design-system; review names, paths, tokens, and migration impact before writing.",
-      "descVi": "CLI đóng gói có thể persist master design system đã duyệt và override theo page dưới design-system; review tên, path, token và ảnh hưởng migration trước khi ghi.",
+      "descEn": "The bundled CLI can persist an approved master design system and page overrides in a project-named folder under design-system; review names, paths, tokens, and migration impact before writing.",
+      "descVi": "CLI đóng gói có thể persist master design system đã duyệt và override theo page vào thư mục mang tên project trong design-system; review tên, path, token và ảnh hưởng migration trước khi ghi.",
       "color": "green"
     },
     {

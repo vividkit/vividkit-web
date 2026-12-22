@@ -8,7 +8,7 @@ const baseSubcommands: SkillSubcommand[] = base.subcommands ?? [];
 
 const invocation: SkillInvocation = {
   ...base,
-  syntax: '/ak:test [context] OR /ak:test ui [url] [--headless|--mobile|--auth] OR /ak:test <create|optimize|audit> [scope] [--advice] [--ultra] [--interview]',
+  syntax: '/ak:test [context] OR /ak:test <run|exec> [context] OR /ak:test ui [url] [--headless|--mobile|--auth] OR /ak:test <create|update|optimize|audit|review> [scope] [--report] [--advice] [--ultra] [--interview]',
   subcommands: baseSubcommands.map((sub: SkillSubcommand): SkillSubcommand =>
     sub.name !== 'ui'
       ? sub

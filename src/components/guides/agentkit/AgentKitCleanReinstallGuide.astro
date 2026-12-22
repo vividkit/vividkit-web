@@ -1,9 +1,21 @@
 ---
 // Clean reinstall of AgentKit stable (ownership-aware kit uninstall → optional state reset → CLI + kits).
-// Stable pointer: https://releases.agentkit.best/channels/stable/binary-update.json (2026-09-21 → 2.17.0).
-// Snapshot walk at 405ea37 uses hasParentTraversal (path components).
-// Older 2.7.0 HasPrefix(rel, "..") false-positive on `..*` basenames is fixed.
-// --fresh is still not a public flag on origin/main (2.17.0).
+// Source: ak-cli origin/main v3.4.0 (4cc377a), origin/dev v3.5.0-beta.18 (5c73f68).
+// Stable pointer: https://releases.agentkit.best/channels/stable/binary-update.json (live; do not pin a version in copy).
+// Stable (v3.4.0): `ak kit uninstall --target` (kitcmd/uninstall.go); uninstall refuses on an unreadable or
+// half-rebuilt ownership record and names `ak kit refresh ... --rebuild-ownership --yes` (kitcmd/rebuild_ownership.go,
+// docs/operations/recovery-runbook.md "Unreadable ownership record").
+// --fresh IS a public `ak kit init` flag on origin/main (kitcmd/init.go; recovery-runbook "Force and fresh are different").
+// --force: project `ak update` skips user-modified files unless --force (snapshot unless --no-backup); `ak update --global`
+// is preserve-only even with --force (updatecmd/update.go Effects); `ak uninstall --force` always snapshots.
+// Stable plugin delivery outside Claude Code: agy user scope only, removed by `ak kit uninstall <kit> --global`
+// WITHOUT --plugin-mode (kitcmd/uninstall_agy_plugin.go).
+// Logout (authcmd/commands.go): on origin/main AND origin/dev only renewable sessions (email_otp, api_key_device)
+// are revoked; a plain API-key sign-in (api_key) is not, and its access token lives 15 minutes
+// (runtime/auth/error_messages.go on origin/main). Beta-only (origin/dev, #4625): the warning printed on logout.
+// Beta-only (origin/dev): opt-in plugin delivery for more
+// runtimes (Codex, Grok, omp, OpenCode, Cursor) removed by `ak kit uninstall` (INSTALL.md on origin/dev).
+// Drop the beta labels once these reach stable.
 import { getLangFromUrl, useTranslatedPath, type Language } from '@/i18n';
 import AkPageHero from './AkPageHero.astro';
 import AkSection from './AkSection.astro';
@@ -118,7 +130,11 @@ ak kit uninstall engineer --global --yes
 
 # Lặp cho kit khác đã cài (ví dụ marketing) — cùng scope
 # ak kit uninstall marketing --global --dry-run
-# ak kit uninstall marketing --global --yes`
+# ak kit uninstall marketing --global --yes
+
+# Chỉ gỡ khỏi một runtime (ví dụ Codex), giữ nguyên các runtime khác
+# ak kit uninstall engineer --global --target codex --dry-run
+# ak kit uninstall engineer --global --target codex --yes`
   : `# Global native (example: Engineer Kit)
 ak audit --json
 
@@ -127,7 +143,11 @@ ak kit uninstall engineer --global --yes
 
 # Repeat for other installed kits (e.g. marketing) — same scope
 # ak kit uninstall marketing --global --dry-run
-# ak kit uninstall marketing --global --yes`;
+# ak kit uninstall marketing --global --yes
+
+# Remove from one runtime only (e.g. Codex), leave the other runtimes alone
+# ak kit uninstall engineer --global --target codex --dry-run
+# ak kit uninstall engineer --global --target codex --yes`;
 
 const uninstallPluginGlobal = isVi
   ? `# Claude Code user plugin
@@ -364,16 +384,24 @@ ak doctor --json`;
           {isVi ? (
             <>
               <AkInlineCode text="ak kit uninstall" /> <strong>không</strong> có flag <AkInlineCode text="--force" />.
-              Trên <AkInlineCode text="ak update" /> / <AkInlineCode text="ak kit init" /> / project{' '}
-              <AkInlineCode text="ak uninstall" />, <AkInlineCode text="--force" /> chỉ nới collision/overwrite có kiểm
-              soát — không phải “xóa sạch mọi thứ”, không bypass snapshot recovery.
+              Trên <AkInlineCode text="ak update" /> ở project và <AkInlineCode text="ak kit init" />,{' '}
+              <AkInlineCode text="--force" /> cho phép ghi đè file của kit mà bạn đã sửa hoặc bị trùng; snapshot được
+              chụp trước, trừ khi bạn thêm <AkInlineCode text="--no-backup" />. File riêng không liên quan vẫn được
+              giữ. Với <AkInlineCode text="ak update --global" />, <AkInlineCode text="--force" />{' '}
+              <strong>không</strong> ghi đè file bạn đã sửa. Trên project <AkInlineCode text="ak uninstall" />,{' '}
+              <AkInlineCode text="--force" /> xóa cả file của kit mà bạn đã sửa (luôn chụp snapshot trước). Không
+              trường hợp nào là “xóa sạch mọi thứ”.
             </>
           ) : (
             <>
-              <AkInlineCode text="ak kit uninstall" /> has <strong>no</strong> <AkInlineCode text="--force" /> flag. On{' '}
-              <AkInlineCode text="ak update" /> / <AkInlineCode text="ak kit init" /> / project{' '}
-              <AkInlineCode text="ak uninstall" />, <AkInlineCode text="--force" /> only authorizes controlled
-              collision/overwrite — not a clean-reset or delete-all, and not a way to skip recovery snapshots.
+              <AkInlineCode text="ak kit uninstall" /> has <strong>no</strong> <AkInlineCode text="--force" /> flag. On
+              a project <AkInlineCode text="ak update" /> and on <AkInlineCode text="ak kit init" />,{' '}
+              <AkInlineCode text="--force" /> lets AgentKit overwrite kit files you edited or that collide; a snapshot
+              is taken first unless you add <AkInlineCode text="--no-backup" />. Unrelated custom files are kept. With{' '}
+              <AkInlineCode text="ak update --global" />, <AkInlineCode text="--force" /> does <strong>not</strong>{' '}
+              overwrite files you edited. On project <AkInlineCode text="ak uninstall" />,{' '}
+              <AkInlineCode text="--force" /> also deletes kit files you edited (a snapshot is always taken first).
+              In no case is it a delete-all.
             </>
           )}
         </p>
@@ -412,11 +440,21 @@ ak doctor --json`;
         <li>
           {isVi ? (
             <>
-              CLI ak stable hiện tại không expose <AkInlineCode text="--fresh" />. Đừng document hoặc mô phỏng bằng xóa filesystem rộng.
+              Đừng tự mô phỏng <AkInlineCode text="--fresh" /> bằng cách xóa file trên diện rộng.{' '}
+              <AkInlineCode text="ak kit init <kit> --target <runtime> --fresh" /> là lệnh reset <strong>một</strong>{' '}
+              target đã cài, không phải lệnh gỡ: nó xem trước, hỏi xác nhận, chụp snapshot, rồi xóa mọi thứ khác trong
+              vùng kit đó quản lý cho target đó — kể cả file bạn tự thêm hoặc đã sửa ở đó. Kit khác, thư mục dùng chung
+              giữa các runtime và scope còn lại (project / global) không bị reset. Không dùng chung với{' '}
+              <AkInlineCode text="--force" />.
             </>
           ) : (
             <>
-              Current stable AgentKit does not expose <AkInlineCode text="--fresh" />. Do not document it or emulate it with broad filesystem deletion.
+              Do not imitate <AkInlineCode text="--fresh" /> with broad filesystem deletion.{' '}
+              <AkInlineCode text="ak kit init <kit> --target <runtime> --fresh" /> resets <strong>one</strong>{' '}
+              installed target; it is not an uninstall. It previews, asks you to confirm, takes a snapshot, then
+              removes everything else in the area that kit manages for that target — including files you added or
+              edited there. Other kits, folders shared between runtimes, and the other scope (project / global) are
+              not reset. It cannot be combined with <AkInlineCode text="--force" />.
             </>
           )}
         </li>
@@ -530,6 +568,56 @@ ak doctor --json`;
         ? 'Chỉ scope/delivery mode đã cài. Dry-run trước. Uninstall phải chạy khi AgentKit vẫn còn ownership records — đừng dời ~/.agentkit trước bước này.'
         : 'Only the scopes and delivery modes you installed. Dry-run first. Uninstall must run while AgentKit still has ownership records — do not move ~/.agentkit before this step.'}
     </AkCallout>
+    <AkCallout
+      variant="danger"
+      title={isVi ? 'Dừng lại nếu uninstall từ chối vì ownership record' : 'Stop if uninstall refuses over the ownership record'}
+    >
+      {isVi ? (
+        <>
+          Khi ownership record của kit không đọc được, hoặc một lần dựng lại record bị ngắt giữa chừng,{' '}
+          <AkInlineCode text="ak kit uninstall" /> từ chối và không gỡ gì. Thông báo lỗi in sẵn lệnh cần chạy trước,
+          dạng <AkInlineCode text="ak kit refresh <kit> [--global] --target <runtime> --rebuild-ownership --yes" />.
+          Chạy đúng lệnh được in ra, rồi gỡ lại. Không xóa hay sửa tay các file record để vượt qua bước này.
+        </>
+      ) : (
+        <>
+          When a kit's ownership record cannot be read, or an earlier rebuild of that record was interrupted,{' '}
+          <AkInlineCode text="ak kit uninstall" /> refuses and removes nothing. The error prints the command to run
+          first, in the form{' '}
+          <AkInlineCode text="ak kit refresh <kit> [--global] --target <runtime> --rebuild-ownership --yes" />. Run
+          the exact command it prints, then uninstall again. Do not delete or hand-edit the record files to get past
+          this.
+        </>
+      )}
+    </AkCallout>
+    {/* Source: stable = ak-cli origin/main kitcmd/init.go (--switch-to-plugin: Claude Code, or --target agy --global)
+         and kitcmd/uninstall_agy_plugin.go (skipped under --plugin-mode). Beta = origin/dev INSTALL.md (v3.5.0-beta.18),
+         --switch-to-plugin for more runtimes. Drop the beta label once on stable. */}
+    <AkCallout variant="info" title={isVi ? 'Kit cài dạng plugin ngoài Claude Code' : 'Kits installed as a plugin outside Claude Code'}>
+      {isVi ? (
+        <>
+          <AkInlineCode text="--plugin-mode" /> chỉ dành cho plugin Claude Code. Nếu bạn đã cài kit dạng plugin cho
+          Antigravity (<AkInlineCode text="--target agy --global --switch-to-plugin" />), gỡ bằng{' '}
+          <AkInlineCode text="ak kit uninstall <kit> --global" />, <strong>không</strong> thêm{' '}
+          <AkInlineCode text="--plugin-mode" />. <strong>Chỉ kênh beta:</strong> bạn có thể chọn cài kit dạng plugin
+          cho thêm một số runtime (ví dụ Codex, OpenCode). Cũng gỡ bằng chính{' '}
+          <AkInlineCode text="ak kit uninstall <kit>" /> ở đúng scope đã cài (thêm{' '}
+          <AkInlineCode text="--target <runtime>" /> nếu chỉ muốn gỡ một runtime); không cần chạy lệnh plugin riêng
+          của runtime đó.
+        </>
+      ) : (
+        <>
+          <AkInlineCode text="--plugin-mode" /> selects the Claude Code plugin only. If you installed a kit as an
+          Antigravity plugin (<AkInlineCode text="--target agy --global --switch-to-plugin" />), remove it with{' '}
+          <AkInlineCode text="ak kit uninstall <kit> --global" />, <strong>without</strong>{' '}
+          <AkInlineCode text="--plugin-mode" />. <strong>Beta channel only:</strong> you can opt in to plugin
+          delivery for more runtimes (for example Codex or OpenCode). Remove those with the same{' '}
+          <AkInlineCode text="ak kit uninstall <kit>" /> at the scope you installed (add{' '}
+          <AkInlineCode text="--target <runtime>" /> to remove one runtime only); you do not run that runtime's own
+          plugin command.
+        </>
+      )}
+    </AkCallout>
   </AkSection>
 
   <AkSection eyebrow="04" title={isVi ? 'Phase 4: xác minh bằng chứng gỡ' : 'Phase 4: verify uninstall evidence'}>
@@ -561,6 +649,31 @@ ak doctor --json`;
           : 'Do not delete the renamed directory until the new stable installation and kit audit pass.'}
       </li>
     </ul>
+    {/* Source: authcmd/commands.go NewLogoutCmd on origin/main and origin/dev (same revoke rule on both);
+        warning text is origin/dev only (#4625, v3.5.0-beta.18). Drop the beta sentence once it is on stable. */}
+    <AkCallout variant="info" title={isVi ? 'Logout sau khi đăng nhập bằng API key' : 'Logout after an API-key sign-in'}>
+      {isVi ? (
+        <>
+          Áp dụng cho cả stable và beta: nếu bạn đã đăng nhập bằng API key, <AkInlineCode text="ak logout" /> đăng
+          xuất máy này nhưng không thu hồi được access token trên server. Token đã bị sao chép trước đó vẫn dùng
+          được đến khi hết hạn (tối đa 15 phút). Muốn chặn ngay, thu hồi API key tại{' '}
+          <AkInlineCode text="https://agentkit.best/account/api-keys" /> — việc này cũng đăng xuất mọi máy và script
+          khác đang dùng key đó. Đăng nhập bằng email thì khác: <AkInlineCode text="ak logout" /> có gửi yêu cầu
+          thu hồi phiên lên server. <strong>Chỉ kênh beta:</strong> CLI ak in cảnh báo này khi logout, kèm thời
+          điểm token hết hạn; stable không in gì thêm.
+        </>
+      ) : (
+        <>
+          True on both stable and beta: if you signed in with an API key, <AkInlineCode text="ak logout" /> signs
+          this machine out but cannot revoke the access token on the server. A token copied earlier stays valid
+          until it expires (at most 15 minutes). To end access now, revoke the API key at{' '}
+          <AkInlineCode text="https://agentkit.best/account/api-keys" /> — this also signs out every other machine
+          and script using that key. An email sign-in is different: <AkInlineCode text="ak logout" /> does ask the
+          server to revoke that session. <strong>Beta channel only:</strong> the ak CLI prints this warning on
+          logout, with the time the token expires; stable prints nothing extra.
+        </>
+      )}
+    </AkCallout>
   </AkSection>
 
   <AkSection eyebrow="06" title={isVi ? 'Phase 6: cài stable' : 'Phase 6: install stable'}>

@@ -342,6 +342,36 @@ function parseCompositeUse(src, i) {
   return null;
 }
 
+/**
+ * A non-cobra struct literal that carries the command name in a lowercase `use:` field, e.g.
+ * accountcmd's `spec[T]{use: "orders", ...}`, which a builder later copies into `Use: s.use`.
+ * Returns null when the text is not such a literal.
+ */
+function parseSpecUse(src) {
+  const head = /^[A-Za-z_][A-Za-z0-9_.]*/.exec(src);
+  if (!head) return null;
+  let p = head[0].length;
+  if (src[p] === '[') p = skipDelim(src, p, '[', ']');
+  p = skipSpace(src, p);
+  if (src[p] !== '{') return null;
+  let depth = 0;
+  for (let j = p; j < src.length; j++) {
+    if (src[j] === '"' || src[j] === '`') { j = skipString(src, j); continue; }
+    if (src[j] === '{') { depth++; continue; }
+    if (src[j] === '}') {
+      depth--;
+      if (depth === 0) return null;
+      continue;
+    }
+    if (depth !== 1 || /[A-Za-z0-9_.]/.test(src[j - 1])) continue;
+    const slice = src.slice(j);
+    let m;
+    if ((m = /^use\s*:\s*"([^"]+)"/.exec(slice))) return { lit: m[1] };
+    if ((m = /^use\s*:\s*([A-Za-z0-9_]+)\s*[,}\n]/.exec(slice))) return { param: m[1] };
+  }
+  return null;
+}
+
 function scanDepth0(body) {
   const events = [];
   let depth = 0;
@@ -507,8 +537,12 @@ function buildCobraTree(kitRoot, ref) {
       return [node];
     }
     const call = parseCall(text, 0);
-    if (!call) return [];
-    return callUses(call, caller, lits, locals, stack);
+    if (call) return callUses(call, caller, lits, locals, stack);
+    const spec = parseSpecUse(text);
+    if (!spec) return [];
+    if (spec.lit) return [lit(spec.lit)];
+    const idx = caller ? caller.paramNames.indexOf(spec.param) : -1;
+    return idx >= 0 && lits[idx] && lits[idx].use ? [lits[idx]] : [];
   }
   function callUses(call, caller, lits, locals, stack) {
     const target = lookup(call.pkgAlias, call.funcName, caller && caller.pkg);
@@ -550,8 +584,11 @@ function buildCobraTree(kitRoot, ref) {
           }
         }
       } else if (ev.kind === 'return') {
-        const line = fn.body.slice(ev.at).trim().split('\n')[0];
-        returned = exprUses(line, fn, lits, locals, stack);
+        const rest = fn.body.slice(ev.at).trim();
+        const line = rest.split('\n')[0];
+        // A returned spec literal spans several lines; every other return is read from its first line.
+        const multiline = !line.startsWith('&') && /\{\s*$/.test(line) && parseSpecUse(rest);
+        returned = exprUses(multiline ? rest : line, fn, lits, locals, stack);
       }
     }
     return returned.filter((n) => asCmd(n.use));

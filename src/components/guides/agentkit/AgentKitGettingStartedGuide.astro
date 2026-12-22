@@ -1,6 +1,7 @@
 ---
 // Do not pin exact CLI versions in reader copy (AGENTS.md). Live check: ak --version.
-// Maintainer refs (ak-cli local): origin/main v2.17.0 (c3cf1de), origin/dev v2.18.0-beta.3 (4936a2f).
+// Maintainer refs (ak-cli local): origin/main v3.4.0 (4cc377a), origin/dev v3.5.0-beta.18 (tag b6cb994; branch tip 5c73f68 is one unreleased commit later).
+// Sources: INSTALL.md, tools/install/install.{sh,ps1}, commands/{authcmd,setupcmd,onboardcmd,kitcmd}, runtime/noderunner.
 import { akCmd, akInvocationText } from '@/data/guides/agentkit-invocation';
 import { getLangFromUrl, useTranslatedPath, type Language } from '@/i18n';
 import AkPageHero from './AkPageHero.astro';
@@ -24,14 +25,14 @@ const overview = isVi
     ? [
         { title: 'Cài CLI ak', body: 'Installer đã ký — macOS/Linux hoặc Windows PowerShell.' },
         { title: 'Xác nhận', body: 'ak --version và ak doctor để chắc cài đặt sạch.' },
-        { title: 'Cấu hình lần đầu', body: 'ak setup ghi preference (adapter, kit mặc định, telemetry). Không đăng nhập, không cài Kit.' },
+        { title: 'Cấu hình lần đầu', body: 'ak setup ghi preference (adapter, kit mặc định). Không đăng nhập, không cài Kit.' },
         { title: 'Đăng nhập & cài Kit', body: 'ak login (API key khuyến nghị; hoặc email + OTP), rồi cài Kit cho runtime.' },
         { title: 'Gọi Skill trong runtime', body: 'Cài Kit không chạy workflow — mở coding assistant.' },
       ]
     : [
         { title: 'Install the ak CLI', body: 'Signed installer — macOS/Linux or Windows PowerShell.' },
         { title: 'Verify', body: 'ak --version and ak doctor to confirm a clean install.' },
-        { title: 'First-run setup', body: 'ak setup writes preferences (adapters, default kit, telemetry). Does not log in or install a Kit.' },
+        { title: 'First-run setup', body: 'ak setup writes preferences (adapters, default kit). Does not log in or install a Kit.' },
         { title: 'Log in & install a Kit', body: 'ak login (API key recommended; or email + OTP), then install a Kit for your runtime.' },
         { title: 'Invoke a Skill in the runtime', body: 'Installing a Kit does not run a workflow — open the assistant.' },
       ];
@@ -153,6 +154,25 @@ const overview = isVi
                 ? 'Chạy trong PowerShell (không phải CMD). Sau khi cài, mở cửa sổ terminal mới.'
                 : 'Run in PowerShell (not CMD). After install, open a new terminal window.'}
             </p>
+            {/* Source: INSTALL.md "Installer controls" + "Windows code signing by channel" (origin/main v3.4.0). */}
+            <details class="group rounded-xl border border-slate-200/80 bg-white/70 open:bg-white dark:border-slate-700/80 dark:bg-slate-950/40 dark:open:bg-slate-950/70">
+              <summary class="cursor-pointer list-none px-3.5 py-2.5 text-xs font-medium text-slate-600 marker:content-none [&::-webkit-details-marker]:hidden dark:text-slate-400">
+                <span class="inline-flex items-center gap-2">
+                  <span class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-slate-100 text-[10px] font-bold text-slate-500 transition group-open:rotate-90 dark:bg-slate-800 dark:text-slate-400">
+                    ›
+                  </span>
+                  {isVi ? 'Kênh beta' : 'Beta channel'}
+                </span>
+              </summary>
+              <div class="space-y-2 border-t border-slate-200/70 px-3 pb-3 pt-2 dark:border-slate-700/70">
+                <p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                  {isVi
+                    ? 'Cài CLI ak bản beta (opt-in). Trên Windows, bản stable có chữ ký số của Windows (Authenticode); bản beta thường không có, nên phần mềm diệt virus hoặc công cụ bảo vệ máy của công ty có thể cảnh báo hoặc chặn. Máy bị kiểm soát chặt thì nên ở lại stable.'
+                    : 'Install the beta ak CLI (opt-in). On Windows, stable builds carry a Windows code signature (Authenticode); beta builds normally do not, so antivirus or company endpoint protection may flag or block them. On a tightly managed machine, stay on stable.'}
+                </p>
+                <AkCodeBlock title="beta" code={`$env:AK_CHANNEL = 'beta'; irm https://agentkit.best/install.ps1 | iex`} />
+              </div>
+            </details>
             <details class="group rounded-xl border border-slate-200/80 bg-white/70 open:bg-white dark:border-slate-700/80 dark:bg-slate-950/40 dark:open:bg-slate-950/70">
               <summary class="cursor-pointer list-none px-3.5 py-2.5 text-xs font-medium text-slate-600 marker:content-none [&::-webkit-details-marker]:hidden dark:text-slate-400">
                 <span class="inline-flex items-center gap-2">
@@ -174,14 +194,22 @@ const overview = isVi
         {isVi ? (
           <>
             Binary vào <AkInlineCode text="~/.local/bin" /> (Unix) hoặc <AkInlineCode text="%USERPROFILE%\bin" /> (Windows).
-            Mở terminal mới sau khi cài để nhận PATH.
+            Mở terminal mới sau khi cài để nhận PATH. Installer cũng in sẵn một dòng <AkInlineCode text="Next:" /> — copy dòng đó để chạy{' '}
+            <AkInlineCode text="ak onboard" /> ngay, không cần mở terminal mới.
           </>
         ) : (
           <>
             Binary lands in <AkInlineCode text="~/.local/bin" /> (Unix) or <AkInlineCode text="%USERPROFILE%\bin" /> (Windows).
-            Open a new terminal after install so PATH picks it up.
+            Open a new terminal after install so PATH picks it up. The installer also prints a <AkInlineCode text="Next:" /> line — copy it to start{' '}
+            <AkInlineCode text="ak onboard" /> right away, without opening a new terminal.
           </>
         )}
+      </AkCallout>
+      {/* Source: runtime/noderunner (installer.go nodeVersionFloor, version_managers.go; fallbacks.go NodeExecutableFallbacks for the Windows list), origin/main v3.4.0. Version-manager lookup is new on stable in v3.4.0. */}
+      <AkCallout variant="info" title={isVi ? 'Cần Node.js cho hook của Kit' : 'Node.js for Kit hooks'}>
+        {isVi
+          ? 'Hook và statusline của Kit chạy bằng Node.js 20.11 trở lên. Trên macOS/Linux, nếu bạn quản lý Node bằng nvm, fnm, Volta, asdf, mise hoặc proto thì CLI ak tự tìm thấy Node đó — không cần cài Node toàn máy. Trên Windows, CLI ak cũng tự tìm Node cài qua Volta, fnm, nvm-windows, mise hoặc Scoop.'
+          : 'Kit hooks and statuslines run on Node.js 20.11 or newer. On macOS/Linux, if you manage Node with nvm, fnm, Volta, asdf, mise or proto, the ak CLI finds that Node on its own — no machine-wide Node install needed. On Windows, the ak CLI also finds a Node installed through Volta, fnm, nvm-windows, mise or Scoop.'}
       </AkCallout>
       <details class="group rounded-xl border border-slate-200/80 bg-white/70 open:bg-white dark:border-slate-700/80 dark:bg-slate-950/40 dark:open:bg-slate-950/70">
         <summary class="cursor-pointer list-none px-3.5 py-2.5 text-xs font-medium text-slate-600 marker:content-none [&::-webkit-details-marker]:hidden dark:text-slate-400">
@@ -252,11 +280,11 @@ const overview = isVi
     <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
       {isVi ? (
         <>
-          Wizard phát hiện runtime đã login, cho chọn adapter, rồi cập nhật <AkInlineCode text="~/.agentkit/config.yaml" /> (kit mặc định, telemetry). Chạy lại được — không copy credential runtime.
+          Wizard phát hiện runtime đã login, cho chọn adapter, rồi cập nhật <AkInlineCode text="~/.agentkit/config.yaml" /> (adapter bật, kit mặc định). Chạy lại được — không copy credential runtime. Telemetry mặc định tắt; setup giữ nguyên lựa chọn bạn đã lưu.
         </>
       ) : (
         <>
-          The wizard detects available runtime login state, lets you choose adapters, then updates <AkInlineCode text="~/.agentkit/config.yaml" /> (default kit, telemetry). Re-running is safe — it does not copy runtime credentials.
+          The wizard detects available runtime login state, lets you choose adapters, then updates <AkInlineCode text="~/.agentkit/config.yaml" /> (enabled adapters, default kit). Re-running is safe — it does not copy runtime credentials. Telemetry is off by default; setup keeps the choice you already saved.
         </>
       )}
     </p>
@@ -293,6 +321,32 @@ const overview = isVi
           )}
         </p>
         <AkCodeBlock title="shell" code={`ak login --api-key ak_live_... --no-interactive\nak whoami`} />
+        {/* Source: authcmd/commands.go login help + argvAPIKeyWarning (origin/main v3.4.0). */}
+        <p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+          {isVi ? (
+            <>
+              <AkInlineCode text="--api-key" /> vẫn chạy, nhưng key nằm ngay trên dòng lệnh nên người dùng khác trên cùng máy có thể thấy — CLI ak sẽ in cảnh báo. Trên máy dùng chung hoặc CI, đưa key qua{' '}
+              <AkInlineCode text="--api-key-stdin" /> hoặc biến môi trường <AkInlineCode text="AGENTKIT_API_KEY" />:
+            </>
+          ) : (
+            <>
+              <AkInlineCode text="--api-key" /> still works, but the key sits on the command line where other users on the same machine can see it — the ak CLI prints a warning. On shared machines or CI, pass the key through{' '}
+              <AkInlineCode text="--api-key-stdin" /> or the <AkInlineCode text="AGENTKIT_API_KEY" /> environment variable:
+            </>
+          )}
+        </p>
+        <AkCodeBlock
+          title="shell"
+          code={isVi
+            ? `# Đọc key từ stdin (key đang nằm trong biến AK_KEY)
+printf '%s' "$AK_KEY" | ak login --api-key-stdin
+# Hoặc đặt biến môi trường, không cần flag đăng nhập
+AGENTKIT_API_KEY=ak_live_... ak login`
+            : `# Read the key from stdin (the key is in the AK_KEY variable)
+printf '%s' "$AK_KEY" | ak login --api-key-stdin
+# Or set the environment variable, with no sign-in flag
+AGENTKIT_API_KEY=ak_live_... ak login`}
+        />
       </div>
 
       <div class="grid gap-4 lg:grid-cols-2">
@@ -368,16 +422,34 @@ const overview = isVi
         <span class="inline-flex flex-wrap items-center gap-x-1 gap-y-1">
           <AkInlineCode text="ak whoami" />
           {isVi
-            ? ' xác nhận account và kit được license. Chưa đăng nhập thì lệnh vẫn chạy xong — đọc output, đừng tin mỗi “thành công”. '
-            : ' confirms the account and licensed kits. If you are not signed in, the command still finishes — read the output; do not treat “success” as proof of login. '}
+            ? ' xác nhận account và kit được license. '
+            : ' confirms the account and licensed kits. '}
           <AkInlineCode text="ak licenses" />
-          {isVi ? ' liệt kê Kit được cấp. ' : ' lists licensed Kits. '}
+          {isVi
+            ? ' liệt kê Kit được cấp. Chưa đăng nhập thì cả hai lệnh báo lỗi “not logged in” và thoát với mã 1, nên mã thoát 0 nghĩa là đã đăng nhập. '
+            : ' lists licensed Kits. When you are not signed in, both commands fail with “not logged in” and exit code 1, so exit code 0 means you are signed in. '}
           <AkInlineCode text="ak logout" />
           {isVi
             ? ' xóa credential CLI local (giữ App device session nếu có).'
             : ' clears the local CLI credential (preserves any App device session).'}
         </span>
       </AkCallout>
+
+      {/* Source: ak-cli #4625 authcmd/commands.go apiKeySessionLogoutWarning (origin/dev, v3.5.0-beta.18); drop the Beta pill once it reaches stable. */}
+      <p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+        <span class="mr-1 rounded-full bg-purple-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-purple-700 dark:bg-purple-900/30 dark:text-purple-300">Beta</span>
+        {isVi ? (
+          <>
+            Nếu bạn đăng nhập bằng API key, <AkInlineCode text="ak logout" /> trên beta in thêm cảnh báo: máy này đã đăng xuất, nhưng lệnh không hủy được key trên server — access token đã bị copy trước đó vẫn dùng được tới khi hết hạn (tối đa 15 phút). Muốn cắt quyền ngay, thu hồi key tại{' '}
+            <AkInlineCode text="https://agentkit.best/account/api-keys" />; việc này cũng đăng xuất mọi máy và script khác đang dùng key đó.
+          </>
+        ) : (
+          <>
+            If you signed in with an API key, <AkInlineCode text="ak logout" /> on beta adds a warning: this machine is signed out, but the command cannot cancel the key on the server — an access token copied earlier keeps working until it expires (at most 15 minutes). To cut access right away, revoke the key at{' '}
+            <AkInlineCode text="https://agentkit.best/account/api-keys" />; that also signs out every other machine and script using the key.
+          </>
+        )}
+      </p>
 
       <div class="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-slate-50 to-white p-5 dark:border-slate-700 dark:from-slate-900 dark:to-slate-950">
         <h3 class="text-sm font-semibold text-slate-900 dark:text-white">
@@ -392,6 +464,21 @@ const overview = isVi
             ? ` khi cần phạm vi user. Cài Kit không chạy workflow — restart coding assistant hoặc mở session mới, rồi gọi Skill (ví dụ ${akCmd('plan')} hoặc ${akCmd('plan', 'codex')}).`
             : ` for user-wide availability. Installing a Kit does not run a workflow — restart the coding assistant or open a new session, then invoke a Skill (for example ${akCmd('plan')} or ${akCmd('plan', 'codex')}).`}
         </p>
+        {/* Source: kitcmd/init.go --target / --global (origin/main v3.4.0). */}
+        <div class="mt-3">
+          <AkCodeBlock
+            title="shell"
+            code={isVi
+              ? `# Chạy trong thư mục project
+ak kit init engineer --target claude-code
+# Codex
+ak kit init engineer --target codex`
+              : `# Run inside your project folder
+ak kit init engineer --target claude-code
+# Codex
+ak kit init engineer --target codex`}
+          />
+        </div>
       </div>
     </div>
   </AkSection>
